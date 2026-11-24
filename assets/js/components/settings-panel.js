@@ -1,46 +1,33 @@
 /*
- * Settings panel opened from the navbar gear ([data-settings-toggle]): appearance
- * (light, dark or automatic, through IBMty.theme), language (IBMty.i18n), church notices
- * (IBMty.push, services/push.js) and app installation (IBMty.install).
+ * Settings panel opened from the navbar gear ([data-settings-toggle]): Preferencias only, as a small
+ * dropdown - appearance (light, dark or automatic, through IBMty.theme), language (IBMty.i18n) and
+ * church notices (IBMty.push, services/push.js). Installation is the install card
+ * (components/install-offer.js), web only.
  * The panel is built here so its markup lives in one place. It is a popover (top layer; Escape,
  * the back gesture and a tap outside close it); browsers without popover get the same behavior
  * from the listeners at the end.
  * The installed app hides the navbar, so the Ajustes page (app/settings.html) mounts
  * the same appearance and language controls inline in [data-appearance] and [data-language],
- * and binds its own [data-push] group with the same bindPush().
+ * and binds its own [data-push] row with the same bindPush().
  */
 (function(IBMty, document) {
     'use strict';
     const CLOSE = '<i class="fa-solid fa-xmark icon" aria-hidden="true"></i>';
-    const DOWNLOAD = '<i class="fa-solid fa-download icon" aria-hidden="true"></i>';
-    const preview = (theme, label) => `
-    <button class="theme-option" type="button" role="radio" aria-checked="false" data-theme-option="${theme}">
-      <span class="theme-option__preview theme-option__preview--${theme}" aria-hidden="true">
-        <span class="theme-option__dots"><i></i><i></i><i></i></span>
-        <span class="theme-option__time">9:41</span>
-        <span class="theme-option__bar"></span><span class="theme-option__bar"></span>
-      </span>
-      <span class="theme-option__label">${label}</span>
-      <span class="theme-option__radio" aria-hidden="true"></span>
-    </button>`;
-    const appearance = (prefix) => `
-    <div class="theme-options" role="radiogroup" aria-labelledby="${prefix}-appearance">
-      ${preview('light', 'Claro')}${preview('dark', 'Oscuro')}
-    </div>
-    <label class="settings-switch">
-      <span>Automático</span>
-      <input type="checkbox" role="switch" data-theme-auto aria-describedby="${prefix}-auto-note">
-      <span class="settings-switch__track" aria-hidden="true"></span>
-    </label>`;
-    const autoNote = (prefix) => `<p class="settings-panel__note" id="${prefix}-auto-note">Automático sigue el aspecto claro u oscuro de tu dispositivo.</p>`;
+    const THEMES = [
+        ['light', 'Claro'],
+        ['dark', 'Oscuro'],
+        ['auto', 'Auto']
+    ];
     const LANGUAGES = [
         ['es', 'Español'],
         ['en', 'English']
     ];
-    const language = (prefix) => `
-    <div class="language-options" role="radiogroup" aria-labelledby="${prefix}-language">
-      ${LANGUAGES.map(([code, name]) => `<button class="language-option" type="button" role="radio" aria-checked="false" data-language-option="${code}" lang="${code}"><span>${name}</span><span class="theme-option__radio" aria-hidden="true"></span></button>`).join('')}
-    </div>`;
+    const segmented = (id, label, options) => `
+    <p class="settings-field__label" id="${id}">${label}</p>
+    <div class="segmented" role="radiogroup" aria-labelledby="${id}">${options}</div>`;
+    const appearance = (prefix) => segmented(`${prefix}-appearance`, 'Aspecto', THEMES.map(([value, name]) => `<button class="segmented__option" type="button" role="radio" aria-checked="false" data-theme-option="${value}"><span class="segmented__swatch segmented__swatch--${value}" aria-hidden="true"></span>${name}</button>`).join(''));
+    const autoNote = (prefix) => `<p class="settings-panel__note" id="${prefix}-auto-note">Automático sigue el aspecto claro u oscuro de tu dispositivo.</p>`;
+    const language = (prefix) => segmented(`${prefix}-language`, 'Idioma', LANGUAGES.map(([code, name]) => `<button class="segmented__option" type="button" role="radio" aria-checked="false" data-language-option="${code}" lang="${code}">${name}</button>`).join(''));
 
     function bindRadioKeys(options) {
         options.forEach((option, index) => option.addEventListener('keydown', (event) => {
@@ -127,18 +114,16 @@
 
     function bindAppearance(app, root) {
         const options = root.querySelectorAll('[data-theme-option]');
-        const auto = root.querySelector('[data-theme-auto]');
         const sync = () => {
-            auto.checked = app.theme.mode === 'auto';
+            const choice = app.theme.mode === 'auto' ? 'auto' : app.theme.resolved;
             options.forEach((option) => {
-                const selected = option.dataset.themeOption === app.theme.resolved;
+                const selected = option.dataset.themeOption === choice;
                 option.setAttribute('aria-checked', String(selected));
                 option.tabIndex = selected ? 0 : -1
             })
         };
         bindRadioKeys(options);
         options.forEach((option) => option.addEventListener('click', () => app.theme.set(option.dataset.themeOption)));
-        auto.addEventListener('change', () => app.theme.set(auto.checked ? 'auto' : app.theme.resolved));
         app.on('theme-change', sync);
         sync()
     }
@@ -146,20 +131,20 @@
         init(app) {
             const inline = document.querySelector('[data-appearance]');
             if (inline) {
-                inline.innerHTML = appearance('page') + autoNote('page');
-                bindAppearance(app, inline);
-                inline.closest('[hidden]')?.removeAttribute('hidden')
+                inline.innerHTML = appearance('page');
+                bindAppearance(app, inline)
             }
             const inlineLanguage = document.querySelector('[data-language]');
             if (inlineLanguage) {
                 inlineLanguage.innerHTML = language('page');
-                bindLanguage(app, inlineLanguage);
-                inlineLanguage.closest('[hidden]')?.removeAttribute('hidden')
+                bindLanguage(app, inlineLanguage)
             }
             const pagePush = document.querySelector('[data-push]');
             if (pagePush && IBMty.push) {
+                const section = pagePush.closest('section');
                 pagePush.hidden = !1;
-                bindPush(pagePush)()
+                section.querySelector('[data-push-status]').hidden = !1;
+                bindPush(section)()
             }
             const toggles = document.querySelectorAll('[data-settings-toggle]');
             if (!toggles.length) return;
@@ -171,44 +156,24 @@
             panel.tabIndex = -1;
             panel.innerHTML = `
         <header class="settings-panel__head">
-          <h2 class="settings-panel__title" id="settings-panel-title">Ajustes</h2>
+          <h2 class="settings-panel__title" id="settings-panel-title">Preferencias</h2>
           <button class="settings-panel__close icon-btn" type="button" aria-label="Cerrar ajustes">${CLOSE}</button>
         </header>
-        <section aria-labelledby="settings-appearance">
-          <h3 class="settings-panel__heading" id="settings-appearance">Aspecto</h3>
-          <div class="settings-panel__card">${appearance('settings')}</div>
-          ${autoNote('settings')}
-        </section>
-        <section aria-labelledby="settings-language">
-          <h3 class="settings-panel__heading" id="settings-language">Idioma</h3>
-          <div class="settings-panel__card">${language('settings')}</div>
-        </section>
-        <section aria-labelledby="settings-notifications"${IBMty.push ? '' : ' hidden'}>
-          <h3 class="settings-panel__heading" id="settings-notifications">Notificaciones</h3>
-          <div class="settings-panel__card" data-panel-push>${pushRow('settings')}</div>
-          ${pushNote('settings')}
-        </section>
-        <section class="settings-panel__install" aria-labelledby="settings-install" hidden>
-          <h3 class="settings-panel__heading" id="settings-install">Instalar la app</h3>
-          <button class="btn-app btn-app--primary" type="button" data-install>${DOWNLOAD}Instalar IBMty</button>
-        </section>`;
+        <div class="settings-panel__card">
+          <div class="settings-field">${appearance('settings')}</div>
+          <div class="settings-field">${language('settings')}</div>${IBMty.push ? `
+          <div data-panel-push>${pushRow('settings')}</div>` : ''}
+        </div>
+        ${autoNote('settings')}${IBMty.push ? pushNote('settings') : ''}`;
             document.body.append(panel);
-            const install = panel.querySelector('.settings-panel__install');
-
-            function sync() {
-                install.hidden = !(app.install && app.install.available) || document.documentElement.dataset.display === 'standalone'
-            }
             bindAppearance(app, panel);
             bindLanguage(app, panel);
             const loadPush = bindPush(panel);
-            panel.querySelector('[data-install]').addEventListener('click', () => app.install.prompt());
-            app.on('install-change', sync);
 
             const closeButton = panel.querySelector('.settings-panel__close');
             const opened = (open) => {
                 toggles.forEach((toggle) => toggle.setAttribute('aria-expanded', String(open)));
                 if (!open) return;
-                sync();
                 loadPush();
                 panel.focus()
             };
@@ -241,7 +206,6 @@
                     if (!panel.hidden && !panel.contains(event.target) && ![...toggles].some((toggle) => toggle.contains(event.target))) setOpen(!1);
                 })
             }
-            sync()
         }
     })
 })(self.IBMty = self.IBMty || {}, document)

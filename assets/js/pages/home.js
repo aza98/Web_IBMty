@@ -24,7 +24,7 @@
             <time datetime="${e(item.datetime)}">${e(item.date)}</time>${item.place ? ` ·<span class="nowrap">${e(item.place)}</span>` : ''}
           </p>
           <p class="event-card__text" data-share-part="">${e(item.text)}</p>
-${IBMty.shareActions(app, item.image, item.links)}
+${IBMty.shareActions(app, item.image, item.links, item.share)}
         </div>
       </article>`
     }

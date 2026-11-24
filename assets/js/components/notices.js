@@ -1,5 +1,5 @@
 /*
- * Notices: small floating messages (offline, updates, sharing). IBMty.notices.show({ id, text,
+ * Notices: small floating messages (updates, sharing). IBMty.notices.show({ id, text,
  * action: { label, onClick }, dismissLabel, onDismiss }) adds or replaces the notice with that id;
  * IBMty.notices.hide(id) removes it. They are announced through a polite live region.
  * Defined at load (not in init) so other modules can use it from their own init.

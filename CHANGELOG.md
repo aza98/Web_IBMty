@@ -4,6 +4,47 @@ Todos los cambios importantes del proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/).
 
+## [8.2.0] - 2026-11-23
+
+Estado sin conexión como botón flotante, mensajes de invitación al compartir y correcciones de
+Salvación, notificaciones y palabras partidas.
+
+### Agregado
+
+- Evento «Una Esperanza de Navidad» (cantata navideña, 5 y 6 de diciembre de 2026) en
+  `assets/data/events.json`; el carrusel abre en él por ser el próximo.
+- Texto de invitación al compartir cada evento y ministerio (campo `share` de los datos, con su
+  traducción al inglés). Los ministerios se comparten sin el nombre como encabezado, con el lugar
+  y el horario y emojis del tema; los eventos concluidos comparten un recuerdo amable.
+  `IBMty.shareActions` recibe el texto y la opción `bare` (`components/share.js`).
+- Oferta de instalación solo para la web (`components/install-offer.js`): tarjeta en cada visita
+  nueva y, al cerrarla, botón flotante «Instalar app»; Ajustes pasa a tres grupos
+  (Preferencias, Esta app, Privacidad y enlaces).
+- Iconos de la app regenerados desde el logo nuevo: `logo.svg`, `icon-192.png`, `icon-512.png`,
+  `icon-maskable-512.png` y `apple-touch-icon.png`.
+
+### Cambiado
+
+- Sin conexión ya no es un aviso a ancho completo: es un botón flotante «Sin conexión» (tono
+  discreto, icono de wifi tachado) que abre una nota de una línea; se apila sobre «Instalar app»
+  (`pwa/connectivity.js`, `components/floating.css`).
+- Salvación: «Ver el plan» y Compartir van justo debajo de la pregunta, antes de la ilustración,
+  para que no queden bajo la barra de pestañas de la app; en tabletas la ilustración se limita a
+  24 rem.
+- En inglés la iglesia se llama «Monterrey Baptist Church». La razón social («Iglesia Bautista
+  de Monterrey, Asociación Religiosa» y «A.R.») se conserva en español en el aviso de privacidad,
+  los formularios y los datos bancarios.
+
+### Corregido
+
+- Al pulsar «Activar» en las notificaciones el botón y el mensaje se quedaban en «Activando…»
+  hasta recargar: `Notification.requestPermission()` puede no resolverse aunque la persona
+  responda. `services/push.js` ahora termina al cambiar el permiso o al minuto; hay una prueba
+  nueva en `tools/test-push.mjs`.
+- Palabras partidas a la mitad («Oscur/o», «Salvació/n», «Donativo/s») en el selector de Aspecto,
+  la barra de pestañas y el pie de página; en pantallas de menos de 390 px la barra usa letra
+  un poco menor.
+
 ## [8.1.0] - 2026-11-17
 
 Optimización de CSS y JavaScript con las guías de Modern Web Guidance.

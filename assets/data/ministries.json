@@ -19,7 +19,8 @@
         "label": "Instagram",
         "url": "https://www.instagram.com/iglesiabautistademonterrey"
       }
-    ]
+    ],
+    "share": "🙏 ¡Qué gusto tenerte aquí! Somos Brian y Jaidy, y te damos la bienvenida a la Iglesia Bautista de Monterrey. Ven, caminemos juntos con Dios 💙"
   },
   {
     "id": "ministerio-adultos",
@@ -50,7 +51,8 @@
         "label": "Instagram",
         "url": "https://www.instagram.com/adultosibmty"
       }
-    ]
+    ],
+    "share": "💍 Entre la familia y el trabajo, tu fe también merece su espacio. En Adultos la cuidamos juntos.\n📍 Local 41 · 🕗 Viernes 8:00 PM"
   },
   {
     "id": "ministerio-profesionistas",
@@ -82,7 +84,8 @@
         "label": "Instagram",
         "url": "https://www.instagram.com/adultosibmty"
       }
-    ]
+    ],
+    "share": "💼 ¿Más de 25 años y buscas propósito en tu carrera? En Profesionistas la fe y el trabajo caminan juntos.\n📍 Auditorio IBMty · 🕗 Viernes 8:00 PM"
   },
   {
     "id": "ministerio-universitarios",
@@ -118,7 +121,8 @@
         "label": "TikTok",
         "url": "https://www.tiktok.com/@unis.ibmty"
       }
-    ]
+    ],
+    "share": "🎓 Entre clases y tareas, aquí hay un lugar para ti. En Universitarios hacemos amistades de verdad y nos afirmamos en Jesús. ¡Cae por aquí!\n📍 Local 41 · 🕗 Sábado 7:00 PM"
   },
   {
     "id": "ministerio-jovenes",
@@ -155,7 +159,8 @@
         "label": "TikTok",
         "url": "https://www.tiktok.com/@jvns_ibmty"
       }
-    ]
+    ],
+    "share": "🔥 ¡Jóvenes de 14 a 18, esto va para ti! Ven a descubrir quién eres en Cristo y a hacer nuevos amigos. ¡Trae a alguien!\n📍 Auditorio IBMty · 🕗 Sábado 5:00 PM"
   },
   {
     "id": "ministerio-intermedios",
@@ -186,7 +191,8 @@
         "label": "Instagram",
         "url": "https://www.instagram.com/intersibmty"
       }
-    ]
+    ],
+    "share": "🌟 Si tienes entre 11 y 13 años, ¡Intermedios es tu lugar! Aprendemos de Dios con amigos y mucha energía.\n📍 Local 10 · 🕗 Sábado 1:00 PM"
   },
   {
     "id": "ministerio-culto-infantil",
@@ -206,7 +212,8 @@
         "text": "Domingo, durante servicios"
       }
     ],
-    "links": []
+    "links": [],
+    "share": "🎈 ¡Niños de 6 a 10 años, los queremos en Culto Infantil! Juegos, historias y mucha diversión mientras conocemos la Biblia.\n📍 Local 23 (parte superior) · 🕗 Domingo, durante servicios"
   },
   {
     "id": "ministerio-parvulos",
@@ -226,7 +233,8 @@
         "text": "Domingo, durante servicios"
       }
     ],
-    "links": []
+    "links": [],
+    "share": "🌈 ¡Pequeñitos de 3 a 5 años, vengan a descubrir la Biblia con nosotros! En Párvulos aprendemos creando y participando.\n📍 Local 10 · 🕗 Domingo, durante servicios"
   },
   {
     "id": "ministerio-guarderia",
@@ -246,6 +254,7 @@
         "text": "Domingo, durante servicios"
       }
     ],
-    "links": []
+    "links": [],
+    "share": "👶 Tu bebé de 0 a 2 años en buenas manos, y tú disfrutando el servicio con tranquilidad. En Guardería lo cuidamos con todo el cariño.\n📍 Local 23 (parte inferior) · 🕗 Domingo, durante servicios"
   }
 ]

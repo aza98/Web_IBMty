@@ -18,7 +18,8 @@
         "label": "Instagram",
         "url": "https://www.instagram.com/p/DUHDHjwjryg/"
       }
-    ]
+    ],
+    "share": "💘 ¡Qué tarde tan bonita fue Love Fest! Feria, boliche, magia y muchas risas con quienes más quieres. ¡Gracias por celebrar con nosotros! 🎉"
   },
   {
     "id": "evento-vistete-de-disenador",
@@ -39,7 +40,8 @@
         "label": "Instagram",
         "url": "https://www.instagram.com/vistetededisenador"
       }
-    ]
+    ],
+    "share": "👗 Gracias a todas las mujeres que vinieron a reencontrarse con el diseño de su Creador en Vístete de Diseñador. ¡Fue hermoso tenerlas! 💜"
   },
   {
     "id": "evento-summer-camp",
@@ -60,7 +62,8 @@
         "label": "Instagram",
         "url": "https://www.instagram.com/vistetededisenador"
       }
-    ]
+    ],
+    "share": "☀️ Niños de 3 a 11 años vivieron juegos, amigos y enseñanza en Summer Camp Estación Iluminación. ¡Gracias, familias, por traerlos! 🙌"
   },
   {
     "id": "evento-cima-2026-despliegue",
@@ -87,6 +90,23 @@
         "label": "Instagram",
         "url": "https://www.instagram.com/cima.ribbi/"
       }
-    ]
+    ],
+    "share": "⛰️ Del 13 al 16 de noviembre, en San Luis Potosí, se vivió CIMA 2026 | Despliegue celebrando el llamado de Dios. ¡Él sigue llamando! 🙌"
+  },
+  {
+    "id": "evento-una-esperanza-de-navidad",
+    "label": "dic",
+    "status": "upcoming",
+    "statusText": "Próximamente",
+    "image": "assets/images/events/christmas-cantata.webp",
+    "imageAlt": "Cartel de Una Esperanza de Navidad, cantata navideña, 5 y 6 de diciembre de 2026 a las 6 PM, entrada libre",
+    "lazy": true,
+    "title": "Una Esperanza de Navidad",
+    "datetime": "2026-12-05",
+    "date": "5 y 6 de diciembre de 2026",
+    "place": null,
+    "text": "Cantata navideña con entrada libre a las 6 PM. Disfruta coro navideño, churros y chocolate, sets de fotografía, y tómate una foto con Santa para entregarle tu cartita.",
+    "links": [],
+    "share": "🎄 ¡Te invitamos a nuestra cantata navideña! Coro, churros con chocolate 🍫, sets de fotografía y foto con Santa 🎅 para entregarle tu cartita. Ven con tu familia.\n🗓️ 5 y 6 de diciembre · 🕕 6 PM · Entrada libre"
   }
 ]

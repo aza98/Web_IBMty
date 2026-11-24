@@ -6,17 +6,18 @@
  * updated by other modules through data-share-url.
  * data-share-image attaches that picture when the device can share files.
  * [data-share] shares the configured location, with feedback in data-share-status.
- * IBMty.shareActions(app, image, links) renders a carousel card's actions as round icon buttons:
- * Compartir plus one link per social profile ({icon, label, url, family}).
+ * IBMty.shareActions(app, image, links, text, bare) renders a carousel card's actions as round icon buttons:
+ * Compartir (sharing `text`, a friendly invitation from the record's `share` field; without it, the
+ * card's own parts; `bare` drops the heading line when the text already says what it invites to) plus one link per social profile ({icon, label, url, family}).
  */
 (function(IBMty) {
     'use strict';
     const clean = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
-    IBMty.shareActions = (app, image, links = []) => {
+    IBMty.shareActions = (app, image, links = [], text = '', bare = false) => {
         const e = app.escapeHtml;
         return `
           <div class="slide-card__actions">
-            <button class="btn-app btn-app--outline btn-app--icon" type="button" title="Compartir" data-share-item="" data-share-image="${e(app.root + image)}" hidden=""><i class="fa-solid fa-share icon" aria-hidden="true"></i><span class="visually-hidden">Compartir</span></button>${links.map((link) => `<a class="btn-app btn-app--outline btn-app--icon" href="${e(/^https:\/\//i.test(link.url) ? link.url : '#')}" target="_blank" rel="noopener" aria-label="${e(link.label)}" title="${e(link.label)}"><i class="fa-${link.family === 'solid' ? 'solid' : 'brands'} fa-${e(link.icon)} icon" aria-hidden="true"></i></a>`).join('')}
+            <button class="btn-app btn-app--outline btn-app--icon" type="button" title="Compartir" data-share-item=""${text ? ` data-share-text="${e(text)}"${bare ? ' data-share-bare=""' : ''}` : ''} data-share-image="${e(app.root + image)}" hidden=""><i class="fa-solid fa-share icon" aria-hidden="true"></i><span class="visually-hidden">Compartir</span></button>${links.map((link) => `<a class="btn-app btn-app--outline btn-app--icon" href="${e(/^https:\/\//i.test(link.url) ? link.url : '#')}" target="_blank" rel="noopener" aria-label="${e(link.label)}" title="${e(link.label)}"><i class="fa-${link.family === 'solid' ? 'solid' : 'brands'} fa-${e(link.icon)} icon" aria-hidden="true"></i></a>`).join('')}
           </div>`
     };
 
@@ -44,7 +45,7 @@
         const data = button.dataset;
         const title = data.shareTitle ? translated(data.shareTitle) : clean(scope && scope.querySelector('h2, h3')) || document.title;
         const parts = scope ? Array.from(scope.querySelectorAll('[data-share-part]'), clean).filter(Boolean) : [];
-        const text = [title, data.shareText ? translated(data.shareText) : parts.join('\n')].filter(Boolean).join('\n');
+        const text = [data.shareBare === undefined && title, data.shareText ? translated(data.shareText) : parts.join('\n')].filter(Boolean).join('\n');
         const url = new URL(data.shareUrl || location.href, location.href);
         if (!data.shareUrl) url.hash = scope ? scope.id : '';
         return {

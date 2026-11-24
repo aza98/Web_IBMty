@@ -319,6 +319,21 @@ test('permission request starts in the activating gesture and rejected permissio
     assert.equal(h.events.at(-1), 'denied');
     assert.equal(h.calls.optIn, 0)
 });
+test('a permission request that never settles still finishes once the permission changes', async () => {
+    const h = setup({
+        permission: 'default',
+        optedIn: !1,
+        requestPermission: () => new Promise(() => {})
+    });
+    const enabling = h.push.enable();
+    assert.equal(h.events.at(-1), 'enabling');
+    h.permission.state = 'granted';
+    h.expire();
+    await tick();
+    h.load();
+    assert.equal(await enabling, 'on');
+    assert.equal(h.events.at(-1), 'on')
+});
 test('enable and disable publish shared progress and confirmed terminal states', async () => {
     const h = setup({
         permission: 'default',

@@ -1,7 +1,8 @@
 /*
  * Ajustes: the floating WhatsApp button switch (components/whatsapp.js), analytics consent (components/consent.js),
- * app version, connection, offline readiness, display mode and a
+ * app version, status chips (connection, offline readiness, display mode) and a
  * manual update check. The update itself is offered by pwa/updates.js through its notice.
+ * Installation is the install card (components/install-offer.js), web only.
  * Appearance, language and notifications are mounted by components/settings-panel.js.
  */
 (function(IBMty) {
@@ -10,13 +11,6 @@
         init(app) {
             const $ = (selector) => document.querySelector(selector);
             const standalone = document.documentElement.dataset.display === 'standalone';
-            const install = $('[data-page-install]');
-            const syncInstall = () => {
-                install.hidden = !app.install?.available || standalone
-            };
-            install.addEventListener('click', () => app.install.prompt());
-            app.on('install-change', syncInstall);
-            syncInstall();
             const status = $('[data-update-status]');
             const button = $('[data-check-update]');
             $('[data-release]').textContent = app.config.release.version;
@@ -28,19 +22,20 @@
             window.addEventListener('offline', network);
             network();
             const offline = $('[data-offline-label]');
-            if (!app.config.features.serviceWorker || !('serviceWorker' in navigator)) offline.textContent = 'No disponible';
+            if (!app.config.features.serviceWorker || !('serviceWorker' in navigator)) offline.textContent = 'Uso sin conexión no disponible';
             else {
-                offline.textContent = 'Preparando…';
+                offline.textContent = 'Preparando uso sin conexión…';
                 navigator.serviceWorker.ready.then(() => {
-                    offline.textContent = 'Listo'
+                    offline.textContent = 'Listo sin conexión'
                 })
             }
-            const whatsappGroup = $('[data-whatsapp]');
-            if (whatsappGroup && IBMty.whatsapp && IBMty.whatsapp.available() && standalone) {
+            const whatsappRow = $('[data-whatsapp]');
+            if (whatsappRow && IBMty.whatsapp && IBMty.whatsapp.available() && standalone) {
                 const toggle = $('[data-whatsapp-toggle]');
                 toggle.checked = IBMty.whatsapp.visible();
                 toggle.addEventListener('change', () => IBMty.whatsapp.set(toggle.checked));
-                whatsappGroup.hidden = !1
+                whatsappRow.hidden = !1;
+                $('[data-whatsapp-note]').hidden = !1
             }
             const analyticsGroup = $('[data-analytics]');
             if (analyticsGroup && app.consent && app.analytics?.enabled) {
@@ -49,6 +44,7 @@
                     toggle.checked = app.storage.get(app.storage.KEYS.consent) === 'granted'
                 };
                 analyticsGroup.hidden = !1;
+                $('[data-analytics-note]').hidden = !1;
                 render();
                 toggle.addEventListener('change', () => app.consent.set(toggle.checked ? 'granted' : 'denied'));
                 app.on('consent-change', render)

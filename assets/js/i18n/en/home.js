@@ -1,12 +1,12 @@
 /*
  * English texts used only on the home page (see i18n/en/common.js).
- * Event names (Love Fest, Vístete de Diseñador, Summer Camp, CIMA) stay as published.
+ * Event names (Love Fest, Vístete de Diseñador, Summer Camp, CIMA, Una Esperanza de Navidad) stay as published.
  */
 (function(IBMty) {
     'use strict';
     IBMty.i18n.add('en', {
         texts: {
-            "Iglesia Bautista de Monterrey: una iglesia que piensa en ti. Eventos, transmisión en vivo los domingos a las 11:00 AM y recursos bíblicos.": "Iglesia Bautista de Monterrey: a church that thinks of you. Events, a live broadcast on Sundays at 11:00 AM and Bible resources.",
+            "Iglesia Bautista de Monterrey: una iglesia que piensa en ti. Eventos, transmisión en vivo los domingos a las 11:00 AM y recursos bíblicos.": "Monterrey Baptist Church: a church that thinks of you. Events, a live broadcast on Sundays at 11:00 AM and Bible resources.",
             "Congregación reunida durante un servicio dominical": "The congregation gathered during a Sunday service",
             "Conócenos": "About us",
             "Transmisión en vivo": "Live broadcast",
@@ -16,19 +16,29 @@
             "mar": "Mar",
             "jul": "Jul",
             "nov": "Nov",
+            "dic": "Dec",
             "Concluido": "Finished",
+            "Próximamente": "Coming soon",
             "febrero 2026": "February 2026",
             "marzo 2026": "March 2026",
             "julio 2026": "July 2026",
             "13 al 16 de noviembre de 2026": "November 13–16, 2026",
+            "5 y 6 de diciembre de 2026": "December 5–6, 2026",
             "Cartel de Love Fest": "Love Fest poster",
             "Cartel de Vístete de Diseñador": "Vístete de Diseñador poster",
             "Cartel de Summer Camp Estación Iluminación": "Summer Camp Estación Iluminación poster",
             "Cartel de CIMA 2026": "CIMA 2026 poster",
+            "Cartel de Una Esperanza de Navidad, cantata navideña, 5 y 6 de diciembre de 2026 a las 6 PM, entrada libre": "Una Esperanza de Navidad poster: Christmas cantata, December 5 and 6, 2026 at 6 PM, free admission",
             "¡Festeja con nosotros este Día del Amor y la Amistad! Ven a disfrutar de una tarde increíble con feria, boliche, show de magia, torito mecánico y muchas sorpresas más...": "Celebrate Valentine's Day with us! Come enjoy an amazing afternoon with a fair, bowling, a magic show, a mechanical bull and many more surprises...",
             "Una conferencia para mujeres que buscan reencontrarse con la identidad y el diseño de Su Creador.": "A conference for women who want to rediscover the identity and design of their Creator.",
             "Invitamos a niños de 3 a 11 años a una experiencia inolvidable llena de juegos, amigos y enseñanza.": "We invite children ages 3 to 11 to an unforgettable experience full of games, friends and teaching.",
             "Celebra el llamado de Dios. El llamado que nos mueve a salir de lo desconocido y extendernos a lo inexplorado.": "Celebrate God's calling: the calling that moves us out of the unknown and stretches us into the unexplored.",
+            "Cantata navideña con entrada libre a las 6 PM. Disfruta coro navideño, churros y chocolate, sets de fotografía, y tómate una foto con Santa para entregarle tu cartita.": "Christmas cantata with free admission at 6 PM. Enjoy a Christmas choir, churros and hot chocolate, photo sets, and have your picture taken with Santa while you hand him your letter.",
+            "💘 ¡Qué tarde tan bonita fue Love Fest! Feria, boliche, magia y muchas risas con quienes más quieres. ¡Gracias por celebrar con nosotros! 🎉": "💘 What a lovely afternoon Love Fest was! A fair, bowling, magic and lots of laughs with the people you love most. Thanks for celebrating with us! 🎉",
+            "👗 Gracias a todas las mujeres que vinieron a reencontrarse con el diseño de su Creador en Vístete de Diseñador. ¡Fue hermoso tenerlas! 💜": "👗 Thank you to all the women who came to rediscover their Creator's design at Vístete de Diseñador. It was beautiful to have you! 💜",
+            "☀️ Niños de 3 a 11 años vivieron juegos, amigos y enseñanza en Summer Camp Estación Iluminación. ¡Gracias, familias, por traerlos! 🙌": "☀️ Children ages 3 to 11 enjoyed games, friends and teaching at Summer Camp Estación Iluminación. Thank you, families, for bringing them! 🙌",
+            "⛰️ Del 13 al 16 de noviembre, en San Luis Potosí, se vivió CIMA 2026 | Despliegue celebrando el llamado de Dios. ¡Él sigue llamando! 🙌": "⛰️ From November 13 to 16, in San Luis Potosí, CIMA 2026 | Despliegue celebrated God's calling. He's still calling! 🙌",
+            "🎄 ¡Te invitamos a nuestra cantata navideña! Coro, churros con chocolate 🍫, sets de fotografía y foto con Santa 🎅 para entregarle tu cartita. Ven con tu familia. 🗓️ 5 y 6 de diciembre · 🕕 6 PM · Entrada libre": "🎄 You're invited to our Christmas cantata! A choir, churros with hot chocolate 🍫, photo sets and a picture with Santa 🎅 to hand him your letter. Come with your family.\n🗓️ December 5 and 6 · 🕕 6 PM · Free admission",
             "Únete a nuestro servicio en tiempo real desde cualquier lugar": "Join our service in real time from anywhere",
             "Próxima transmisión": "Next broadcast",
             "Suscríbete": "Subscribe",
@@ -48,7 +58,7 @@
             "Eventos de la iglesia": "Church events",
             "Abrir YouVersion": "Open YouVersion",
             "Escanea con tu teléfono": "Scan with your phone",
-            "Código QR que abre la página de la Iglesia Bautista de Monterrey en YouVersion": "QR code that opens the Iglesia Bautista de Monterrey page on YouVersion",
+            "Código QR que abre la página de la Iglesia Bautista de Monterrey en YouVersion": "QR code that opens the Monterrey Baptist Church page on YouVersion",
             "Todo lo que hacemos se guía por la Palabra de Dios.": "Everything we do is guided by the Word of God.",
             "Leer la Biblia RVR1960": "Read the Bible (KJV)",
             "Página de RIBBI": "RIBBI website"

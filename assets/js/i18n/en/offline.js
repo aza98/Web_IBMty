@@ -5,7 +5,7 @@
     'use strict';
     IBMty.i18n.add('en', {
         texts: {
-            "Sin conexión · Iglesia Bautista de Monterrey": "Offline · Iglesia Bautista de Monterrey",
+            "Sin conexión · Iglesia Bautista de Monterrey": "Offline · Monterrey Baptist Church",
             "No hay conexión a internet. Las páginas que ya visitaste siguen disponibles.": "There's no internet connection. The pages you've already visited are still available.",
             "Reintentar": "Try again",
             "Disponibles sin conexión": "Available offline"

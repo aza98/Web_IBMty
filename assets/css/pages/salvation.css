@@ -46,7 +46,9 @@
 .salvation-hero__art {
   display: block;
   width: min(12rem, 58%);
-  margin: var(--space-3) auto var(--space-4)
+  /* .ill below sets width: 100%; cap it so tablets match the desktop column. */
+  max-width: 24rem;
+  margin: var(--space-5) auto var(--space-4)
 }
 
 .salvation-hero__art .ill__ground {

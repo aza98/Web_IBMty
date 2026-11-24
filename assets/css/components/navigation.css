@@ -293,7 +293,16 @@
   text-align: center;
   line-height: 1.2;
   font-weight: 600;
-  text-decoration: none
+  text-decoration: none;
+  /* Short labels never break mid-word (body sets overflow-wrap: anywhere). */
+  overflow-wrap: normal
+}
+
+@media (max-width:389.98px) {
+  .tabbar__link {
+    font-size: .6875rem;
+    letter-spacing: -.01em
+  }
 }
 
 .tabbar__link .icon {

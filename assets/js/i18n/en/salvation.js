@@ -7,7 +7,7 @@
     'use strict';
     IBMty.i18n.add('en', {
         texts: {
-            "Salvación · Iglesia Bautista de Monterrey": "Salvation · Iglesia Bautista de Monterrey",
+            "Salvación · Iglesia Bautista de Monterrey": "Salvation · Monterrey Baptist Church",
             "Conoce el plan de Dios para tu vida en cinco pasos hacia la salvación.": "Discover God's plan for your life in five steps to salvation.",
             "El mensaje más importante": "The most important message",
             "Conoce el plan de Dios para tu vida": "Discover God's plan for your life",
@@ -53,7 +53,7 @@
             "Teléfono o WhatsApp": "Phone or WhatsApp",
             "Escribe al menos un correo o un teléfono.": "Enter at least an email or a phone number.",
             "Responsable: Iglesia Bautista de Monterrey, Asociación Religiosa. Usaremos tu nombre, tu correo o teléfono y el hecho de que enviaste esta solicitud únicamente para darte seguimiento. Este último es un dato sensible, porque revela tu creencia religiosa. Puedes retirar tu consentimiento cuando quieras.": "Controller: Iglesia Bautista de Monterrey, Asociación Religiosa. We will use your name, your email or phone and the fact that you sent this request only to follow up with you. The latter is sensitive data, because it reveals your religious belief. You can withdraw your consent whenever you like.",
-            "Acepto que la Iglesia Bautista de Monterrey me contacte para darme seguimiento y trate mis datos, incluido el dato sensible de mi creencia religiosa, conforme a su": "I agree that Iglesia Bautista de Monterrey may contact me to follow up and process my data, including the sensitive data of my religious belief, in accordance with its",
+            "Acepto que la Iglesia Bautista de Monterrey me contacte para darme seguimiento y trate mis datos, incluido el dato sensible de mi creencia religiosa, conforme a su": "I agree that Monterrey Baptist Church may contact me to follow up and process my data, including the sensitive data of my religious belief, in accordance with its",
             "Contáctenme": "Contact me",
             "Quiero que me contacten": "I'd like to be contacted",
             "Ilustración de una mano sosteniendo un corazón roto": "Illustration of a hand holding a broken heart",

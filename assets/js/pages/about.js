@@ -20,7 +20,7 @@
           <h3 class="leader-card__ministry">${e(item.ministry)}</h3>
           <p class="leader-card__names" data-share-part="">${e(item.names)}</p>
           <p class="leader-card__text" data-share-part="">${e(item.text)}</p>${chips ? `<ul class="chips">${chips}</ul>` : ''}
-${IBMty.shareActions(app, item.flyer || item.logo, item.links)}
+${IBMty.shareActions(app, item.flyer || item.logo, item.links, item.share, true)}
         </div>
       </article>`
     }

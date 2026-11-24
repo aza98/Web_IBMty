@@ -61,6 +61,8 @@
   color: var(--color-on-band-muted);
   font-weight: 500;
   text-decoration: none;
+  /* Whole words; only a word wider than the column (the email) breaks. */
+  overflow-wrap: break-word;
   transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out)
 }
 

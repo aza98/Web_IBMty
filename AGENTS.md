@@ -26,6 +26,7 @@ defines the scope; skills and pending items never authorize extra work. Read onl
 - PWA: `sw.js`, `service-worker/`, `manifest.webmanifest`.
 - Docs (Spanish): `docs/architecture.md`, `docs/development.md`, `docs/offline-pwa.md`,
   `docs/design-review.md`, `docs/status.md` (the only place for pending work and evidence).
+  `docs/ecosystem-design.md` (decisiones compartidas con RIBBI).
 
 ## Hard contracts
 

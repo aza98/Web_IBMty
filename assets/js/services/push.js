@@ -30,6 +30,26 @@
             Promise.resolve(promise).then(resolve, reject).finally(() => clearTimeout(timer))
         })
     }
+    // requestPermission() can stay pending after the person answers (iOS web apps, Chrome's quiet
+    // prompt), which froze the controls on «Activando…». Settle when the permission itself changes,
+    // or after a minute without an answer.
+    function askPermission() {
+        const request = Notification.requestPermission();
+        return new Promise((resolve) => {
+            const started = Date.now();
+            let timer;
+            const finish = () => {
+                clearTimeout(timer);
+                resolve()
+            };
+            const poll = () => {
+                if (Notification.permission !== 'default' || Date.now() - started > 60000) finish();
+                else timer = setTimeout(poll, 400)
+            };
+            timer = setTimeout(poll, 400);
+            Promise.resolve(request).then(finish, finish)
+        })
+    }
     IBMty.register('service:push', {
         init(app) {
             const appId = app.config.services.oneSignalAppId;
@@ -151,7 +171,7 @@
                 ++revision;
                 publish(enabled ? 'enabling' : 'disabling');
                 const action = (async () => {
-                    if (enabled && Notification.permission === 'default') await Notification.requestPermission();
+                    if (enabled && Notification.permission === 'default') await askPermission();
                     if (Notification.permission !== 'granted') return blocked() || 'off';
                     const OneSignal = await sdk();
                     if (!OneSignal.Notifications.isPushSupported()) return 'unsupported';

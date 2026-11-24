@@ -52,6 +52,7 @@
     <script defer src=../assets/js/components/navigation.js></script>
     <script defer src=../assets/js/services/push.js></script>
     <script defer src=../assets/js/components/whatsapp.js></script>
+    <script defer src=../assets/js/components/install-offer.js></script>
     <script defer src=../assets/js/components/push-offer.js></script>
     <script defer src=../assets/js/components/settings-panel.js></script>
     <script defer src=../assets/js/pages/settings.js></script>
@@ -145,43 +146,45 @@
         </section>
         <section class="section settings sheet sheet--paper" aria-label=Ajustes>
             <div class=container>
-                <section class=settings-group aria-labelledby=page-appearance hidden>
-                    <h2 class=settings-group__title id=page-appearance>Aspecto</h2>
-                    <div class=settings-group__card data-appearance></div>
-                </section>
-                <section class=settings-group aria-labelledby=page-language hidden>
-                    <h2 class=settings-group__title id=page-language>Idioma</h2>
-                    <div class=settings-group__card data-language></div>
-                </section>
-                <section class=settings-group aria-labelledby=page-notifications data-push hidden>
-                    <h2 class=settings-group__title id=page-notifications>Notificaciones</h2>
+                <section class=settings-group aria-labelledby=page-prefs>
+                    <h2 class=settings-group__title id=page-prefs>Preferencias</h2>
                     <div class=settings-group__card>
-                        <label class="settings-switch settings-switch--first">
+                        <div class=settings-field data-appearance></div>
+                        <div class=settings-field data-language></div>
+                        <label class=settings-switch data-push hidden>
                             <span class=settings-row__label><span class=settings-icon aria-hidden=true><i class="fa-solid fa-bell icon"></i></span>Avisos de la iglesia</span>
                             <input type=checkbox role=switch data-push-toggle aria-describedby=page-push-status disabled>
                             <span class=settings-switch__track aria-hidden=true></span>
                         </label>
-                    </div>
-                    <p class=settings-panel__note id=page-push-status data-push-status role=status>Comprobando…</p>
-                </section>
-                <section class=settings-group aria-labelledby=page-whatsapp data-whatsapp hidden>
-                    <h2 class=settings-group__title id=page-whatsapp>Ayuda</h2>
-                    <div class=settings-group__card>
-                        <label class="settings-switch settings-switch--first">
+                        <label class=settings-switch data-whatsapp hidden>
                             <span class=settings-row__label><span class=settings-icon aria-hidden=true><i class="fa-brands fa-whatsapp icon"></i></span>Botón de WhatsApp</span>
                             <input type=checkbox role=switch data-whatsapp-toggle aria-describedby=page-whatsapp-note>
                             <span class=settings-switch__track aria-hidden=true></span>
                         </label>
                     </div>
-                    <p class=settings-panel__note id=page-whatsapp-note>Muestra un botón flotante para escribirnos por WhatsApp desde cualquier pantalla.</p>
+                    <p class=settings-panel__note id=page-auto-note>Automático sigue el aspecto claro u oscuro de tu dispositivo.</p>
+                    <p class=settings-panel__note id=page-push-status data-push-status role=status hidden>Comprobando…</p>
+                    <p class=settings-panel__note id=page-whatsapp-note data-whatsapp-note hidden>Muestra un botón flotante para escribirnos por WhatsApp desde cualquier pantalla.</p>
                 </section>
-                <section class=settings-group aria-labelledby=page-help>
-                    <h2 class=settings-group__title id=page-help>Usar esta app</h2>
+                <section class=settings-group aria-labelledby=page-app>
+                    <h2 class=settings-group__title id=page-app>Esta app</h2>
                     <div class=settings-list>
-                        <details>
+                        <div class=settings-app>
+                            <div class=settings-app__id>
+                                <img src=../assets/icons/app/logo.svg alt="" width=48 height=48>
+                                <p><strong>IBMty</strong><span>Versión <span data-release>—</span></span></p>
+                            </div>
+                            <ul class=settings-chips>
+                                <li class=settings-chip data-network-label>—</li>
+                                <li class=settings-chip data-offline-label>—</li>
+                                <li class=settings-chip data-display-label>—</li>
+                            </ul>
+                            <button class="btn-app btn-app--outline" type=button data-check-update><i class="fa-solid fa-arrows-rotate icon" aria-hidden=true></i>Buscar actualizaciones</button>
+                            <p class="settings-panel__note settings-status" data-update-status role=status></p>
+                        </div>
+                        <details data-web-only>
                             <summary class=settings-link><span class=settings-icon aria-hidden=true><i class="fa-solid fa-mobile-screen icon"></i></span>Instalar y abrir la app<i class="fa-solid fa-chevron-right icon settings-link__arrow" aria-hidden=true></i></summary>
-                            <p>Puedes usar el sitio sin instalarlo. Si tu navegador permite instalar la app, aparecerá el botón de instalación.</p>
-                            <button class="btn-app btn-app--outline" type=button data-page-install hidden>Instalar la app</button>
+                            <p>Puedes usar el sitio sin instalarlo. Si tu navegador lo permite, te ofreceremos instalar la app.</p>
                             <p><a href=https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios target=_blank rel=noopener>Guía de instalación para iPhone</a></p>
                             <p><a href="https://support.google.com/chrome/answer/9658361?hl=es" target=_blank rel=noopener>Guía de instalación para Chrome</a></p>
                         </details>
@@ -192,47 +195,21 @@
                         <a class=settings-link href=../pages/about.html#contacto><span class=settings-icon aria-hidden=true><i class="fa-solid fa-comment icon"></i></span>Ver opciones de contacto<i class="fa-solid fa-chevron-right icon settings-link__arrow" aria-hidden=true></i></a>
                     </div>
                 </section>
-                <section class=settings-group aria-labelledby=page-privacy data-analytics hidden>
-                    <h2 class=settings-group__title id=page-privacy>Privacidad</h2>
-                    <div class=settings-group__card>
-                        <label class="settings-switch settings-switch--first">
-                            <span class=settings-row__label><span class=settings-icon aria-hidden=true><i class="fa-solid fa-chart-simple icon"></i></span>Estadísticas de uso</span>
-                            <input type=checkbox role=switch data-analytics-toggle aria-describedby=page-analytics-note>
-                            <span class=settings-switch__track aria-hidden=true></span>
-                        </label>
-                    </div>
-                    <p class=settings-panel__note id=page-analytics-note>Google Analytics nos ayuda a saber qué páginas son útiles. Solo se activa si lo aceptas.</p>
-                </section>
-                <section class=settings-group aria-labelledby=page-links>
-                    <h2 class=settings-group__title id=page-links>Enlaces</h2>
+                <section class=settings-group aria-labelledby=page-privacy>
+                    <h2 class=settings-group__title id=page-privacy>Privacidad y enlaces</h2>
                     <ul class="settings-list settings-links">
+                        <li data-analytics hidden>
+                            <label class="settings-switch settings-switch--row">
+                                <span class=settings-row__label><span class=settings-icon aria-hidden=true><i class="fa-solid fa-chart-simple icon"></i></span>Estadísticas de uso</span>
+                                <input type=checkbox role=switch data-analytics-toggle aria-describedby=page-analytics-note>
+                                <span class=settings-switch__track aria-hidden=true></span>
+                            </label>
+                        </li>
                         <li><a class=settings-link href=https://www.ribbi.org/ target=_blank rel=noopener><span class=settings-icon aria-hidden=true><i class="fa-solid fa-earth-americas icon"></i></span>RIBBI<span class=visually-hidden> (se abre fuera de la app)</span><i class="fa-solid fa-arrow-up-right-from-square icon settings-link__arrow" aria-hidden=true></i></a></li>
                         <li><a class=settings-link href=https://www.saucillo.org.mx/ target=_blank rel=noopener><span class=settings-icon aria-hidden=true><i class="fa-solid fa-earth-americas icon"></i></span>El Saucillo<span class=visually-hidden> (se abre fuera de la app)</span><i class="fa-solid fa-arrow-up-right-from-square icon settings-link__arrow" aria-hidden=true></i></a></li>
                         <li><a class=settings-link href=../pages/privacy.html><span class=settings-icon aria-hidden=true><i class="fa-solid fa-shield-halved icon"></i></span>Aviso de privacidad<i class="fa-solid fa-chevron-right icon settings-link__arrow" aria-hidden=true></i></a></li>
                     </ul>
-                </section>
-                <section class=settings-group aria-labelledby=page-app>
-                    <h2 class=settings-group__title id=page-app>Aplicación</h2>
-                    <dl class=settings-list>
-                        <div class=settings-row>
-                            <dt class=settings-row__label><span class=settings-icon aria-hidden=true><i class="fa-solid fa-circle-info icon"></i></span>Versión</dt>
-                            <dd data-release>—</dd>
-                        </div>
-                        <div class=settings-row>
-                            <dt class=settings-row__label><span class=settings-icon aria-hidden=true><i class="fa-solid fa-wifi icon"></i></span>Conexión</dt>
-                            <dd data-network-label>—</dd>
-                        </div>
-                        <div class=settings-row>
-                            <dt class=settings-row__label><span class=settings-icon aria-hidden=true><i class="fa-solid fa-download icon"></i></span>Uso sin conexión</dt>
-                            <dd data-offline-label>—</dd>
-                        </div>
-                        <div class=settings-row>
-                            <dt class=settings-row__label><span class=settings-icon aria-hidden=true><i class="fa-solid fa-mobile-screen icon"></i></span>Modo</dt>
-                            <dd data-display-label>—</dd>
-                        </div>
-                    </dl>
-                    <button class="btn-app--block btn-app btn-app--outline" type=button data-check-update><i class="fa-solid fa-arrows-rotate icon" aria-hidden=true></i>Buscar actualizaciones</button>
-                    <p class="settings-panel__note settings-status" data-update-status role=status></p>
+                    <p class=settings-panel__note id=page-analytics-note data-analytics-note hidden>Google Analytics nos ayuda a saber qué páginas son útiles. Solo se activa si lo aceptas.</p>
                 </section>
             </div>
         </section>

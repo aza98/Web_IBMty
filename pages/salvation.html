@@ -58,6 +58,7 @@
     <script defer src=../assets/js/components/notices.js></script>
     <script defer src=../assets/js/services/analytics.js></script>
     <script defer src=../assets/js/components/consent.js></script>
+    <script defer src=../assets/js/components/install-offer.js></script>
     <script defer src=../assets/js/components/push-offer.js></script>
     <script defer src=../assets/js/services/forms.js></script>
     <script defer src=../assets/js/pages/salvation.js></script>
@@ -121,6 +122,11 @@
             <p class=salvation-hero__plan>Conoce el plan de Dios para tu vida</p>
             <p class=salvation-hero__text>¡Dios te ama y tiene un plan genial para ti! Al enviar a su Hijo Jesús a la cruz, pagó un precio altísimo para ofrecernos un regalo único.</p>
             <p class=salvation-hero__question>¿Te animas a aceptar este regalo?</p>
+            <div class="salvation-hero__actions btn-row">
+                <a class="btn-app btn-app--primary" href=#pasos>
+                    <i class="fa-solid fa-arrow-down icon" aria-hidden="true"></i>Ver el plan</a>
+                <button class="btn-app btn-app--outline btn-app--icon" type=button title=Compartir data-share-item data-share-title="El mensaje más importante" data-share-text="¡Dios te ama y tiene un plan para ti! Conoce el plan de Dios para tu vida." data-share-url=salvation.html hidden><i class="fa-solid fa-share icon" aria-hidden="true"></i><span class=visually-hidden>Compartir</span></button>
+            </div>
             <svg class="ill salvation-hero__art" viewBox="0 0 240 240" aria-hidden=true focusable=false>
                 <rect class=ill__ring x=48 y=48 width=144 height=144 rx=28 transform="rotate(45 120 120)" />
                 <rect class=ill__ground x=58 y=58 width=124 height=124 rx=22 transform="rotate(45 120 120)" />
@@ -152,11 +158,6 @@
                     <rect class=ill__ribbon x=113 y=96 width=14 height=22 />
                 </g>
             </svg>
-            <div class="salvation-hero__actions btn-row">
-                <a class="btn-app btn-app--primary" href=#pasos>
-                    <i class="fa-solid fa-arrow-down icon" aria-hidden="true"></i>Ver el plan</a>
-                <button class="btn-app btn-app--outline btn-app--icon" type=button title=Compartir data-share-item data-share-title="El mensaje más importante" data-share-text="¡Dios te ama y tiene un plan para ti! Conoce el plan de Dios para tu vida." data-share-url=salvation.html hidden><i class="fa-solid fa-share icon" aria-hidden="true"></i><span class=visually-hidden>Compartir</span></button>
-            </div>
         </section>
         <section class="section steps-section sheet sheet--paper" id=pasos aria-labelledby=steps-title>
             <div class=sheet__diamonds aria-hidden=true><span></span><span></span></div>

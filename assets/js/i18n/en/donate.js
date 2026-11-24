@@ -7,7 +7,7 @@
     IBMty.i18n.add('en', {
         keep: ["Banco Afirme", "Iglesia Bautista de Monterrey, A.R."],
         texts: {
-            "Donativos · Iglesia Bautista de Monterrey": "Giving · Iglesia Bautista de Monterrey",
+            "Donativos · Iglesia Bautista de Monterrey": "Giving · Monterrey Baptist Church",
             "Apoya la obra de Dios con tu ofrenda: datos de transferencia del Fondo Local y del Fondo Misiones.": "Support God's work with your offering: transfer details for the Local Fund and the Missions Fund.",
             "Apoya la obra de Dios con tu ofrenda": "Support God's work with your offering",
             "Haz una transferencia desde la app de tu banco en tres pasos. Este sitio no procesa pagos.": "Make a transfer from your bank's app in three steps. This site does not process payments.",
