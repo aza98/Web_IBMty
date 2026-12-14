@@ -6,7 +6,7 @@
 (function(scope) {
     'use strict';
     scope.IBMTY_RELEASE = Object.freeze({
-        version: '8.2.0',
-        date: '2026-11-23'
+        version: '8.3.0',
+        date: '2026-12-14'
     })
 })(self)

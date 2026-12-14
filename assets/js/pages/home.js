@@ -1,8 +1,8 @@
 /*
  * Home page: countdown to the Sunday live broadcast ([data-countdown]) and the
  * motion only this page has (GSAP + ScrollTrigger): the hero photo drifts and its
- * copy recedes as the first sheet slides over it, the countdown cells settle from
- * the centre, and the QR's diamond ground turns into place. The shared sheet
+ * copy recedes as the first sheet slides over it, the cantata photo
+ * prints fan out, the countdown cells settle from the centre, and the QR's diamond ground turns into place. The shared sheet
  * motion lives in components/animations.js. Without GSAP or under reduced motion
  * nothing moves. Events come from assets/data/events.json.
  */
@@ -93,6 +93,31 @@ ${IBMty.shareActions(app, item.image, item.links, item.share)}
                 scrollTrigger: {
                     ...leaving,
                     end: '75% top'
+                }
+            })
+        }
+        const prints = toArray('.xmas__print');
+        if (prints.length) {
+            // The photos start stacked in the middle and fan out (order: left, right, front).
+            const stacked = [
+                { x: 96, rotation: 10 },
+                { x: -96, rotation: -10 },
+                { y: 36, scale: 0.8 }
+            ];
+            gsap.from(prints, {
+                x: (i) => stacked[i].x || 0,
+                y: (i) => stacked[i].y || 0,
+                rotation: (i) => stacked[i].rotation || 0,
+                scale: (i) => stacked[i].scale || 1,
+                svgOrigin: '0 0',
+                duration: 1.1,
+                ease: 'back.out(1.4)',
+                delay: 0.2,
+                stagger: 0.08,
+                scrollTrigger: {
+                    trigger: '.photos__art',
+                    start: 'top 80%',
+                    once: !0
                 }
             })
         }

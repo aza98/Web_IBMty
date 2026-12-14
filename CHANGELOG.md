@@ -4,6 +4,22 @@ Todos los cambios importantes del proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/).
 
+## [8.3.0] - 2026-12-14
+
+Descarga de las fotos de la cantata de Navidad.
+
+### Agregado
+
+- Inicio: sección «Fotos de la cantata» con ilustración SVG navideña animada y botón de descarga
+  (el enlace de Google Drive va en `links.cantataPhotos` de `assets/js/core/config.js`; vacío, se
+  muestra un aviso de «muy pronto»).
+- La tarjeta de la cantata en Eventos enlaza a las mismas fotos.
+
+### Cambiado
+
+- «Una Esperanza de Navidad» pasa a concluido, con texto y mensaje para compartir en pasado.
+- Sin eventos próximos, el carrusel abre en el concluido más reciente.
+
 ## [8.2.0] - 2026-11-23
 
 Estado sin conexión como botón flotante, mensajes de invitación al compartir y correcciones de

@@ -142,7 +142,7 @@ Executable values for both themes live in [tokens.css](assets/css/core/tokens.cs
 
 | Screen | Main pattern | Specific CSS / JS |
 | --- | --- | --- |
-| [Inicio](index.html) | Photo hero, month line, events (`assets/data/events.json`), broadcast and Bible resources | `assets/css/pages/home.css`, `assets/js/pages/home.js` |
+| [Inicio](index.html) | Photo hero, cantata photo download (seasonal), month line, events (`assets/data/events.json`), broadcast and Bible resources | `assets/css/pages/home.css`, `assets/js/pages/home.js` |
 | [Nosotros](pages/about.html) | Tabs for philosophy, history, the missionary stage (map + one card, JSON), ministries, visit and contact | `assets/css/pages/about.css`, `assets/js/pages/about.js` |
 | [Salvación](pages/salvation.html) | Diamond path, illustrations, decision and modal | `assets/css/pages/salvation.css`, `assets/js/pages/salvation.js` |
 | [Donativos](pages/donate.html) | Choose a fund, copy details and prepare a transfer | `assets/css/pages/donate.css`, `assets/js/components/copy.js` |
@@ -174,6 +174,10 @@ contracts.
 | Broadcast band | Video first on phones, schedule/countdown second; two columns from 1024 px. The scheduled window says «Horario del servicio» and keeps the time visible. Only a fetched live result says «En vivo ahora»; cached live content says «Transmisión por confirmar». Keep the recording label and a direct channel link beside the video fallback, separate from Subscribe. Under the countdown one row holds «Abrir canal de YouTube» (the primary: watching comes first), «Suscríbete» (light) and Compartir as an icon. Share uses the selected destination. |
 | Home and journeys | Primary hero action: «Ver en vivo» (members first, same destination as the «Transmisión en vivo» section); Nosotros opens with an «En esta página» index of underlined text links (not pills); Donativos says it is a bank transfer and names each step as an action |
 
+- Home's cantata sheet (`#fotos-cantata`) is seasonal: it sits under the hero while the
+  memory is fresh. Its one action opens `links.cantataPhotos` (Google Drive); while that is
+  empty only the pending note shows. The night-window SVG is decorative (`aria-hidden`), keeps
+  the same colours in both themes, and its loops and photo fan-out stop under reduced motion.
 - Fund selection works with CSS; copying and copy progress need JS. Never describe the whole
   transfer as JS-free.
 - The installed tab bar keeps five direct destinations when labels fit. Below 22 root-font

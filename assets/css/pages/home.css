@@ -107,8 +107,152 @@ body[data-page="home"] {
   font-weight: 500
 }
 
+.photos,
 .events {
   padding-top: var(--space-6)
+}
+
+/* Christmas cantata photos: copy, night-window illustration, then the download. */
+.photos__layout {
+  display: grid;
+  grid-template-areas: "intro" "art" "action";
+  gap: var(--space-4)
+}
+
+.photos__intro {
+  grid-area: intro
+}
+
+.photos__text {
+  max-width: 48ch;
+  margin: var(--space-3) 0 0
+}
+
+.photos__art {
+  grid-area: art;
+  width: 100%;
+  max-width: 32rem;
+  margin: 0;
+  justify-self: center
+}
+
+.photos__action {
+  grid-area: action
+}
+
+@media (min-width:768px) {
+  .photos__layout {
+    grid-template-areas: "intro art" "action art";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: var(--space-5)
+  }
+
+  .photos__intro {
+    align-self: end
+  }
+
+  .photos__action {
+    align-self: start
+  }
+
+  .photos__art {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: center
+  }
+}
+
+/* Illustration: the same night in both themes, so it uses primitives. */
+.xmas {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 20px rgb(13 11 8 / .22))
+}
+
+.xmas__sky-top { stop-color: var(--stone-950) }
+.xmas__sky-bottom { stop-color: var(--cyan-850) }
+.xmas__window { stroke: var(--color-band-line) }
+.xmas__stars { fill: var(--cyan-100) }
+.xmas__wire { fill: none; stroke: var(--stone-500); stroke-width: 1.5 }
+.xmas__bulbs :nth-child(4n+1) { fill: var(--red-300) }
+.xmas__bulbs :nth-child(4n+2) { fill: var(--clay-300) }
+.xmas__bulbs :nth-child(4n+3) { fill: var(--green-300) }
+.xmas__bulbs :nth-child(4n) { fill: var(--cyan-300) }
+.xmas__star rect { fill: none; stroke: var(--cyan-500); stroke-width: 1.5; opacity: .6 }
+.xmas__star path { fill: var(--white) }
+.xmas__snow { fill: var(--cyan-50) }
+.xmas__paper { fill: var(--stone-50) }
+.xmas__caption { stroke: var(--stone-350); stroke-width: 4; stroke-linecap: round }
+.xmas__choir { fill: var(--clay-900) }
+.xmas__robe { fill: var(--red-600) }
+.xmas__robe-alt { fill: var(--green-700) }
+.xmas__skin { fill: var(--ill-skin) }
+.xmas__skin-light { fill: var(--ill-skin-light) }
+.xmas__skin-deep { fill: var(--ill-skin-deep) }
+.xmas__collar { fill: var(--white) }
+.xmas__mouth { fill: var(--stone-900) }
+.xmas__note { fill: var(--clay-300) }
+.xmas__night { fill: var(--cyan-900) }
+.xmas__trunk { fill: var(--ill-wood) }
+.xmas__tree-deep { fill: var(--green-700) }
+.xmas__tree { fill: var(--green-500) }
+.xmas__ornaments circle:nth-child(odd) { fill: var(--red-300) }
+.xmas__ornaments circle:nth-child(even) { fill: var(--cyan-100) }
+.xmas__topper { fill: var(--clay-300) }
+.xmas__gift { fill: var(--red-600) }
+.xmas__ribbon { stroke: var(--stone-50); stroke-width: 2.5 }
+.xmas__table { fill: var(--clay-50) }
+.xmas__steam { fill: none; stroke: var(--stone-400); stroke-width: 3; stroke-linecap: round }
+.xmas__mug { fill: var(--red-600) }
+.xmas__heart { fill: var(--stone-50) }
+.xmas__handle { fill: none; stroke: var(--red-600); stroke-width: 6 }
+.xmas__cocoa { fill: var(--ill-wood-deep) }
+.xmas__churro { stroke: var(--ill-wood-light); stroke-width: 9; stroke-linecap: round }
+.xmas__ridges { stroke: var(--ill-wood); stroke-width: 9; stroke-dasharray: 2 6 }
+.xmas__flakes { fill: var(--white); opacity: .85 }
+
+.xmas__flakes circle {
+  transform: translateY(70px)
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .xmas__flakes circle { animation: xmas-fall 9s linear infinite }
+  .xmas__flakes circle:nth-child(3n+2) { animation-duration: 12s }
+  .xmas__flakes circle:nth-child(3n) { animation-duration: 7.5s }
+  .xmas__flakes circle:nth-child(2n) { animation-delay: -4s }
+  .xmas__flakes circle:nth-child(3n+1) { animation-delay: -6.5s }
+  .xmas__flakes circle:nth-child(4n+3) { animation-delay: -2s }
+  .xmas__flakes circle:nth-child(5n) { animation-delay: -8s }
+  .xmas__bulbs ellipse { animation: xmas-blink 2.4s ease-in-out infinite }
+  .xmas__bulbs ellipse:nth-child(even) { animation-delay: -1.2s }
+  .xmas__star path { animation: xmas-shine 3.2s ease-in-out infinite; transform-origin: 180px 48px }
+  .xmas__note { animation: xmas-float 2.8s ease-in-out infinite }
+  .xmas__note--late { animation-delay: -1.4s }
+  .xmas__steam { animation: xmas-steam 3s ease-in-out infinite }
+}
+
+@keyframes xmas-fall {
+  from { transform: translateY(0) }
+  to { transform: translate(14px, 300px) }
+}
+
+@keyframes xmas-blink {
+  50% { opacity: .35 }
+}
+
+@keyframes xmas-shine {
+  50% { transform: scale(.78) }
+}
+
+@keyframes xmas-float {
+  50% { transform: translateY(-5px) }
+}
+
+@keyframes xmas-steam {
+  50% { opacity: .25; transform: translateY(-4px) }
 }
 
 .live .container {

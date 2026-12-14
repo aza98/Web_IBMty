@@ -96,8 +96,8 @@
   {
     "id": "evento-una-esperanza-de-navidad",
     "label": "dic",
-    "status": "upcoming",
-    "statusText": "Próximamente",
+    "status": "past",
+    "statusText": "Concluido",
     "image": "assets/images/events/christmas-cantata.webp",
     "imageAlt": "Cartel de Una Esperanza de Navidad, cantata navideña, 5 y 6 de diciembre de 2026 a las 6 PM, entrada libre",
     "lazy": true,
@@ -105,8 +105,15 @@
     "datetime": "2026-12-05",
     "date": "5 y 6 de diciembre de 2026",
     "place": null,
-    "text": "Cantata navideña con entrada libre a las 6 PM. Disfruta coro navideño, churros y chocolate, sets de fotografía, y tómate una foto con Santa para entregarle tu cartita.",
-    "links": [],
-    "share": "🎄 ¡Te invitamos a nuestra cantata navideña! Coro, churros con chocolate 🍫, sets de fotografía y foto con Santa 🎅 para entregarle tu cartita. Ven con tu familia.\n🗓️ 5 y 6 de diciembre · 🕕 6 PM · Entrada libre"
+    "text": "Cantata navideña con entrada libre. Disfrutamos coro navideño, churros y chocolate, sets de fotografía y fotos con Santa.",
+    "links": [
+      {
+        "icon": "download",
+        "label": "Descargar las fotos",
+        "url": "https://drive.google.com/drive/folders/1nBSZ-UD0IanL1pmb_urlr6VZ-XL19hhn",
+        "family": "solid"
+      }
+    ],
+    "share": "🎄 ¡Gracias por acompañarnos en Una Esperanza de Navidad! Coro, churros con chocolate 🍫 y muchas fotos para recordar. ¡Feliz Navidad! ✨"
   }
 ]

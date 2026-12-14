@@ -5,7 +5,7 @@
  * data-label whose marker travels to the active slide) and an optional sibling
  * [data-carousel-nav] with [data-carousel-prev] / [data-carousel-next] buttons, which loop from
  * the last slide to the first, and [data-carousel-count] («3 de 9»). Opens on the slide named
- * by the URL hash, otherwise the first with data-status="upcoming".
+ * by the URL hash, otherwise the first with data-status="upcoming", otherwise the last "past" one.
  */
 (function(IBMty) {
     'use strict';
@@ -95,7 +95,11 @@
         }
         new ResizeObserver(() => { settle(); mark(current) }).observe(track);
         const linked = location.hash ? slides.findIndex((slide) => `#${slide.id}` === location.hash) : -1;
-        go(linked >= 0 ? linked : Math.max(slides.findIndex((slide) => slide.dataset.status === 'upcoming'), 0), 'instant');
+        const statuses = slides.map((slide) => slide.dataset.status);
+        const upcoming = statuses.indexOf('upcoming');
+        // Nothing upcoming: open on the latest finished event, not the oldest.
+        const fallback = upcoming >= 0 ? upcoming : Math.max(statuses.lastIndexOf('past'), 0);
+        go(linked >= 0 ? linked : fallback, 'instant');
         root.dataset.carouselReady = ''
     }
     IBMty.register('component:carousel', {

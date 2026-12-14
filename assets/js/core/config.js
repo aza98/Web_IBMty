@@ -43,7 +43,9 @@
 
         links: Object.freeze({
             youversion: 'https://www.bible.com/organizations/eb81cf60-79a0-496a-b2f4-13d0f42e0a15',
-            bible: 'https://www.bible.com/es/versions/149-rvr1960-biblia-reina-valera-1960'
+            bible: 'https://www.bible.com/es/versions/149-rvr1960-biblia-reina-valera-1960',
+            // Carpeta de Google Drive con las fotos de la cantata de Navidad; vacía, el botón no se muestra.
+            cantataPhotos: 'https://drive.google.com/drive/folders/1nBSZ-UD0IanL1pmb_urlr6VZ-XL19hhn'
         }),
 
         services: Object.freeze({

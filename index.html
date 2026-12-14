@@ -62,6 +62,7 @@
     <script defer src=assets/js/components/install-offer.js></script>
     <script defer src=assets/js/components/push-offer.js></script>
     <script defer src=assets/js/services/forms.js></script>
+    <script defer src=assets/js/components/config-bindings.js></script>
     <script defer src=assets/js/components/carousel.js></script>
     <script defer src=assets/js/components/animations.js></script>
     <script defer src=assets/js/components/video.js></script>
@@ -125,6 +126,90 @@
                     <a class="btn-app btn-app--light" href=pages/about.html>
                         <i class="fa-solid fa-church icon" aria-hidden="true"></i>Conócenos
                     </a>
+                </div>
+            </div>
+        </section>
+        <section class="section photos sheet sheet--atmosphere" id=fotos-cantata aria-labelledby=photos-title>
+            <div class=sheet__diamonds aria-hidden=true><span></span><span></span></div>
+            <div class="container photos__layout">
+                <div class=photos__intro>
+                    <h2 class=section-title id=photos-title data-reveal>Fotos de la cantata</h2>
+                    <p class=section-lead data-reveal>Una Esperanza de Navidad</p>
+                    <p class=photos__text data-reveal>¡Gracias por acompañarnos! Descarga tus fotos y guarda el recuerdo de esta Navidad con tu familia.</p>
+                </div>
+                <figure class=photos__art data-reveal>
+                    <svg class=xmas viewBox="0 0 360 300" aria-hidden=true focusable=false>
+                        <defs>
+                            <linearGradient id=xmas-sky x1=0 y1=0 x2=0 y2=1>
+                                <stop offset=0 class=xmas__sky-top />
+                                <stop offset=1 class=xmas__sky-bottom />
+                            </linearGradient>
+                            <clipPath id=xmas-window><rect x=8 y=8 width=344 height=284 rx=24 /></clipPath>
+                        </defs>
+                        <rect class=xmas__window x=8 y=8 width=344 height=284 rx=24 fill="url(#xmas-sky)" />
+                        <g clip-path="url(#xmas-window)">
+                            <g class=xmas__stars><rect x=32 y=86 width=4 height=4 transform="rotate(45 34 88)" /><rect x=66 y=104 width=3 height=3 transform="rotate(45 67.5 105.5)" /><rect x=128 y=78 width=3 height=3 transform="rotate(45 129.5 79.5)" /><rect x=230 y=72 width=4 height=4 transform="rotate(45 232 74)" /><rect x=302 y=98 width=3 height=3 transform="rotate(45 303.5 99.5)" /><rect x=330 y=70 width=4 height=4 transform="rotate(45 332 72)" /><rect x=154 y=24 width=3 height=3 transform="rotate(45 155.5 25.5)" /><rect x=206 y=20 width=3 height=3 transform="rotate(45 207.5 21.5)" /><rect x=24 y=150 width=3 height=3 transform="rotate(45 25.5 151.5)" /><rect x=336 y=142 width=3 height=3 transform="rotate(45 337.5 143.5)" /></g>
+                            <path class=xmas__wire d="M8 30Q75 80 150 30M210 30Q285 80 352 30" />
+                            <g class=xmas__bulbs><ellipse cx=35 cy=52 rx=3.6 ry=5 /><ellipse cx=63 cy=60 rx=3.6 ry=5 /><ellipse cx=91 cy=60 rx=3.6 ry=5 /><ellipse cx=120 cy=52 rx=3.6 ry=5 /><ellipse cx=240 cy=52 rx=3.6 ry=5 /><ellipse cx=269 cy=60 rx=3.6 ry=5 /><ellipse cx=297 cy=60 rx=3.6 ry=5 /><ellipse cx=325 cy=52 rx=3.6 ry=5 /></g>
+                            <g class=xmas__star>
+                                <rect x=165 y=33 width=30 height=30 rx=4 transform="rotate(45 180 48)" />
+                                <path d="M180 22Q183 45 206 48Q183 51 180 74Q177 51 154 48Q177 45 180 22Z" />
+                            </g>
+                            <path class=xmas__snow d="M8 252Q90 226 180 250T352 240V292H8Z" />
+                            <g transform="translate(82 170) rotate(-10)">
+                                <g class=xmas__print>
+                                    <rect class=xmas__paper x=-54 y=-66 width=108 height=132 rx=6 />
+                                    <rect class=xmas__choir x=-48 y=-60 width=96 height=96 rx=3 />
+                                    <g class=xmas__robe><path d="M-42 36V18a13 13 0 0 1 26 0V36ZM16 36V18a13 13 0 0 1 26 0V36Z" /></g>
+                                    <path class=xmas__robe-alt d="M-15 36V10a15 15 0 0 1 30 0V36Z" />
+                                    <circle class=xmas__skin cx=-29 cy=-6 r=10 />
+                                    <circle class=xmas__skin-light cx=0 cy=-16 r=11 />
+                                    <circle class=xmas__skin-deep cx=29 cy=-6 r=10 />
+                                    <path class=xmas__collar d="M-36 6l7 8 7-8ZM-8-4l8 10 8-10ZM22 6l7 8 7-8Z" />
+                                    <g class=xmas__mouth><circle cx=-29 cy=-3 r=2.4 /><circle cx=0 cy=-12 r=2.8 /><circle cx=29 cy=-3 r=2.4 /></g>
+                                    <g class=xmas__note><ellipse cx=-31 cy=-31 rx=5 ry=4 /><path d="M-27-31v-19l10 4v5l-7-3v13Z" /></g>
+                                    <g class="xmas__note xmas__note--late"><ellipse cx=25 cy=-33 rx=4 ry=3.2 /><path d="M28-33v-15l9 3v4l-6-2v10Z" /></g>
+                                    <path class=xmas__caption d="M-20 52H20" />
+                                </g>
+                            </g>
+                            <g transform="translate(278 170) rotate(10)">
+                                <g class=xmas__print>
+                                    <rect class=xmas__paper x=-54 y=-66 width=108 height=132 rx=6 />
+                                    <rect class=xmas__table x=-48 y=-60 width=96 height=96 rx=3 />
+                                    <path class=xmas__steam d="M-24-24q-8-9 0-17t0-15M-8-24q-8-9 0-17t0-15" />
+                                    <path class=xmas__handle d="M6-5h5a10 10 0 0 1 0 20H6" />
+                                    <path class=xmas__mug d="M-34-14h42v30a10 10 0 0 1-10 10h-22a10 10 0 0 1-10-10Z" />
+                                    <ellipse class=xmas__cocoa cx=-13 cy=-14 rx=21 ry=5 />
+                                    <path class=xmas__heart d="M-13 15c-14-8-8-18 0-11 8-7 14 3 0 11Z" />
+                                    <path class=xmas__churro d="M20 26 38-32M32 28 45-12" />
+                                    <path class=xmas__ridges d="M20 26 38-32M32 28 45-12" />
+                                    <path class=xmas__caption d="M-20 52H20" />
+                                </g>
+                            </g>
+                            <g transform="translate(180 164) rotate(-2) scale(1.14)">
+                                <g class=xmas__print>
+                                    <rect class=xmas__paper x=-54 y=-66 width=108 height=132 rx=6 />
+                                    <rect class=xmas__night x=-48 y=-60 width=96 height=96 rx=3 />
+                                    <path class=xmas__snow d="M-48 24q26-10 52-2t44-4v15a3 3 0 0 1-3 3h-90a3 3 0 0 1-3-3Z" />
+                                    <rect class=xmas__trunk x=-5 y=20 width=10 height=10 />
+                                    <path class=xmas__tree-deep d="M0-22 32 22h-64Z" />
+                                    <path class=xmas__tree d="M0-36 25 3h-50ZM0-48 18-17h-36Z" />
+                                    <g class=xmas__ornaments><circle cx=-8 cy=-24 r=3 /><circle cx=9 cy=-8 r=3 /><circle cx=-13 cy=-2 r=3 /><circle cx=15 cy=14 r=3 /><circle cx=-18 cy=15 r=3 /><circle cx=1 cy=8 r=3 /></g>
+                                    <rect class=xmas__topper x=-5 y=-53 width=10 height=10 rx=1.5 transform="rotate(45 0 -48)" />
+                                    <rect class=xmas__gift x=24 y=18 width=18 height=14 rx=2 />
+                                    <path class=xmas__ribbon d="M33 18v14M24 23h18" />
+                                    <path class=xmas__caption d="M-20 52H20" />
+                                </g>
+                            </g>
+                            <g class=xmas__flakes><circle cx=30 cy=0 r=2 /><circle cx=58 cy=0 r=1.4 /><circle cx=92 cy=0 r=2.4 /><circle cx=118 cy=0 r=1.6 /><circle cx=146 cy=0 r=2 /><circle cx=174 cy=0 r=1.4 /><circle cx=204 cy=0 r=2.4 /><circle cx=232 cy=0 r=1.6 /><circle cx=258 cy=0 r=2 /><circle cx=286 cy=0 r=1.4 /><circle cx=312 cy=0 r=2.4 /><circle cx=338 cy=0 r=1.8 /></g>
+                        </g>
+                    </svg>
+                </figure>
+                <div class=photos__action data-reveal>
+                    <a class="btn-app--block btn-app btn-app--primary" data-config=links.cantataPhotos data-config-as=href target=_blank rel=noopener aria-disabled=true>
+                        <i class="fa-solid fa-download icon" aria-hidden="true"></i>Descargar las fotos
+                    </a>
+                    <p class=config-pending data-config-pending=links.cantataPhotos>Estamos preparando las fotos. Muy pronto podrás descargarlas aquí.</p>
                 </div>
             </div>
         </section>
