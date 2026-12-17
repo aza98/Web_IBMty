@@ -4,6 +4,12 @@ Todos los cambios importantes del proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/).
 
+## [8.3.1] - 2026-12-17
+
+### Cambiado
+
+- Se quitaron comentarios de `assets/js/core/config.js`, sin cambios en la configuración.
+
 ## [8.3.0] - 2026-12-14
 
 Descarga de las fotos de la cantata de Navidad.
