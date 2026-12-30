@@ -1,91 +1,218 @@
-/*
- * Styles specific to pages/privacy.html. The notice is one sheet
- * (components/sheets.css) over the hero; the footer closes the stack.
- */
-.privacy-ill__lock-arch {
-  fill: none;
-  stroke: var(--white);
-  stroke-linecap: round;
-  stroke-width: 3
+body[data-page="privacy"] {
+  --section-space: var(--section-compact);
+  --privacy-width: 39rem
 }
 
-.privacy {
-  padding-top: var(--space-6)
+.privacy-hero,
+.privacy>.container {
+  max-width: calc(var(--privacy-width) + var(--gutter) * 2)
 }
 
-.privacy-hero .hero__diamonds span:nth-child(1) {
-  width: clamp(7rem, 15vw, 13rem);
-  right: 6%;
-  top: 18%
+.privacy-hero {
+  container-type: inline-size;
+  padding-top: var(--chrome-limit)
 }
 
-.privacy-hero .hero__diamonds span:nth-child(2) {
-  width: clamp(3.5rem, 7vw, 6rem);
-  right: 28%;
-  bottom: 20%;
-  border-width: 1.5px
+.privacy-hero .hero__diamonds {
+  width: 100%
 }
 
-.privacy-hero .hero__diamonds span:nth-child(3) {
-  width: clamp(3rem, 5vw, 4.5rem);
+.privacy-hero .hero__diamonds span:first-child {
+  width: clamp(6rem, 12vw, 12rem);
+  right: 3%;
+  top: 12%
+}
+
+.privacy-hero .hero__diamonds span:last-child {
+  width: clamp(3rem, 6vw, 6rem);
   left: -2%;
-  top: 34%;
+  bottom: 20%;
   border-width: 1px
 }
 
-.container.privacy__inner {
-  max-width: calc(var(--reading-max) + var(--gutter) * 2)
+.privacy-hero .title-display {
+  margin-bottom: var(--space-2);
+  font-size: min(var(--text-display-compact), 14vw)
+}
+
+.privacy-trail ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-compact)
+}
+
+.privacy-trail li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2)
+}
+
+.privacy-trail li+li::before {
+  content: "/";
+  color: var(--color-text-muted)
+}
+
+.privacy-trail a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-min-height);
+  min-width: var(--control-min-height)
+}
+
+.privacy-trail [aria-current] {
+  color: var(--color-heading);
+  font-weight: 600;
+  text-decoration: none
 }
 
 .privacy__date {
-  color: var(--color-text-muted);
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-secondary);
   font-size: var(--text-small);
-  font-weight: 600
+  font-weight: 500
 }
 
-.essentials {
-  margin-block: var(--space-4) var(--space-5);
-  padding: clamp(1.25rem, 2vw + 0.75rem, 2rem);
-  border-radius: var(--radius-lg);
-  background: var(--color-brand-tint);
-  box-shadow: var(--shadow-card)
+.privacy__date .icon {
+  color: var(--color-brand-strong);
+  margin-right: var(--space-2)
 }
 
-.essentials__title {
-  margin-bottom: var(--space-1)
+.privacy__date time {
+  display: inline-block
 }
 
-.essentials__lead {
-  color: var(--color-text-secondary)
+.privacy-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: center;
+  margin-top: var(--space-3);
+  gap: var(--space-2)
+}
+
+.privacy-topics a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: var(--space-2) .75rem;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-heading);
+  font-size: clamp(var(--text-small), 1.75vw, var(--text-compact));
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none
+}
+
+.privacy-topics .icon,
+.arco-contact h3 .icon {
+  color: var(--color-brand-strong)
+}
+
+.privacy-topics .icon:last-child {
+  margin-inline-start: auto;
+  width: 1em;
+  height: 1em
+}
+
+.privacy-topics a:is(:hover, :focus-visible) {
+  background: var(--color-brand-tint-strong)
+}
+
+@container (max-width: 22rem) {
+  .privacy-topics .icon:last-child {
+    display: none
+  }
+}
+
+@container (max-width: 19rem) {
+  .privacy-topics a {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-1)
+  }
+}
+
+@container (max-width: 15rem) {
+  .privacy-topics {
+    grid-template-columns: 1fr
+  }
+}
+
+.privacy-hero .prompt-card--inline {
+  max-width: 30rem;
+  margin-inline: auto
+}
+
+.privacy .title-lg {
+  margin: 0;
+  font-size: var(--text-title-compact)
+}
+
+.essentials__body {
+  container-type: inline-size
 }
 
 .essentials__list {
   display: grid;
-  gap: var(--space-3);
-  margin: var(--space-4) 0
+  gap: var(--space-3) var(--space-4);
+  margin: var(--space-3) 0
 }
 
 .essentials__item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: var(--space-1);
-  padding: var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--color-bg)
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border)
+}
+
+.essentials__item dt,
+.arco-contact h3,
+.disclosure__title {
+  display: flex;
+  align-items: center;
+  gap: .48em
 }
 
 .essentials__item dt {
-  color: var(--color-brand-strong);
-  font-family: var(--font-primary);
-  font-size: var(--text-heading-sm);
-  font-weight: 700;
-  line-height: var(--leading-heading)
+  color: var(--color-heading);
+  font: 700 1.25rem/var(--leading-heading) var(--font-primary)
 }
 
 .essentials__item dd {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-secondary);
+  line-height: 1.6
+}
+
+.arco-contact {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-brand-tint)
+}
+
+.arco-contact h3 {
+  margin: 0 0 var(--space-1);
+  font-size: 1.125rem
+}
+
+.privacy .config-pending {
+  max-width: var(--reading-max);
   margin: 0;
-  color: var(--color-text-secondary)
+  font-size: var(--text-compact);
+  font-weight: 400
+}
+
+.privacy a[data-config-draft]:not([href]) {
+  display: none
+}
+
+.privacy-notice {
+  container-type: inline-size;
+  margin-top: calc(var(--section-space) + var(--space-2))
 }
 
 .privacy__tools {
@@ -93,44 +220,36 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  margin-block: var(--space-5) var(--space-3)
+  gap: var(--space-2);
+  margin-bottom: var(--space-3)
 }
 
-.privacy__contents {
-  margin: 0
-}
-
-[data-disclosure-all] .icon {
-  transition: transform var(--dur-slow) var(--ease-out)
+.privacy__tools .btn-app {
+  padding-inline: .75rem
 }
 
 [data-disclosure-all][aria-expanded="true"] .icon {
   transform: rotate(180deg)
 }
 
-@media (prefers-reduced-motion:reduce) {
-  [data-disclosure-all] .icon {
-    transition: none
-  }
-}
-
 .disclosures {
-  border-top: 1px solid var(--color-border)
+  min-width: 0;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface)
 }
 
-.disclosure {
-  border-bottom: 1px solid var(--color-border)
+.disclosure+.disclosure {
+  border-top: 1px solid var(--color-border)
 }
 
 .disclosure__summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  min-height: var(--control-min-height);
-  padding-block: var(--space-4);
-  cursor: pointer;
+  gap: var(--space-2);
+  min-height: 3.5rem;
+  padding-block: .75rem;
   list-style: none
 }
 
@@ -140,64 +259,162 @@
 
 .disclosure__title {
   margin: 0;
-  font-size: var(--text-heading-sm)
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  text-wrap: pretty
 }
 
-.disclosure__summary::after {
-  content: "";
-  flex: none;
-  width: .85rem;
-  height: .85rem;
-  margin-right: .3rem;
-  border: 2px solid var(--color-heading);
-  border-radius: 2px;
-  transform: rotate(45deg);
-  transition: transform var(--dur-slow) var(--ease-out), background-color var(--dur-slow) var(--ease-out), border-color var(--dur-slow) var(--ease-out)
+.disclosure__summary>.icon {
+  width: 1em;
+  height: 1em;
+  color: var(--color-brand-strong);
+  transform: rotate(90deg)
 }
 
-.disclosure[open]>.disclosure__summary::after {
-  border-color: var(--color-brand);
-  background: var(--color-brand);
-  transform: rotate(135deg)
+.disclosure[open] .disclosure__summary>.icon {
+  transform: rotate(-90deg)
 }
 
-@media (prefers-reduced-motion:reduce) {
-  .disclosure__summary::after {
-    transition-property: background-color, border-color
-  }
-}
-
-.disclosure[open]>.disclosure__summary .disclosure__title,
+.disclosure[open] .disclosure__title,
 .disclosure__summary:hover .disclosure__title {
   color: var(--color-brand-strong)
 }
 
-.disclosure::details-content {
-  overflow: clip;
-  contain: layout
+@media screen and (min-height:540px) {
+  .disclosure[open]>.disclosure__summary {
+    position: sticky;
+    top: calc(var(--safe-top) + var(--nav-height) + var(--space-4));
+    z-index: 1;
+    background: var(--color-surface);
+    box-shadow: 0 1px var(--color-border)
+  }
 }
 
-.disclosure:not([open])::details-content {
-  block-size: 0
+@container (max-width: 19rem) {
+  .disclosure[open]>.disclosure__summary {
+    position: static
+  }
+}
+
+@container (max-width: 13rem) {
+  .disclosures {
+    padding-inline: 12px
+  }
+
+  .disclosure__title,
+  .arco-contact h3 {
+    flex-direction: column;
+    align-items: start
+  }
+}
+
+@media (min-width:48em) {
+  body[data-page="privacy"] {
+    --privacy-width: 46rem
+  }
+
+  .disclosures {
+    padding-inline: var(--space-4)
+  }
+
+  @container (min-width: 36rem) {
+    .essentials__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+  }
+}
+
+@media screen and (min-width:62em) {
+  body[data-page="privacy"] {
+    --privacy-width: 63rem
+  }
+
+  .privacy-hero,
+  .privacy>.container {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--space-5)
+  }
+
+  .privacy-hero {
+    grid-template-columns: 1.15fr 1fr
+  }
+
+  .privacy-trail {
+    grid-column: 1 / -1
+  }
+
+  .privacy-topics,
+  .essentials__list {
+    margin-top: 0
+  }
+
+  .essentials__item:first-child {
+    padding-top: 0;
+    border-top: 0
+  }
+
+  @container (min-width: 36rem) {
+    .essentials__item:nth-child(2) {
+      padding-top: 0;
+      border-top: 0
+    }
+  }
+
+  .privacy__tools {
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-3)
+  }
+
+  .privacy__top {
+    grid-column: 2
+  }
 }
 
 @media (prefers-reduced-motion:no-preference) {
-  .disclosure::details-content {
-    interpolate-size: allow-keywords;
-    transition: block-size var(--dur-base) var(--ease-out), content-visibility var(--dur-base);
-    transition-behavior: allow-discrete
+  .disclosure:target[open] .disclosure__title .icon {
+    animation: accent-in var(--dur-slow) var(--ease-out)
+  }
+
+  .disclosure__summary>.icon,
+  [data-disclosure-all] .icon {
+    transition: transform var(--dur-base) var(--ease-out)
+  }
+
+  .disclosure[open]:not(:target) .disclosure__body {
+    transition: opacity var(--dur-fast) ease-out
+  }
+
+  @starting-style {
+    .disclosure[open]:not(:target) .disclosure__summary:focus + .disclosure__body {
+      opacity: .7
+    }
   }
 }
 
 .disclosure__inner {
-  padding-bottom: var(--space-4)
+  max-width: var(--reading-max);
+  padding-block: var(--space-3) var(--space-4);
+  line-height: 1.65
+}
+
+.doc p {
+  line-height: inherit
+}
+
+.doc>:last-child {
+  margin-bottom: 0
 }
 
 .doc h4 {
   margin: var(--space-4) 0 var(--space-2);
   font-family: var(--font-secondary);
-  font-size: 1rem;
-  line-height: 1.2
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: normal
 }
 
 .doc h4:first-child {
@@ -228,27 +445,31 @@
   transform: rotate(45deg)
 }
 
+.doc a[href^="https://"]:not(.btn-app) {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-min-height);
+  max-width: 100%
+}
+
+.arco-note {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-compact);
+  color: var(--color-text-secondary)
+}
+
+a:not([href]) + .arco-note {
+  display: none
+}
+
 .doc .btn-app {
   margin-top: var(--space-2)
 }
 
 .privacy__top {
-  margin-top: var(--space-5)
-}
-
-.privacy__top .icon {
-  transform: rotate(-90deg)
-}
-
-@media (min-width:768px) {
-  .essentials__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4)
-  }
-
-  .essentials__item {
-    grid-template-rows: auto 1fr
-  }
+  display: flex;
+  width: fit-content;
+  margin: var(--space-4) auto 0
 }
 
 @media print {
@@ -256,28 +477,35 @@
   .site-header,
   .tabbar,
   .site-footer,
-  .page-hero__art,
-  .privacy__tools,
+  .privacy-trail,
+  .privacy-topics,
+  .disclosure__summary>.icon,
   .privacy__top,
   .btn-app {
     display: none !important
   }
 
+  .disclosures,
+  .arco-contact {
+    padding: 0;
+    background: none
+  }
+
+  .disclosure__summary,
+  .doc h4 {
+    break-after: avoid
+  }
+
+  .essentials__item,
+  .arco-contact {
+    break-inside: avoid
+  }
+
   .privacy-hero {
     display: block;
-    padding-top: 0;
+    padding-block: 0;
     background: none;
     border-image: none
-  }
-
-  .essentials {
-    background: none;
-    box-shadow: none;
-    padding: 0
-  }
-
-  .disclosure__summary::after {
-    display: none
   }
 
   .doc a:not([href^="https://policies"]):not([href^="https://tools"])::after {

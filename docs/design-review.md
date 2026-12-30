@@ -19,8 +19,10 @@ texto nuevo.
 - Conserva el uso con teclado, el foco visible, las etiquetas, los mensajes de error y los
   estados ARIA. Comprueba objetivos táctiles de al menos 44 px y el área real que se puede
   pulsar.
-- Usa iconos funcionales de Font Awesome y conserva los nombres accesibles. Las llamadas a la
+- Usa los símbolos de `assets/icons/ui.svg` y conserva los nombres accesibles. Las llamadas a la
   acción de cada sección deben caber en el móvil y ocupar todo el ancho cuando convenga.
+- Comprueba que la ilustración ayude a reconocer la sección y deje sitio al título.
+  Revisa sus capas sobre fondos claros, oscuros y de color.
 - Respeta el movimiento reducido y el contenido disponible sin bibliotecas. Evita que CSS y GSAP
   controlen la misma propiedad a la vez.
 - Revisa la navegación y el pie compartidos en cada página afectada (`tools/verify.mjs` compara
@@ -35,10 +37,12 @@ texto nuevo.
 
 ## Contraste de botones primarios
 
-Los botones primarios usan `#14110E` sobre `#00C0F6`; al pasar el cursor, blanco sobre
-`#006E92` (`--stone-950`, `--cyan-500` y `--cyan-700` en tokens.css). Comprueba los estados normal, foco,
-cursor encima y activo en ambos temas. Esto sustituye la antigua excepción de blanco sobre cian
-brillante (2.13:1), que ya no es el contrato de los botones ni una declaración de cumplimiento.
+La marca de IBMty usa blanco sobre cian en acciones, números e iconos. El contraste de
+2.13:1 queda por debajo del mínimo AA para texto. Con la preferencia de mayor contraste
+del sistema, los controles usan cian profundo y conservan el blanco (6.31:1).
+Comprueba el estado normal, el foco, el paso del cursor y la activación en ambos temas.
+Verifica por separado los colores de los servicios externos y la legibilidad de sus etiquetas.
+Consulta la [paleta y sus usos](../DESIGN.md).
 
 ## Matriz de revisión
 

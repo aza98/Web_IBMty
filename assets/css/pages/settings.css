@@ -1,323 +1,266 @@
-/*
- * Styles specific to app/settings.html. Ajustes uses the site's own pieces instead of a
- * look of its own: the hero rising into a sheet, groups titled with the section diamond,
- * elevated rounded cards (as the contact form and the map list), a tinted icon tile per row
- * (as the Bible resources), hairlines between rows, a muted note under each group and a pill
- * button for the action. The gear panel (components/settings-panel.css) shares the group look.
- */
-.settings-hero .hero__diamonds span:nth-child(1) {
-  width: clamp(7rem, 15vw, 13rem);
-  right: 5%;
-  top: 20%
+body[data-page="settings"] {
+  --settings-width: 33rem;
+  --section-space: var(--section-compact)
 }
 
-.settings-hero .hero__diamonds span:nth-child(2) {
-  width: clamp(3.5rem, 7vw, 6rem);
-  right: 27%;
-  bottom: 18%;
-  border-width: 1.5px
+.settings-hero,
+.settings__columns {
+  max-width: calc(var(--settings-width) + var(--gutter) * 2)
 }
 
-.settings-hero .hero__diamonds span:nth-child(3) {
-  width: clamp(3rem, 5vw, 4.5rem);
-  left: -2%;
-  top: 32%;
+.settings-hero {
+  padding-top: calc(var(--chrome-limit) + var(--chrome-gap));
+  padding-bottom: calc(var(--group-space) + var(--sheet-overlap))
+}
+
+.settings-hero .title-display {
+  margin: 0;
+  font-size: min(var(--text-display-compact), 14vw)
+}
+
+.settings-hero .hero__diamonds span:first-child {
+  width: clamp(5rem, 11vw, 9rem);
+  right: 8%;
+  top: 12%
+}
+
+.settings-hero .hero__diamonds span:last-child {
+  width: clamp(2.5rem, 5vw, 4rem);
+  right: 24%;
+  top: 40%;
   border-width: 1px
-}
-
-.settings-hero__art {
-  width: min(13rem, 60%)
-}
-
-.settings-ill__tile-light {
-  fill: var(--stone-50);
-  stroke: var(--color-brand);
-  stroke-width: 1.8
-}
-
-[data-bs-theme="dark"] .settings-ill__tile-light {
-  stroke: var(--stone-600);
-  stroke-width: 1.5
-}
-
-.settings-ill__tile-light-ink {
-  fill: var(--stone-800)
-}
-
-.settings-ill__tile-light-muted {
-  fill: var(--stone-350)
-}
-
-.settings-ill__tile-dark {
-  fill: var(--stone-900);
-  stroke: var(--stone-300);
-  stroke-width: 1.5
-}
-
-[data-bs-theme="dark"] .settings-ill__tile-dark {
-  stroke: var(--color-brand);
-  stroke-width: 1.8
-}
-
-.settings-ill__tile-dark-head {
-  fill: var(--cyan-900)
-}
-
-.settings-ill__tile-dark-ink {
-  fill: var(--stone-200)
-}
-
-.settings-ill__tile-dark-muted {
-  fill: var(--stone-550)
-}
-
-.settings-ill__active-dark {
-  opacity: 0
-}
-
-[data-bs-theme="dark"] .settings-ill__active-light {
-  opacity: 0
-}
-
-[data-bs-theme="dark"] .settings-ill__active-dark {
-  opacity: 1
-}
-
-.settings-ill__warm-tint {
-  fill: var(--color-warm-surface)
-}
-
-.settings-ill__knob-ring {
-  fill: var(--white);
-  stroke: var(--clay-400);
-  stroke-width: 2
-}
-
-.settings-ill__hub {
-  fill: var(--ill-card)
-}
-
-.settings-ill__hub-ring {
-  fill: none;
-  stroke: var(--clay-400);
-  stroke-width: 2.4
-}
-
-.settings {
-  padding-top: var(--space-4)
 }
 
 .settings.sheet {
   background: var(--settings-canvas)
 }
 
+.settings__columns,
+.settings__column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3)
+}
+
 .settings-group {
-  max-width: 40rem;
-  padding-bottom: var(--space-4);
-  break-inside: avoid
-}
-
-.settings-group__title {
-  margin-top: 0;
-  font-size: var(--text-heading-sm)
-}
-
-.settings-group__card,
-.settings-list {
+  container-type: inline-size;
+  padding: clamp(1rem, 2vw, 1.25rem) min(var(--gutter), 1.25rem);
   border-radius: var(--radius-lg);
   background: var(--settings-card);
   box-shadow: var(--shadow-card)
 }
 
-.settings-group__card {
-  padding: var(--space-4) var(--space-3)
+.settings-group__title {
+  display: flex;
+  align-items: center;
+  gap: .42em;
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-heading-sm)
 }
 
-.settings-group__card:has(>.settings-switch:only-child) {
-  padding-block: var(--space-2)
+.settings-group__title + .settings-field {
+  margin-top: var(--space-3)
 }
 
-.settings-group>.settings-panel__note,
-.settings-group__card .settings-panel__note {
-  color: var(--color-text-muted)
+.settings .settings-switch {
+  min-height: 3rem
 }
 
-.settings-group>.settings-panel__note {
-  padding-inline: var(--space-2)
+.settings-group:has(>[data-appearance]:empty),
+.settings-app:has([data-release]:empty),
+.prompt-card--inline~[data-analytics],
+.prompt-card--inline~[data-analytics-note] {
+  display: none
 }
 
-.settings-switch--first {
-  padding-top: 0
+[data-appearance] .segmented {
+  gap: var(--space-2);
+  padding: 0;
+  background: transparent
 }
 
-.settings-list {
+[data-appearance] .segmented__option {
+  position: relative;
+  gap: 0;
+  border: 1px solid var(--color-border);
+  flex-direction: column;
+  padding-block: var(--space-2);
+  border-radius: var(--radius-md)
+}
+
+.settings [data-appearance] .segmented__option[aria-checked="true"] {
+  background: var(--color-brand-tint);
+  border-color: var(--color-brand-strong);
+  box-shadow: inset 0 0 0 1px var(--color-brand-strong)
+}
+
+[data-appearance] .segmented__swatch::before {
+  content: "Aa";
+  color: var(--white);
+  mix-blend-mode: difference;
+  font: 700 1.25rem/1 var(--font-primary)
+}
+
+@container (max-width: 14rem) {
+  [data-appearance] .segmented__option {
+    flex-direction: row
+  }
+
+  .settings .settings-switch {
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-2)
+  }
+
+  [data-appearance] .segmented__swatch {
+    margin: 0 .375rem 0 0;
+    width: 2.5rem;
+    height: 1.75rem
+  }
+}
+
+@container (max-width: 10rem) {
+  .settings-group__title {
+    flex-direction: column;
+    align-items: start;
+    font-size: 1.25rem
+  }
+
+  .settings-link {
+    hyphens: auto
+  }
+
+  [data-appearance] .segmented__swatch {
+    display: none
+  }
+}
+
+.settings-links,
+.settings-chips {
   margin: 0;
   padding: 0;
-  overflow: hidden;
   list-style: none
 }
 
-.settings-list>*+* {
-  border-top: 1px solid var(--color-border)
+.settings-group:has(>[data-analytics][hidden]) {
+  padding-block: var(--space-2)
 }
 
-.settings-row,
+.settings-group:has(>[data-analytics][hidden]) .settings-group__title {
+  display: none
+}
+
+.settings-group .prompt-card--inline {
+  margin-top: 0;
+  padding: var(--space-2) 0;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible
+}
+
+@container (min-width: 18rem) {
+  .settings-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-4)
+  }
+
+  .settings-links li:first-child {
+    grid-column: 1 / -1
+  }
+}
+
 .settings-link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-height: 3.5rem;
-  padding: var(--space-2) var(--space-3)
-}
-
-.settings-row dt {
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding-block: var(--space-2);
   color: var(--color-heading);
-  font-weight: 600
-}
-
-.settings-row dd {
-  margin: 0;
-  color: var(--color-text-secondary);
-  text-align: right
-}
-
-.settings-link {
-  justify-content: flex-start;
-  color: var(--color-heading);
+  font-size: var(--text-compact);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color var(--dur-fast) var(--ease-out)
+  border-radius: var(--radius-sm)
 }
 
-.settings-link .settings-link__arrow {
-  margin-left: auto;
-  color: var(--color-text-muted);
-  font-size: var(--text-small)
+.settings-link .icon {
+  color: var(--color-brand-strong)
 }
 
-.settings-link:hover {
+.settings-link .icon:last-child {
+  margin-inline-start: auto;
+  width: 1.1em;
+  height: 1.1em
+}
+
+.settings-link:hover,
+.settings-link:active {
   background: var(--color-brand-tint)
 }
 
-.settings-link:active {
-  background: var(--color-brand-tint-strong)
+.settings-group details,
+.settings-links li+li,
+[data-analytics-note]:not([hidden])+.settings-link {
+  border-top: 1px solid var(--color-border)
 }
 
-.settings-link:focus-visible {
-  outline-offset: -3px
+[data-analytics-note]:not([hidden])+.settings-link {
+  margin-top: var(--space-3);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm)
+}
+
+summary.settings-link .icon:last-child {
+  transform: rotate(90deg)
+}
+
+details[open]>summary.settings-link .icon:last-child {
+  transform: rotate(-90deg)
+}
+
+.settings-group [data-install-inline] p:has(a) {
+  margin-block-end: var(--space-2)
+}
+
+[data-install-inline] p a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-min-height);
+  width: fit-content
+}
+
+summary.settings-link {
+  list-style: none
 }
 
 summary.settings-link::-webkit-details-marker {
   display: none
 }
 
-summary .settings-link__arrow {
-  transition: transform var(--dur-fast) var(--ease-out)
+.settings-group details p {
+  margin: var(--space-1) 0 var(--space-3);
+  color: var(--color-text-secondary)
 }
 
-[open]>summary .settings-link__arrow {
-  transform: rotate(90deg)
-}
-
-@media (prefers-reduced-motion:reduce) {
-  summary .settings-link__arrow {
-    transition: none
-  }
-}
-
-.settings-list details>:not(summary) {
-  margin: 0 var(--space-3) var(--space-3)
-}
-
-.settings-group>.btn-app {
-  margin-top: var(--space-3)
-}
-
-@media (prefers-reduced-motion:no-preference) {
-  [data-check-update]:disabled .icon {
-    animation: settings-spin 1s linear infinite
-  }
-}
-
-@keyframes settings-spin {
-  to {
-    transform: rotate(360deg)
-  }
-}
-
-.settings-status:empty {
-  display: none
-}
-
-[data-display="standalone"] .settings-hero {
-  padding-top: calc(var(--safe-top) + var(--space-4));
-  padding-bottom: calc(var(--space-3) + var(--sheet-overlap))
-}
-
-[data-display="standalone"] .settings-hero__title {
-  margin-bottom: var(--space-2);
-  font-size: var(--text-title)
-}
-
-[data-display="standalone"] .settings-hero__art {
-  width: min(10.5rem, 50%);
-  margin-top: var(--space-2)
-}
-
-[data-display="standalone"] .settings-group:last-child {
-  padding-bottom: 0
-}
-
-@media (min-width:768px) {
-  [data-display="standalone"] .settings-hero__title {
-    margin-bottom: var(--space-3);
-    font-size: var(--text-display)
-  }
-}
-
-@media (min-width:1024px) {
-
-  .settings-hero__art,
-  [data-display="standalone"] .settings-hero__art {
-    width: 100%;
-    margin: 0
-  }
-
-  .settings>.container {
-    columns: 2;
-    column-gap: var(--space-5)
-  }
-
-  .settings-group {
-    max-width: none
-  }
-}
-
-/* Esta app: identity, status chips and the update check. */
 .settings-app {
   display: grid;
-  gap: var(--space-3);
-  justify-items: start;
-  padding: var(--space-3)
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  margin-block: var(--space-3)
 }
 
-.settings-app__id {
+.settings-app__id,
+.settings-chips {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3)
-}
-
-.settings-app__id img {
-  flex: none;
-  width: 3rem;
-  height: 3rem;
-  border-radius: var(--radius-md)
+  gap: var(--space-2)
 }
 
 .settings-app__id p {
   display: grid;
-  margin: 0;
+  margin: 0 auto 0 0;
   color: var(--color-text-secondary);
   font-size: var(--text-small)
 }
@@ -327,46 +270,79 @@ summary .settings-link__arrow {
   font: 700 1.375rem/1.1 var(--font-primary)
 }
 
-.settings-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none
-}
-
 .settings-chip {
   display: inline-flex;
   align-items: center;
-  gap: .4rem;
-  padding: .3rem .75rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  color: var(--color-heading);
+  gap: .4em;
+  color: var(--color-text-secondary);
   font-size: var(--text-small);
   font-weight: 500
 }
 
-.settings-chip::before {
-  content: "";
-  flex: none;
-  width: .5rem;
-  height: .5rem;
-  border-radius: 50%;
-  background: var(--color-brand)
+.settings-chip .icon {
+  color: var(--color-brand-strong)
 }
 
-.settings-app>.settings-panel__note {
-  margin: 0
+.settings-app__id .settings-chip {
+  padding: var(--space-1) .625rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-tint);
+  color: var(--color-brand-strong)
 }
 
-/* A switch as a row of a list card, like the links around it. */
-.settings-switch--row {
-  padding: var(--space-2) var(--space-3)
+.settings-chips {
+  column-gap: var(--space-3)
 }
 
-/* The installed app is already installed: the install guide goes. */
+.settings-app .btn-app {
+  width: 100%;
+  padding-inline: var(--space-2);
+  hyphens: auto
+}
+
+@container (max-width: 10rem) {
+  .settings-app [data-check-update] {
+    flex-direction: column;
+    padding-inline: 8px;
+    font-size: var(--text-small)
+  }
+}
+
+.settings-status {
+  margin: 0;
+  text-align: center
+}
+
+.settings-status:empty,
 [data-display="standalone"] [data-web-only] {
   display: none
+}
+
+@media (min-width:48em) {
+  body[data-page="settings"] {
+    --settings-width: 58rem
+  }
+
+  .settings__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  .settings__columns,
+  .settings__column {
+    gap: var(--group-space)
+  }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  summary.settings-link .icon:last-child {
+    transition: transform var(--dur-base) var(--ease-out)
+  }
+
+  .settings [data-check-update]:disabled .icon {
+    animation: check-turn var(--dur-slow) var(--ease-out)
+  }
+}
+
+@keyframes check-turn {
+  from { rotate: -90deg }
 }

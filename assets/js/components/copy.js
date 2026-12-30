@@ -1,41 +1,72 @@
-/*
- * Copy to clipboard on [data-copy] buttons: copies the exact data-copy text,
- * swaps the label to "Copiado" and announces it in [data-copy-status].
- * Account digits stay stable; confirmation is shown on the button and in the status.
- * A copied button keeps data-copied, so pages can style progress with :has().
- */
-(function(IBMty) {
-    'use strict';
-    async function write(text) {
-        try {
-            await navigator.clipboard.writeText(text);
-            return true
-        } catch {
-            return false
-        }
+(function (IBMty) {
+  'use strict';
+  async function write(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
     }
+  }
 
-    IBMty.register('component:copy', {
-        init() {
-            const status = document.querySelector('[data-copy-status]');
-            document.querySelectorAll('[data-copy]').forEach((button) => {
-                const label = button.querySelector('[data-copy-label]');
-                let timer;
-                button.addEventListener('click', async () => {
-                    const ok = await write(button.dataset.copy);
-                    const name = button.dataset.copyName || 'Texto';
-                    if (status) status.textContent = ok ? `Copiado: ${name}.` : 'No se pudo copiar. Mantén presionado el texto para copiarlo.';
-                    if (!ok) return;
-                    button.classList.add('is-copied');
-                    button.dataset.copied = '';
-                    label.textContent = 'Copiado';
-                    clearTimeout(timer);
-                    timer = setTimeout(() => {
-                        button.classList.remove('is-copied');
-                        label.textContent = 'Copiar'
-                    }, 2000)
-                })
-            })
+  IBMty.register('component:copy', {
+    init() {
+      const reset = document.querySelector('[data-copy-reset]');
+      let revision = 0;
+      let dismissLast;
+      reset?.addEventListener('change', () => revision++);
+      document.querySelectorAll('[data-copy]').forEach((button) => {
+        const label = button.querySelector('[data-copy-label]');
+        const status = document.createElement('p');
+        status.className = 'visually-hidden';
+        status.setAttribute('role', 'status');
+        button.after(status);
+        let timer;
+
+        function restoreLabel() {
+          button.classList.remove('is-copied');
+          label.textContent = 'Copiar';
         }
-    })
-})(self.IBMty = self.IBMty || {})
+
+        function clearFeedback() {
+          clearTimeout(timer);
+          restoreLabel();
+          status.className = 'visually-hidden';
+          status.textContent = '';
+        }
+
+        reset?.addEventListener('change', () => {
+          clearFeedback();
+          delete button.dataset.copied;
+        });
+        button.addEventListener('click', async () => {
+          const request = ++revision;
+          dismissLast?.();
+          dismissLast = clearFeedback;
+          const value = button.dataset.copy;
+          const clean = button.hasAttribute('data-copy-holder')
+            ? value
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9 ]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim()
+            : value.replace(/[^0-9]/g, '');
+          const ok = clean && (await write(clean));
+          if (request !== revision) return;
+          if (!ok) {
+            status.className = 'copy-feedback';
+            status.textContent = 'No se pudo copiar. Selecciona el texto y cópialo.';
+            return;
+          }
+          const name = button.dataset.copyName || 'Texto';
+          status.textContent = `Copiado: ${name}.`;
+          button.classList.add('is-copied');
+          button.dataset.copied = '';
+          label.textContent = 'Copiado';
+          timer = setTimeout(restoreLabel, 2000);
+        });
+      });
+    }
+  });
+})((self.IBMty = self.IBMty || {}));

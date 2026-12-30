@@ -1,12 +1,12 @@
 [
   {
     "id": "ministerio-pastor-lider",
-    "ministry": "Pastor Líder",
+    "ministry": "Pastor líder",
     "names": "Brian & Jaidy Brown",
-    "text": "Comprometidos en enseñar la Palabra de Dios y acompañarte con sabiduría y amor en tu vida espiritual.",
+    "text": "Enseñamos la Palabra de Dios y te acompañamos en tu vida espiritual.",
     "photo": "assets/images/leaders/iglesia.webp",
     "photoAlt": "Brian y Jaidy Brown",
-    "logo": "assets/icons/app/logo.svg",
+    "logo": "assets/icons/app/isotipo.svg",
     "chips": [],
     "links": [
       {
@@ -20,24 +20,25 @@
         "url": "https://www.instagram.com/iglesiabautistademonterrey"
       }
     ],
-    "share": "🙏 ¡Qué gusto tenerte aquí! Somos Brian y Jaidy, y te damos la bienvenida a la Iglesia Bautista de Monterrey. Ven, caminemos juntos con Dios 💙"
+    "share": "🙏 ¿Vienes conmigo a la Iglesia Bautista de Monterrey este domingo?"
   },
   {
     "id": "ministerio-adultos",
     "ministry": "Adultos",
+    "audience": "Adultos y matrimonios",
     "names": "Alberto & Mariana De Agüero",
-    "text": "Para matrimonios y adultos que desean fortalecer su fe y reflejar a Cristo en su día a día.",
+    "text": "Adultos y matrimonios aprenden a seguir a Jesús en casa y en el trabajo.",
     "photo": "assets/images/leaders/adultos.webp",
     "photoAlt": "Alberto y Mariana De Agüero",
     "logo": "assets/images/logos/adultos.webp",
     "chips": [
       {
-        "icon": "location-dot",
+        "icon": "pin",
         "text": "Local 41"
       },
       {
         "icon": "clock",
-        "text": "Viernes 8:00 PM"
+        "text": "Viernes a las 8:00 p. m."
       }
     ],
     "links": [
@@ -52,24 +53,25 @@
         "url": "https://www.instagram.com/adultosibmty"
       }
     ],
-    "share": "💍 Entre la familia y el trabajo, tu fe también merece su espacio. En Adultos la cuidamos juntos.\n📍 Local 41 · 🕗 Viernes 8:00 PM"
+    "share": "💍 ¿Vamos a la reunión de adultos y matrimonios?"
   },
   {
     "id": "ministerio-profesionistas",
     "ministry": "Profesionistas",
+    "audience": "Profesionistas · 25+",
     "names": "Edgar & Esther Zamarrón · Alma Barrera",
-    "text": "Un espacio para mayores de 25 años que buscan crecer espiritualmente mientras desarrollan propósito en su vida profesional.",
+    "text": "Para profesionistas de 25 años en adelante que buscan servir a Dios en el trabajo.",
     "photo": "assets/images/leaders/profesionistas.webp",
     "photoAlt": "Edgar y Esther Zamarrón junto a Alma Barrera",
     "logo": "assets/images/logos/profesionistas.webp",
     "chips": [
       {
-        "icon": "location-dot",
+        "icon": "pin",
         "text": "Auditorio IBMty"
       },
       {
         "icon": "clock",
-        "text": "Viernes 8:00 PM"
+        "text": "Viernes a las 8:00 p. m."
       }
     ],
     "flyer": "assets/images/shared/volantes_Profesionistas.jpg",
@@ -77,32 +79,33 @@
       {
         "icon": "facebook",
         "label": "Facebook",
-        "url": "https://www.facebook.com/ministerioadultosibmty/"
+        "url": "https://www.facebook.com/ProfesionistasIBMty/"
       },
       {
         "icon": "instagram",
         "label": "Instagram",
-        "url": "https://www.instagram.com/adultosibmty"
+        "url": "https://www.instagram.com/profesionistasibmty/"
       }
     ],
-    "share": "💼 ¿Más de 25 años y buscas propósito en tu carrera? En Profesionistas la fe y el trabajo caminan juntos.\n📍 Auditorio IBMty · 🕗 Viernes 8:00 PM"
+    "share": "💼 ¡Vamos a Profesionistas! Para personas de 25 años en adelante."
   },
   {
     "id": "ministerio-universitarios",
     "ministry": "Universitarios",
+    "audience": "Universitarios · 18–24",
     "names": "Hugo & Thalía Guerrero",
-    "text": "Jóvenes de 18 a 24 años construyendo una fe firme y relaciones auténticas centradas en Jesús.",
+    "text": "Si tienes de 18 a 24 años, conoce a otros universitarios que quieren seguir a Jesús.",
     "photo": "assets/images/leaders/universitarios.webp",
     "photoAlt": "Hugo y Thalía Guerrero",
     "logo": "assets/images/logos/universitarios.webp",
     "chips": [
       {
-        "icon": "location-dot",
+        "icon": "pin",
         "text": "Local 41"
       },
       {
         "icon": "clock",
-        "text": "Sábado 7:00 PM"
+        "text": "Sábados a las 7:00 p. m."
       }
     ],
     "links": [
@@ -122,24 +125,25 @@
         "url": "https://www.tiktok.com/@unis.ibmty"
       }
     ],
-    "share": "🎓 Entre clases y tareas, aquí hay un lugar para ti. En Universitarios hacemos amistades de verdad y nos afirmamos en Jesús. ¡Cae por aquí!\n📍 Local 41 · 🕗 Sábado 7:00 PM"
+    "share": "🎓 ¿Me acompañas a Universitarios?"
   },
   {
     "id": "ministerio-jovenes",
     "ministry": "Jóvenes",
+    "audience": "Jóvenes · 14–18",
     "names": "Ricardo & Daniela Silva",
-    "text": "Adolescentes de 14 a 18 años descubriendo su identidad y aprendiendo a vivir con propósito.",
+    "text": "Si tienes de 14 a 18 años, descubre quién eres en Cristo y haz amigos.",
     "photo": "assets/images/leaders/jovenes.webp",
     "photoAlt": "Ricardo y Daniela Silva",
     "logo": "assets/images/logos/jovenes.webp",
     "chips": [
       {
-        "icon": "location-dot",
+        "icon": "pin",
         "text": "Auditorio IBMty"
       },
       {
         "icon": "clock",
-        "text": "Sábado 5:00 PM"
+        "text": "Sábados a las 5:00 p. m."
       }
     ],
     "flyer": "assets/images/shared/volantes_Jovenes.jpg",
@@ -160,24 +164,25 @@
         "url": "https://www.tiktok.com/@jvns_ibmty"
       }
     ],
-    "share": "🔥 ¡Jóvenes de 14 a 18, esto va para ti! Ven a descubrir quién eres en Cristo y a hacer nuevos amigos. ¡Trae a alguien!\n📍 Auditorio IBMty · 🕗 Sábado 5:00 PM"
+    "share": "🙌 ¡Ven a Jóvenes!"
   },
   {
     "id": "ministerio-intermedios",
     "ministry": "Intermedios",
+    "audience": "Intermedios · 11–13",
     "names": "Rafael & Karina Reyna",
-    "text": "Preadolescentes de 11 a 13 años creciendo en su relación con Dios e impactando su entorno.",
+    "text": "Si tienes de 11 a 13 años, aprende a conocer a Dios y a ayudar a los demás.",
     "photo": "assets/images/leaders/intermedios.webp",
     "photoAlt": "Rafael y Karina Reyna",
     "logo": "assets/images/logos/intermedios.webp",
     "chips": [
       {
-        "icon": "location-dot",
+        "icon": "pin",
         "text": "Local 10"
       },
       {
         "icon": "clock",
-        "text": "Sábado 1:00 PM"
+        "text": "Sábados a la 1:00 p. m."
       }
     ],
     "links": [
@@ -192,69 +197,72 @@
         "url": "https://www.instagram.com/intersibmty"
       }
     ],
-    "share": "🌟 Si tienes entre 11 y 13 años, ¡Intermedios es tu lugar! Aprendemos de Dios con amigos y mucha energía.\n📍 Local 10 · 🕗 Sábado 1:00 PM"
+    "share": "🌟 ¡Ven a Intermedios!"
   },
   {
     "id": "ministerio-culto-infantil",
     "ministry": "Culto Infantil",
+    "audience": "Culto Infantil · 6–10",
     "names": "Laura Munguía",
-    "text": "Niños de 6 a 10 años aprendiendo principios bíblicos mediante juegos, historias y actividades dinámicas.",
+    "text": "De 6 a 10 años, los niños aprenden de la Biblia con historias y juegos.",
     "photo": "assets/images/leaders/cultoinfantil.webp",
     "photoAlt": "Laura Munguía",
     "logo": "assets/images/logos/culto-infantil.webp",
     "chips": [
       {
-        "icon": "location-dot",
+        "icon": "pin",
         "text": "Local 23 (parte superior)"
       },
       {
         "icon": "clock",
-        "text": "Domingo, durante servicios"
+        "text": "Durante los servicios del domingo"
       }
     ],
     "links": [],
-    "share": "🎈 ¡Niños de 6 a 10 años, los queremos en Culto Infantil! Juegos, historias y mucha diversión mientras conocemos la Biblia.\n📍 Local 23 (parte superior) · 🕗 Domingo, durante servicios"
+    "share": "🎈 ¡Trae a tus niños al Culto Infantil! Habrá historias y juegos."
   },
   {
     "id": "ministerio-parvulos",
     "ministry": "Párvulos",
+    "audience": "Párvulos · 3–5",
     "names": "José & Xóchitl Munguía",
-    "text": "Pequeños de 3 a 5 años descubriendo la Biblia de forma creativa y participativa.",
+    "text": "De 3 a 5 años, los niños descubren la Biblia con actividades creativas.",
     "photo": "assets/images/leaders/parvulos.webp",
     "photoAlt": "José y Xóchitl Munguía",
     "logo": "assets/images/logos/parvulos.webp",
     "chips": [
       {
-        "icon": "location-dot",
+        "icon": "pin",
         "text": "Local 10"
       },
       {
         "icon": "clock",
-        "text": "Domingo, durante servicios"
+        "text": "Durante los servicios del domingo"
       }
     ],
     "links": [],
-    "share": "🌈 ¡Pequeñitos de 3 a 5 años, vengan a descubrir la Biblia con nosotros! En Párvulos aprendemos creando y participando.\n📍 Local 10 · 🕗 Domingo, durante servicios"
+    "share": "🌈 ¡Trae a tu pequeño a Párvulos!"
   },
   {
     "id": "ministerio-guarderia",
     "ministry": "Guardería",
+    "audience": "Guardería · 0–2",
     "names": "Gustavo & Emelina Pérez",
-    "text": "Un espacio seguro y lleno de cuidado para bebés de 0 a 2 años, para que puedas disfrutar cada reunión con tranquilidad.",
+    "text": "Cuidamos a tu bebé de 0 a 2 años mientras participas en el servicio.",
     "photo": "assets/images/leaders/guarderia.webp",
     "photoAlt": "Gustavo y Emelina Pérez",
     "logo": "assets/images/logos/guarderia.webp",
     "chips": [
       {
-        "icon": "location-dot",
+        "icon": "pin",
         "text": "Local 23 (parte inferior)"
       },
       {
         "icon": "clock",
-        "text": "Domingo, durante servicios"
+        "text": "Durante los servicios del domingo"
       }
     ],
     "links": [],
-    "share": "👶 Tu bebé de 0 a 2 años en buenas manos, y tú disfrutando el servicio con tranquilidad. En Guardería lo cuidamos con todo el cariño.\n📍 Local 23 (parte inferior) · 🕗 Domingo, durante servicios"
+    "share": "👶 ¿Vienes con tu bebé? Tenemos guardería durante el servicio."
   }
 ]

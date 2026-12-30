@@ -1,12 +1,19 @@
-/* Form fields, validation and status (assets/js/services/forms.js). */
 .form-app {
   display: grid;
-  gap: var(--space-4)
+  gap: var(--group-space)
 }
 
 .field {
   display: grid;
   gap: var(--space-2)
+}
+
+.privacy-action {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-min-height);
+  width: fit-content;
+  font-weight: 600
 }
 
 .field__label {
@@ -22,13 +29,11 @@
 .field__input {
   width: 100%;
   min-height: var(--button-height);
-  padding: .75rem 1rem;
+  padding: .75rem var(--space-3);
   border: 1.5px solid var(--color-control-border);
   border-radius: var(--radius-sm);
   background: var(--color-bg);
-  color: var(--color-text-primary);
-  font: inherit;
-  transition: border-color var(--dur-fast) var(--ease-out)
+  color: var(--color-text-primary)
 }
 
 .field__input::placeholder {
@@ -52,7 +57,6 @@
 }
 
 textarea.field__input {
-  min-height: 8rem;
   resize: vertical
 }
 
@@ -62,8 +66,7 @@ textarea.field__input {
 
 .field__error {
   margin: 0;
-  color: var(--color-danger);
-  font-size: 1rem
+  color: var(--color-danger)
 }
 
 .field__error:empty {
@@ -94,7 +97,8 @@ textarea.field__input {
 .form-note {
   margin: 0;
   color: var(--color-text-muted);
-  font-size: var(--text-small)
+  font-size: var(--text-small);
+  line-height: var(--leading-compact)
 }
 
 .form-trap {

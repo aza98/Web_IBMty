@@ -4,6 +4,82 @@ Todos los cambios importantes del proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/).
 
+## [9.0.0] - 2026-12-30
+
+Rediseño de las ocho pantallas, código reorganizado y descargas más ligeras.
+
+### Agregado
+
+- Vistas previas de enlaces en español e inglés con imágenes propias de cada página.
+  El idioma del enlace determina los metadatos sociales desde la primera respuesta.
+- Mapa del sitio, direcciones canónicas y datos estructurados de la iglesia en Inicio.
+  El rastreo queda habilitado y las pantallas de la app conservan `noindex`.
+- Iconos e ilustraciones propios en SVG, con colores para ambos temas (`assets/icons/ui.svg` e
+  `assets/icons/illustrations.svg`). Parte de los dibujos se comparte con RIBBI.
+- Las ilustraciones y los detalles de cada sección repiten un gesto más breve al regresar
+  desde arriba o desde abajo. Respetan la preferencia de movimiento reducido.
+- Los boletos de próximos eventos conservan la línea perforada y el reloj. Los de eventos
+  concluidos muestran un borde rasgado y un sello.
+- Los iconos responden al toque, al teclado y al puntero en escritorio. Los títulos y
+  párrafos se mantienen en su sitio.
+- El pie de página conserva el ancho completo y se desliza en bloque al subir o bajar.
+- Inicio: la portada muestra los horarios del domingo, marca el que se transmite y enlaza a
+  «Cómo llegar».
+- Nosotros: selector de ministerios. Las pestañas de propósito se pueden deslizar.
+- Privacidad: accesos directos a los temas y un bloque propio para solicitudes ARCO.
+- Al abrir la app, el rombo se ilumina y da paso a Inicio con un fundido breve.
+- Sin JavaScript, cada sección explica qué hacer y ya no quedan botones ni formularios que no
+  funcionan.
+- `.htaccess`: las direcciones del sitio anterior y `ibmty.com` llevan a `www.ibmty.com`,
+  `service-worker/retire.js` borra la copia que guardaron quienes entraban por `ibmty.com`, y los
+  navegadores preguntan si hay una versión nueva antes de reutilizar páginas, estilos y scripts.
+- El despliegue escribe el `config.js` real desde el secreto `IBMTY_CONFIG_JS` y se detiene si falta.
+
+### Cambiado
+
+- Textos más breves en español e inglés, con las edades en el selector de ministerios,
+  invitaciones para compartir y referencias bíblicas con versión. Ajustes y Privacidad
+  indican con una flecha qué apartados están abiertos. El aviso conserva las condiciones
+  de tratamiento de datos y los plazos para ejercer los derechos ARCO.
+- Logo e iconos de la app renovados: `isotipo.svg` sustituye a `logo.svg` y se agrega `favicon.ico`.
+- CSS en un solo orden (`tokens`, base, componentes, página y `utilities`), con hojas nuevas para
+  controles, barra de pestañas y utilidades. `bootstrap-subset.css` conserva solo lo que se usa.
+- JavaScript en un solo orden en todas las páginas. El mapa, las fotos de misioneros y
+  las bibliotecas de animación se cargan cuando hacen falta.
+- Los títulos y botones aparecen en su posición final desde el primer cuadro. Las transiciones
+  breves señalan el destino de los enlaces, la selección de pestañas y el fondo elegido.
+  En Salvación, el regalo se abre y una flecha invita a seguir leyendo. La línea de
+  lectura acompaña un dibujo a la vez. Al elegir «Ya oré», sale confeti de ambos
+  lados de la pantalla si se permite el movimiento.
+- Veintitrés imágenes recomprimidas; la foto de portada pasa de 228 a 48 KB.
+- El estado de cada evento sale de su fecha y ya no se escribe a mano.
+- El código propio usa dos espacios y no lleva comentarios. Los motivos están en
+  `docs/architecture.md`.
+- Los borradores de correo y de WhatsApp salen en el idioma elegido.
+- Enlaces nuevos de El Saucillo y del ministerio de Profesionistas.
+- Navegadores: Baseline Newly available, es decir, las versiones recientes de Chrome, Edge, Safari y
+  Firefox.
+
+### Corregido
+
+- Los enlaces a una sección de otra página llegan a su lugar aunque las listas carguen después.
+- Formularios: el primer toque en el botón de enviar ya no se pierde después de un error, el
+  resultado queda a la vista y, a los 20 s sin respuesta, un aviso conserva lo escrito.
+- Mapa de misioneros: las marcas responden a Enter y espacio, y la elegida conserva su aro al
+  arrastrar el mapa y volver.
+- Donativos: si no se puede copiar un dato, la instrucción se ve junto al botón. Antes solo la oían
+  los lectores de pantalla.
+- El botón «Instalar app» ya no tapa el pie al girar la pantalla.
+- Si OneSignal está bloqueado, la app se instala sin avisos y conserva el uso sin conexión.
+
+### Eliminado
+
+- Font Awesome y los pesos 400 y 500 de League Spartan. `bootstrap.min.css` se queda en el
+  repositorio, pero ya no se publica.
+- Ocho respaldos para navegadores anteriores a Baseline. En iOS 15 no cargan eventos, ministerios ni
+  misioneros, y no se envían los formularios.
+- Las carpetas de herramientas de desarrollo ya no se guardan en el repositorio.
+
 ## [8.3.1] - 2026-12-17
 
 ### Cambiado
@@ -152,9 +228,9 @@ Primera versión desde un repositorio Git público con despliegue automático.
 
 ### Eliminado
 
-- Archivos `.DS_Store` de macOS, capturas de las revisiones de Impeccable y registros vacíos de
+- Archivos `.DS_Store` de macOS, capturas de las revisiones de diseño y registros vacíos de
   su ejecución.
 - Documentación histórica del sitio anterior, el índice de `docs/` y los documentos fusionados.
-- Maquetas de diseño de Impeccable y su captura del sistema de diseño.
+- Maquetas de diseño y su captura del sistema de diseño.
 - Pruebas de regresión con `node --test`, que no formaban parte de la verificación ni del
   despliegue.

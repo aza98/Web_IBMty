@@ -1,6 +1,6 @@
 {
   "description": "Inventory of third-party code, fonts and services. Source of truth for tools/verify.mjs and THIRD_PARTY_NOTICES.md.",
-  "reviewed": "2026-11-17",
+  "reviewed": "2026-12-29",
   "packages": [
     {
       "name": "bootstrap",
@@ -9,7 +9,7 @@
       "licenseFile": "LICENSE",
       "source": "https://www.npmjs.com/package/bootstrap/v/5.3.9",
       "homepage": "https://getbootstrap.com",
-      "notes": "CSS only: assets/css/core/bootstrap-subset.css is cut from css/bootstrap.min.css, kept here as the reference for tools/verify.project.mjs. The JavaScript bundle is no longer used.",
+      "notes": "CSS only: bootstrap-subset.css and utilities.css in assets/css/core/ are cut from css/bootstrap.min.css, which stays here as the reference for tools/verify.project.mjs and is left out of the package. The JavaScript bundle is not used.",
       "files": {
         "css/bootstrap.min.css": "sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
       }
@@ -113,39 +113,8 @@
       "homepage": "https://github.com/theleagueof/league-spartan",
       "notes": "Fontsource packaging; version is the package version, not the typeface version.",
       "files": {
-        "league-spartan-latin-400-normal.woff2": "sha384-6pr52Gbwa0dqYpCsnhKiIQS5pmR+8v/x6geFwg+fQrsGLOeVVxeT7zlv4u2pTZuD",
-        "league-spartan-latin-500-normal.woff2": "sha384-iq07FUZHH3ctOopGOk+E9nPvWcEYkcE1vsQIHBuIuzgdlczHm2GDjQgj1rafCLLE",
         "league-spartan-latin-600-normal.woff2": "sha384-RAlUj+Dnf233CWJDzX5jxcd6sG2wfjor9mAAd9qtpZ73fJGOftJe98iezKBP35cT",
         "league-spartan-latin-700-normal.woff2": "sha384-WX5c/AUgUiO5iTvJEp56cZx/vl/K4LskglilxMEYXbFaAfBtaEFvgIPHRh9MO3Z4"
-      }
-    },
-    {
-      "name": "fontawesome",
-      "version": "7.3.1",
-      "license": "CC-BY-4.0 AND OFL-1.1 AND MIT",
-      "licenseFile": "LICENSE.txt",
-      "source": "https://www.npmjs.com/package/@fortawesome/fontawesome-free/v/7.3.1",
-      "homepage": "https://fontawesome.com",
-      "notes": "Icons CC BY 4.0, fonts SIL OFL 1.1, code MIT. Brand icons grant no trademark rights.",
-      "files": {
-        "css/brands.min.css": "sha384-pIEnzgIAdkjnrjeHT4EuN7Kq2yGdMr3Vk0e3gLOkA7/e07sPVkOqclXo09iTJVEo",
-        "css/fontawesome.min.css": "sha384-m8DKa0MtZAZlyNgF18TSkQRYTPDY0sEELpwK2YijfYnVFH8kxiaO6hvopM168nue",
-        "css/solid.min.css": "sha384-p/nJzgOJxEnSeUkMQ0nk5oPsUT5x8eOWi6pxU2ls9qcO9B78dCvZk0JSAOXWXUQN",
-        "webfonts/fa-brands-400.woff2": "sha384-QSzlW1NKpLQ4F3Vyt5v6/78tJC+q3tbKZBx6mmL4357XJJMQwKo3s0VxJ0Fp8l78",
-        "webfonts/fa-solid-900.woff2": "sha384-TeBDWCQ2a4tojAZRcJzXsEgFI2EzW27W0GYt9HIpqXdUiPIauuYxz9RpAgJM1x9+"
-      }
-    },
-    {
-      "name": "fontawesome",
-      "version": "7.3.1-subset",
-      "license": "OFL-1.1 AND CC-BY-4.0",
-      "licenseFile": "LICENSE.txt",
-      "source": "https://www.npmjs.com/package/@fortawesome/fontawesome-free/v/7.3.1",
-      "homepage": "https://fontawesome.com",
-      "notes": "The 7.3.1 webfonts cut to the glyphs in assets/css/core/icons.css with fontTools pyftsubset (command in docs/development.md); outlines unchanged, name table kept. 7.3.1 stays as the source.",
-      "files": {
-        "webfonts/fa-brands-400.woff2": "sha384-RwdPbfJ+/L4ycT7BdLSgs3bxcbT7VRY7GsY8zP5SgrrQL/7lK+eH5XqooxTvTEeT",
-        "webfonts/fa-solid-900.woff2": "sha384-OE4QKHwXVAQj/nQoYHsfZDOxvFzgfWTdWzyJ/5i61pFYMwMrZPcTpOsWw1Y8sAAQ"
       }
     }
   ],

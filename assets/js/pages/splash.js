@@ -1,15 +1,20 @@
-/*
- * PWA launch screen: plays the CSS intro (splash.css), then opens the home page.
- * The intro fits inside INTRO_MS, which matches the page's meta refresh fallback,
- * so launch never waits on an animation. Reduced motion skips straight ahead.
- */
-(function(IBMty) {
-    'use strict';
-    const INTRO_MS = 1000;
-    IBMty.register('page:splash', {
-        init() {
-            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            setTimeout(() => location.replace('../index.html'), reduced ? 300 : INTRO_MS)
-        }
-    })
-})(self.IBMty = self.IBMty || {})
+(function (IBMty) {
+  'use strict';
+  const INTRO_MS = 360;
+  IBMty.register('page:splash', {
+    init() {
+      const enter = () => location.replace(IBMty.i18n.shareUrl('../index.html'));
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      if (reduced.matches) return enter();
+      const timer = setTimeout(enter, Math.max(0, INTRO_MS - performance.now()));
+      reduced.addEventListener(
+        'change',
+        () => {
+          clearTimeout(timer);
+          enter();
+        },
+        { once: true }
+      );
+    }
+  });
+})((self.IBMty = self.IBMty || {}));

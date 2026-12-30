@@ -22,18 +22,18 @@ Fecha de entrada: 2026-11-18. Agrega decisiones nuevas al final; no reescribas l
 
 ## Identidad que se mantiene distinta
 
-- Paleta: IBMty tinta cálida y arcilla; RIBBI azul marino y dorado. Ambas comparten el cian `#00C0F6`.
-- Splash: IBMty sigue el tema con ondas de rombos; RIBBI es cian de marca con el nombre en letras.
+- IBMty combina blanco, gris y grafito con acentos arena. RIBBI usa azul marino y dorado. Ambas comparten el cian de marca.
+- En la pantalla de inicio, IBMty sigue el tema elegido y dibuja el contorno del logotipo. RIBBI usa el cian de marca con el nombre en letras.
 - Página de ajustes: IBMty tiene héroe ilustrado y hoja; RIBBI, título simple y apoyo.
-- Pestaña activa: IBMty disco oscuro tras el icono; RIBBI píldora cian.
+- Pestaña activa: IBMty disco tintado tras el icono; RIBBI píldora cian.
 - Puntos de corte de la navegación: IBMty 768 px, RIBBI 992 px (su píldora lleva además un llamado a la acción).
 - Etiqueta de avisos: «Avisos de la iglesia» (IBMty) y «Avisos de la Red» (RIBBI).
 
 ## Dejado como estaba, a propósito
 
 - GSAP: no se añadió animación. El único movimiento tocado es el existente del popover y la palomita, bajo los tokens y el movimiento reducido del sitio.
-- Sin dependencias ni glifos nuevos (no se regeneraron las fuentes del subconjunto).
-- El fondo del manifest de IBMty (`#1C1915`) puede parpadear oscuro antes de su splash claro; un manifest no puede seguir el tema.
+- Sin dependencias nuevas.
+- El fondo fijo del manifest de IBMty puede parpadear oscuro antes de su splash claro; un manifest no puede seguir el tema.
 - No se adoptó la barra de estado `black-translucent` de iOS en RIBBI: necesita el velo superior de IBMty en páginas claras.
 
 ## Sin verificar
@@ -41,3 +41,21 @@ Fecha de entrada: 2026-11-18. Agrega decisiones nuevas al final; no reescribas l
 Solo Chrome de escritorio y headless. Instalaciones reales en iPhone y Android, áreas
 seguras, el aviso de instalación, la búsqueda de actualizaciones con service worker activo,
 push y el orden de foco con lector de pantalla requieren una pasada en dispositivos.
+
+## Ajustes y privacidad de IBMty
+
+D11 actualiza D4, D9 y D10 para estas dos pantallas. IBMty adopta el orden de lectura de
+RIBBI y conserva su tipografía, su paleta y sus hojas. Los controles anteponen el icono al
+texto. Ambas pantallas conservan las ilustraciones de título de RIBBI con colores de IBMty.
+La [biblioteca local](../assets/icons/ui.svg) reúne los símbolos compartidos y los que
+requieren las acciones propias de IBMty. Ver [criterios de dibujo](../DESIGN.md#icons-images-and-motion). La instalación queda en la ayuda de Ajustes y en el panel del engrane de Privacidad
+para que el aviso siga visible. Los detalles del acomodo están en
+[DESIGN.md](../DESIGN.md).
+
+## Ilustraciones de sección
+
+Los dos sitios usan dibujos de contorno redondeado para anticipar el tema de una sección
+e iconos pequeños junto a los controles. IBMty adapta los dibujos de RIBBI a su paleta y
+añade escenas propias, como el trayecto desde Monterrey y las fotos de la cantata.
+El [contrato visual](../DESIGN.md#icons-images-and-motion) describe las proporciones
+y el uso de las capas.

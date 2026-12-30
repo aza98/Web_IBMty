@@ -1,18 +1,9 @@
-/*
- * Sheets: a page whose body carries [data-sheets] reads as one stack. Every
- * section.sheet (and the footer) has rounded top corners and slides over the one
- * before it. --sheet-overlap is how far it tucks under: the corner radius plus the lift
- * of its entrance (animations.js starts a sheet --sheet-lift lower and raises it). The
- * section above pads its bottom by --sheet-overlap so nothing hides under the overlap
- * and, while a sheet rises, only that section's own ground shows through its corners and
- * above it, never the page background. Outlined rotated squares (.sheet__diamonds and
- * .hero__diamonds, the logo's shape, the system's only ornament) drift across
- * the sheets. Motion: assets/js/components/animations.js.
- */
+html {
+  --sheet-radius: clamp(1.75rem, 1rem + 3vw, 3rem)
+}
+
 [data-sheets] {
-  --sheet-radius: clamp(1.75rem, 1rem + 3vw, 3rem);
-  --sheet-lift: 72px;
-  --sheet-overlap: calc(var(--sheet-radius) + var(--sheet-lift));
+  --sheet-overlap: var(--sheet-radius);
   overflow-x: clip
 }
 
@@ -94,26 +85,55 @@
     margin-top: 0;
     padding-bottom: var(--section-space);
     border-radius: 0;
-    box-shadow: none;
-    transform: none !important
+    box-shadow: none
   }
 
   .hero__diamonds,
   .sheet__diamonds {
     display: none
   }
+}
 
-  [data-reveal] {
-    visibility: visible !important;
-    opacity: 1 !important;
-    transform: none !important
+.services__label {
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+  font-size: var(--text-compact);
+  line-height: var(--leading-compact)
+}
+
+.services__times {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--leading-heading)
+}
+
+@media (max-width:359.98px) {
+  .services__times:lang(es) li {
+    word-spacing: -.08em
   }
+}
+
+.services__times li {
+  white-space: nowrap
+}
+
+.services__times .icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -.16em
 }
 
 .page-hero {
   position: relative;
-  padding-top: calc(var(--safe-top) + var(--nav-height) + var(--space-6));
-  padding-bottom: calc(var(--space-5) + var(--sheet-overlap));
+  padding-top: calc(var(--chrome-limit) + var(--group-space));
+  padding-bottom: calc(var(--section-compact) + var(--sheet-overlap));
   background-color: var(--color-brand-tint);
   border-image: var(--gradient-hero-surface) fill 0 / 0 / 0 100vmax
 }
@@ -128,19 +148,36 @@
   translate: -50% 0
 }
 
-.page-hero__art {
-  display: block;
-  width: min(13.5rem, 62%);
-  height: auto;
-  margin: var(--space-3) auto 0;
-  overflow: visible
+@media (max-width:1023.98px) {
+  .page-hero--compact {
+    display: grid;
+    container-type: inline-size;
+    align-items: center
+  }
+
+  .page-hero--compact .page-hero__art {
+    grid-area: 1 / 2;
+    width: 100%
+  }
+
+  .page-hero--compact>:not(.hero__diamonds, .page-hero__art, .title-display) {
+    grid-column: 1 / -1
+  }
+
+  @container (max-width:16rem) {
+    .page-hero--compact .title-display {
+      grid-column: 1 / -1
+    }
+
+    .page-hero--compact .page-hero__art {
+      display: none
+    }
+  }
 }
 
 @media (min-width:1024px) {
   .page-hero--art {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
-    column-gap: var(--space-6);
     align-items: center
   }
 
@@ -148,18 +185,8 @@
     grid-column: 1
   }
 
-  .page-hero--art .title-display {
-    align-self: end
-  }
-
-  .page-hero--art .section-lead {
-    align-self: start
-  }
-
   .page-hero__art {
     grid-column: 2;
-    grid-row: 1 / span 2;
-    width: 100%;
-    margin: 0
+    width: 100%
   }
 }

@@ -2,20 +2,24 @@ html {
   accent-color: var(--color-brand-strong);
   caret-color: var(--color-brand-strong);
   scrollbar-color: var(--color-text-muted) var(--color-surface);
-  scrollbar-gutter: stable
+  scrollbar-gutter: stable;
+  scroll-padding-top: calc(var(--chrome-limit) + var(--chrome-gap))
 }
 
 body {
   background-color: var(--color-bg);
   color: var(--color-text-primary);
   font-family: var(--font-secondary);
-  overflow-wrap: anywhere
+  overflow-wrap: anywhere;
+  font-size: var(--text-body);
+  padding-inline: var(--safe-left) var(--safe-right)
 }
 
 h1,
 h2,
 h3,
 h4 {
+  letter-spacing: var(--tracking-title);
   color: var(--color-heading);
   font-family: var(--font-primary);
   font-weight: 700;
@@ -26,6 +30,7 @@ h4 {
 }
 
 p {
+  line-height: var(--leading-body);
   text-wrap: pretty
 }
 
@@ -35,8 +40,8 @@ a {
 }
 
 ::selection {
-  background: var(--color-brand);
-  color: var(--color-on-brand-ink)
+  background: var(--cyan-700);
+  color: var(--color-on-brand)
 }
 
 :focus-visible {
@@ -45,21 +50,12 @@ a {
 }
 
 .nav-link:focus-visible,
-.navbar-toggler:focus-visible,
-.btn-close:focus-visible {
-  outline: 3px solid var(--color-focus);
+.navbar-toggler:focus-visible {
   outline-offset: 2px
-}
-
-.nav-link:focus-visible,
-.navbar-toggler:focus,
-.btn-close:focus {
-  box-shadow: none
 }
 
 .sheet--band,
 .step--decision,
-.visit__card,
 .notice,
 .site-footer {
   --color-focus: var(--color-brand);
@@ -70,7 +66,6 @@ a {
   --color-border: var(--color-band-line);
   --color-surface-2: var(--color-band-raised);
   --color-accent-warm: var(--color-on-band-warm);
-  --color-warm-surface: var(--color-band-raised);
   --color-ornament: var(--color-ornament-band);
   --outline-line: var(--color-on-band-muted);
   --outline-hover-ink: var(--color-band)
@@ -84,12 +79,11 @@ a {
   position: absolute;
   inset-block-start: var(--space-2);
   inset-inline-start: var(--space-2);
-  z-index: 1100;
+  z-index: var(--z-skip-link);
   padding: .75rem 1.25rem;
   border-radius: var(--radius-pill);
   background: var(--color-heading);
   color: var(--color-bg);
-  font-family: var(--font-secondary);
   font-weight: 600;
   text-decoration: none
 }
@@ -98,6 +92,11 @@ a {
   min-width: 0
 }
 
-:focus {
+:focus,
+.form-status {
   scroll-margin-block: 6rem calc(var(--tabbar-clearance) + 1rem)
+}
+
+html:not([data-display]) :is([data-carousel], [data-stage], .btn-app[aria-disabled="true"], form[data-form], .contact-links, .copy-btn, .countdown__clock) {
+  display: none
 }

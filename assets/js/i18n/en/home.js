@@ -1,71 +1,91 @@
-/*
- * English texts used only on the home page (see i18n/en/common.js).
- * Event names (Love Fest, Vístete de Diseñador, Summer Camp, CIMA, Una Esperanza de Navidad) stay as published.
- */
-(function(IBMty) {
-    'use strict';
-    IBMty.i18n.add('en', {
-        texts: {
-            "Iglesia Bautista de Monterrey: una iglesia que piensa en ti. Eventos, transmisión en vivo los domingos a las 11:00 AM y recursos bíblicos.": "Monterrey Baptist Church: a church that thinks of you. Events, a live broadcast on Sundays at 11:00 AM and Bible resources.",
-            "Congregación reunida durante un servicio dominical": "The congregation gathered during a Sunday service",
-            "Conócenos": "About us",
-            "Transmisión en vivo": "Live broadcast",
-            "Fotos de la cantata": "Cantata photos",
-            "Una Esperanza de Navidad": "Una Esperanza de Navidad",
-            "¡Gracias por acompañarnos! Descarga tus fotos y guarda el recuerdo de esta Navidad con tu familia.": "Thank you for joining us! Download your photos and keep the memory of this Christmas with your family.",
-            "Descargar las fotos": "Download the photos",
-            "Estamos preparando las fotos. Muy pronto podrás descargarlas aquí.": "We're getting the photos ready. You'll be able to download them here very soon.",
-            "Eventos": "Events",
-            "Mantente al día con nuestras actividades": "Keep up with our activities",
-            "feb": "Feb",
-            "mar": "Mar",
-            "jul": "Jul",
-            "nov": "Nov",
-            "dic": "Dec",
-            "Concluido": "Finished",
-            "febrero 2026": "February 2026",
-            "marzo 2026": "March 2026",
-            "julio 2026": "July 2026",
-            "13 al 16 de noviembre de 2026": "November 13–16, 2026",
-            "5 y 6 de diciembre de 2026": "December 5–6, 2026",
-            "Cartel de Love Fest": "Love Fest poster",
-            "Cartel de Vístete de Diseñador": "Vístete de Diseñador poster",
-            "Cartel de Summer Camp Estación Iluminación": "Summer Camp Estación Iluminación poster",
-            "Cartel de CIMA 2026": "CIMA 2026 poster",
-            "Cartel de Una Esperanza de Navidad, cantata navideña, 5 y 6 de diciembre de 2026 a las 6 PM, entrada libre": "Una Esperanza de Navidad poster: Christmas cantata, December 5 and 6, 2026 at 6 PM, free admission",
-            "¡Festeja con nosotros este Día del Amor y la Amistad! Ven a disfrutar de una tarde increíble con feria, boliche, show de magia, torito mecánico y muchas sorpresas más...": "Celebrate Valentine's Day with us! Come enjoy an amazing afternoon with a fair, bowling, a magic show, a mechanical bull and many more surprises...",
-            "Una conferencia para mujeres que buscan reencontrarse con la identidad y el diseño de Su Creador.": "A conference for women who want to rediscover the identity and design of their Creator.",
-            "Invitamos a niños de 3 a 11 años a una experiencia inolvidable llena de juegos, amigos y enseñanza.": "We invite children ages 3 to 11 to an unforgettable experience full of games, friends and teaching.",
-            "Celebra el llamado de Dios. El llamado que nos mueve a salir de lo desconocido y extendernos a lo inexplorado.": "Celebrate God's calling: the calling that moves us out of the unknown and stretches us into the unexplored.",
-            "Cantata navideña con entrada libre. Disfrutamos coro navideño, churros y chocolate, sets de fotografía y fotos con Santa.": "Christmas cantata with free admission. We enjoyed a Christmas choir, churros and hot chocolate, photo sets and pictures with Santa.",
-            "💘 ¡Qué tarde tan bonita fue Love Fest! Feria, boliche, magia y muchas risas con quienes más quieres. ¡Gracias por celebrar con nosotros! 🎉": "💘 What a lovely afternoon Love Fest was! A fair, bowling, magic and lots of laughs with the people you love most. Thanks for celebrating with us! 🎉",
-            "👗 Gracias a todas las mujeres que vinieron a reencontrarse con el diseño de su Creador en Vístete de Diseñador. ¡Fue hermoso tenerlas! 💜": "👗 Thank you to all the women who came to rediscover their Creator's design at Vístete de Diseñador. It was beautiful to have you! 💜",
-            "☀️ Niños de 3 a 11 años vivieron juegos, amigos y enseñanza en Summer Camp Estación Iluminación. ¡Gracias, familias, por traerlos! 🙌": "☀️ Children ages 3 to 11 enjoyed games, friends and teaching at Summer Camp Estación Iluminación. Thank you, families, for bringing them! 🙌",
-            "⛰️ Del 13 al 16 de noviembre, en San Luis Potosí, se vivió CIMA 2026 | Despliegue celebrando el llamado de Dios. ¡Él sigue llamando! 🙌": "⛰️ From November 13 to 16, in San Luis Potosí, CIMA 2026 | Despliegue celebrated God's calling. He's still calling! 🙌",
-            "🎄 ¡Gracias por acompañarnos en Una Esperanza de Navidad! Coro, churros con chocolate 🍫 y muchas fotos para recordar. ¡Feliz Navidad! ✨": "🎄 Thank you for joining us at Una Esperanza de Navidad! A choir, churros with hot chocolate 🍫 and lots of photos to remember. Merry Christmas! ✨",
-            "Únete a nuestro servicio en tiempo real desde cualquier lugar": "Join our service in real time from anywhere",
-            "Próxima transmisión": "Next broadcast",
-            "Suscríbete": "Subscribe",
-            "En vivo ahora": "Live now",
-            "Tiempo para la próxima transmisión": "Time until the next broadcast",
-            "Días": "Days",
-            "Horas": "Hours",
-            "Minutos": "Minutes",
-            "Segundos": "Seconds",
-            "Domingos · 11:00 AM · Hora de Monterrey": "Sundays · 11:00 AM · Monterrey time",
-            "Ver en vivo": "Watch live",
-            "Última transmisión": "Latest broadcast",
-            "Planes de lectura, notas del mensaje y eventos directamente en tu Biblia": "Reading plans, sermon notes and events right in your Bible",
-            "Conéctate con la iglesia desde la app de la Biblia: recibe nuestros planes de lectura, sigue el mensaje del domingo y guarda tus notas.": "Connect with the church from the Bible app: get our reading plans, follow Sunday's message and save your notes.",
-            "Planes de lectura": "Reading plans",
-            "Notas del mensaje": "Sermon notes",
-            "Eventos de la iglesia": "Church events",
-            "Abrir YouVersion": "Open YouVersion",
-            "Escanea con tu teléfono": "Scan with your phone",
-            "Código QR que abre la página de la Iglesia Bautista de Monterrey en YouVersion": "QR code that opens the Monterrey Baptist Church page on YouVersion",
-            "Todo lo que hacemos se guía por la Palabra de Dios.": "Everything we do is guided by the Word of God.",
-            "Leer la Biblia RVR1960": "Read the Bible (KJV)",
-            "Página de RIBBI": "RIBBI website"
-        }
-    })
-})(self.IBMty = self.IBMty || {})
+(function (IBMty) {
+  'use strict';
+  IBMty.i18n.add('en', {
+    texts: {
+      'Compartir transmisión': 'Share live stream',
+      'Transmisión en vivo · Iglesia Bautista de Monterrey': 'Live stream · Monterrey Baptist Church',
+      '📺 ¿Vemos juntos el servicio de IBMty? Los domingos a las 11:00 a. m., hora de Monterrey.':
+        '📺 Join me for IBMty’s Sunday service online at 11 AM Monterrey time!',
+      'Ver horarios': 'View service times',
+      Fotos: 'Photos',
+      'Suscríbete en YouTube': 'Subscribe on YouTube',
+      'Consulta los horarios de la Iglesia Bautista de Monterrey, lee la Biblia o acompáñanos en vivo los domingos a las 11:00 a. m.':
+        'Find service times at Monterrey Baptist Church, read the Bible or join us live on Sundays at 11 AM.',
+      'Congregación reunida durante un servicio dominical': 'The congregation gathered during a Sunday service',
+      'Transmisión en vivo': 'Live stream',
+      'Fotos de la cantata': 'Cantata photos',
+      'Una Esperanza de Navidad': 'Una Esperanza de Navidad',
+      '¿Ya encontraste a tu familia? Guarda tus fotos favoritas.':
+        'Spotted your family yet? Save your favorite photos.',
+      'Descargar fotos': 'Download photos',
+      'Pronto podrás descargar las fotos aquí.': 'You’ll be able to download the photos here soon.',
+      'Estamos preparando nuevas fechas.': 'New dates are in the works.',
+      'Elige un mes y descubre qué hicimos.': 'Pick a month to see what we did together.',
+      'Mientras llegan las nuevas fechas, elige un mes para recordar lo que vivimos.':
+        'While we plan new dates, pick a month to see what we did together.',
+      'Así lo vivimos': 'Highlights',
+      'Elige un mes para ver el cartel y la fecha.': 'Pick a month to see the poster and date.',
+      'Carteles y fechas': 'Posters and dates',
+      feb: 'Feb',
+      mar: 'Mar',
+      jul: 'Jul',
+      nov: 'Nov',
+      dic: 'Dec',
+      Concluido: 'Ended',
+      Próximamente: 'Coming soon',
+      'Febrero de 2026': 'February 2026',
+      'Marzo de 2026': 'March 2026',
+      'Julio de 2026': 'July 2026',
+      'Noviembre de 2026': 'November 2026',
+      'Diciembre de 2026': 'December 2026',
+      'Cartel de Love Fest': 'Love Fest poster',
+      'Cartel de Vístete de Diseñador': 'Vístete de Diseñador poster',
+      'Cartel de Summer Camp Estación Iluminación': 'Summer Camp Estación Iluminación poster',
+      'Cartel de CIMA 2026': 'CIMA 2026 poster',
+      'Cartel de la cantata Una Esperanza de Navidad': 'Poster for the Christmas cantata Una Esperanza de Navidad',
+      'Celebramos el Día del Amor y la Amistad con feria, boliche, magia y un torito mecánico.':
+        'We celebrated Valentine’s Day with a fair, bowling, a magic show and a mechanical bull.',
+      'En esta conferencia para mujeres redescubrimos cómo nos diseñó Dios.':
+        'At this women’s conference, we rediscovered who God made us to be.',
+      'En el campamento, los niños de 3 a 11 años jugaron, aprendieron e hicieron amigos.':
+        'At summer camp, kids ages 3 to 11 played, learned and made friends.',
+      'En CIMA hablamos del llamado de Dios a ir más allá de lo conocido.':
+        'At CIMA, we explored God’s call to step beyond the familiar.',
+      'Hubo coro, churros con chocolate caliente y espacios para tomarse fotos, incluso con Santa.':
+        'We enjoyed the choir, churros and hot chocolate, plus photo spots and pictures with Santa.',
+      '💘 ¿Te acuerdas del torito mecánico? Mira cómo celebramos Love Fest.':
+        '💘 Remember the mechanical bull? Take a look back at Love Fest!',
+      '👗 ¿Cómo nos diseñó Dios? Mira el tema de Vístete de Diseñador.':
+        '👗 Who did God make us to be? Take a look at Vístete de Diseñador.',
+      '☀️ ¡Mira lo que hicieron los niños en Summer Camp Estación Iluminación!':
+        '☀️ Come see what the kids did at Summer Camp Estación Iluminación!',
+      '⛰️ Te comparto el tema de CIMA 2026 en San Luis Potosí. ¿Lo vemos juntos?':
+        '⛰️ Here’s what CIMA 2026 in San Luis Potosí was about. Want to take a look together?',
+      '🎄 ¿Buscamos nuestras fotos de la cantata Una Esperanza de Navidad?':
+        '🎄 Want to find our photos from the Una Esperanza de Navidad cantata?',
+      'Este domingo, acompáñanos desde casa.': 'Join us from home this Sunday.',
+      'Próximo servicio': 'Next service',
+      Suscríbete: 'Subscribe',
+      'En vivo ahora': 'Live now',
+      'Tiempo para el próximo servicio en vivo': 'Time until the next live service',
+      Días: 'Days',
+      Horas: 'Hours',
+      Minutos: 'Minutes',
+      Segundos: 'Seconds',
+      'Domingos · 11:00 a. m.': 'Sundays · 11:00 AM',
+      'Hora de Monterrey': 'Monterrey time',
+      'Ver en vivo': 'Watch live',
+      'Última transmisión': 'Latest service',
+      'Lee la Biblia con nosotros': 'Read the Bible with us',
+      'Elige un plan de lectura en YouVersion y guarda tus notas del domingo.':
+        'Choose a reading plan in YouVersion and save your Sunday sermon notes.',
+      'Abrir YouVersion': 'Open YouVersion',
+      'Escanea para abrir YouVersion': 'Scan to open YouVersion',
+      'Código QR que abre la página de la Iglesia Bautista de Monterrey en YouVersion':
+        'QR code that opens the Monterrey Baptist Church page on YouVersion',
+      'La Palabra de Dios guía todo lo que hacemos.': 'Everything we do is guided by the Word of God.',
+      'Leer la Biblia (RVR1960)': 'Read the Bible (KJV)',
+      'Página de RIBBI': 'RIBBI website'
+    }
+  });
+})((self.IBMty = self.IBMty || {}));

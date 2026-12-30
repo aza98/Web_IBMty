@@ -1,6 +1,3 @@
-# Verify, package and upload the site to the shared hosting on every push to main.
-# Needs repository secrets FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (SFTP account) and the
-# repository variable FTP_SERVER_DIR (remote folder, ending in "/").
 name: Deploy
 
 on:
@@ -19,22 +16,30 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out (actions/checkout v7.0.1)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
 
       - name: Verify project
-        run: node tools/verify.mjs
+        run: |
+          node tools/verify.mjs
+          node --test tools/test-push*.mjs
 
-      # The archive is written outside the checkout: the verifier scans the project tree.
+      - name: Add the real configuration
+        env:
+          CONFIG_JS: ${{ secrets.IBMTY_CONFIG_JS }}
+        run: |
+          : "${CONFIG_JS:?Missing repository secret IBMTY_CONFIG_JS}"
+          printf '%s\n' "$CONFIG_JS" > assets/js/core/config.js
+          node tools/verify.mjs --write-precache
+
       - name: Package site
         run: |
           sh tools/package.sh "$RUNNER_TEMP/ibmty.tar.gz"
           mkdir -p build/site
           tar -xzf "$RUNNER_TEMP/ibmty.tar.gz" -C build/site
 
-      # Only the public site may reach the server. Markdown ships only as license notices.
       - name: Check package contents
         working-directory: build/site
         run: |
@@ -52,9 +57,6 @@ jobs:
           fi
           echo "Package OK: $(find . ! -type d | wc -l) files"
 
-      # SFTP (SSH, port 22): credentials and files travel encrypted. lftp comes from the
-      # Ubuntu repositories, so no third-party action receives the secrets. Files are
-      # added or updated; nothing is deleted on the server.
       - name: Deploy over SFTP
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}

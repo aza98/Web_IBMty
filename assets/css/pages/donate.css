@@ -1,81 +1,80 @@
-/*
- * Styles specific to pages/donate.html. After the hero, the transfer steps and
- * the thanks band are sheets (components/sheets.css); the footer closes the stack.
- */
-.donate-hero .hero__diamonds span:nth-child(1) {
-  width: clamp(8rem, 18vw, 16rem);
-  right: 4%;
-  top: 22%
+.donate-hero {
+  max-width: calc(59rem + 2 * var(--gutter));
+  grid-template-columns: minmax(0, 1fr) min(30%, 7rem);
+  gap: .75rem var(--space-3)
 }
 
-.donate-hero .hero__diamonds span:nth-child(2) {
-  width: clamp(4rem, 8vw, 7rem);
-  right: 26%;
-  bottom: 18%;
+.donate-hero .hero__diamonds span:first-child {
+  width: clamp(5rem, 25vw, 11rem);
+  right: max(0px, (100vw - 59rem) / 2);
+  top: calc(var(--safe-top) + var(--nav-height) + 2.5rem)
+}
+
+.donate-hero .hero__diamonds span:last-child {
+  width: clamp(4rem, 8vw, 6rem);
+  left: -3rem;
+  top: 18%;
   border-width: 1.5px
 }
 
-.donate-hero .hero__diamonds span:nth-child(3) {
-  width: clamp(3rem, 5vw, 4.5rem);
-  left: -2%;
-  top: 30%;
-  border-width: 1px
+.donate-hero .donate-hero__title {
+  margin: 0
 }
 
-.donate-hero__title {
-  max-width: 16ch
+.donate-hero .page-hero__art {
+  --art-tint: var(--color-brand);
+  justify-self: end
 }
 
-.donate-ill__phone {
-  fill: var(--ill-phone);
-  stroke: var(--ill-phone-line);
-  stroke-width: 1.5
+.donate-hero__copy p {
+  max-width: 42ch;
+  margin: 0;
+  font-size: var(--text-lead);
+  text-wrap: balance;
+  line-height: 1.5
 }
 
-.donate-ill__screen {
-  fill: var(--ill-phone-screen)
+.donate-hero__copy p + p {
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--text-compact)
 }
 
-.donate-ill__slot {
-  fill: var(--stone-400)
-}
+@media (min-width:40rem) {
+  .donate-hero {
+    grid-template-columns: minmax(0, 1fr) clamp(8rem, 20vw, 11rem);
+    column-gap: var(--space-5)
+  }
 
-.donate-ill__arc-head {
-  fill: none;
-  stroke: var(--color-brand);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2.2
-}
+  .donate-hero .hero__diamonds span:first-child {
+    top: calc(var(--safe-top) + var(--nav-height) + 2.75rem)
+  }
 
-.donate-ill__heart-deep {
-  fill: var(--clay-600)
-}
+  .donate-hero .donate-hero__title {
+    align-self: end
+  }
 
-.donate-ill__heart-shine {
-  fill: none;
-  stroke: var(--clay-50);
-  stroke-linecap: round;
-  stroke-width: 3
-}
+  .donate-hero .donate-hero__copy {
+    grid-column: 1;
+    align-self: start
+  }
 
-.donate-ill__cradle {
-  fill: none;
-  stroke: var(--color-brand);
-  stroke-linecap: round;
-  stroke-width: 3.5
+  .donate-hero .page-hero__art {
+    grid-row: 1 / span 2
+  }
 }
 
 .transfer {
-  padding-top: var(--space-6)
+  container-type: inline-size
 }
 
 .transfer-steps {
   --node: 2.75rem;
-  --gap: var(--space-5);
+  --gap: var(--section-space);
+  max-width: 59rem;
   display: grid;
   gap: var(--gap);
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   list-style: none
 }
@@ -85,15 +84,13 @@
 }
 
 .transfer-step:not(:last-child)::after {
-  content: none;
   position: absolute;
   top: var(--node);
   bottom: calc(var(--gap) * -1);
   left: calc(var(--node) / 2 - 1px);
   z-index: -1;
   width: 2px;
-  background: var(--color-border);
-  transition: background-color var(--dur-base) var(--ease-out)
+  background: var(--color-border)
 }
 
 .transfer-step__head {
@@ -101,7 +98,13 @@
   grid-template-columns: var(--node) minmax(0, 1fr);
   align-items: center;
   gap: var(--space-2) var(--space-3);
-  margin-bottom: var(--space-4)
+  margin-bottom: var(--space-3)
+}
+
+@container (max-width:15rem) {
+  .transfer-step__head {
+    grid-template-columns: minmax(0, 1fr)
+  }
 }
 
 .transfer-step__head>.form-note {
@@ -114,35 +117,74 @@
 
 .transfer-step:first-child .transfer-step__node,
 .transfer-steps:has(.fund__input:checked) .transfer-step:nth-child(2) .transfer-step__node,
-.transfer-steps:has([data-copied]) .transfer-step:nth-child(3) .transfer-step__node {
-  --node-ink: var(--color-on-brand-ink);
-  --node-fill: var(--color-brand);
-  --node-line: var(--color-brand)
+.transfer-steps:has([data-fund] [data-copied]) .transfer-step:nth-child(3) .transfer-step__node {
+  --node-ink: var(--color-on-brand);
+  --node-fill: var(--color-action);
+  --node-line: var(--color-action);
+  text-shadow: var(--action-text-shadow)
 }
 
 .transfer-steps:has(.fund__input:checked) .transfer-step:nth-child(1)::after,
-.transfer-steps:has([data-copied]) .transfer-step:nth-child(2)::after {
+.transfer-steps:has([data-fund] [data-copied]) .transfer-step:nth-child(2)::after {
   background: var(--color-brand)
 }
 
 .transfer-step__title {
-  margin: 0
+  margin: 0;
+  font-size: var(--text-title-compact)
+}
+
+.transfer-step__note {
+  container: memo / inline-size;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  max-width: 36rem;
+  padding: clamp(1rem, 3cqi, 1.25rem);
+  border-radius: var(--radius-md);
+  background: var(--color-surface)
+}
+
+.transfer-step__art {
+  width: clamp(3.75rem, 22cqi, 5.5rem)
+}
+
+.transfer-step__field {
+  margin: 0;
+  color: var(--color-heading);
+  font: 600 1.25rem/var(--leading-heading) var(--font-primary);
+  text-wrap: balance
 }
 
 .transfer-step__text {
-  max-width: 52ch;
-  margin: 0;
-  padding: var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--color-warm-surface);
-  color: var(--color-heading);
-  font-size: var(--text-lead)
+  grid-column: 1 / -1;
+  margin: 0
+}
+
+@container memo (max-width:14rem) {
+  .transfer-step__art,
+  .transfer-step__field {
+    grid-column: 1 / -1
+  }
+}
+
+@container memo (min-width:27rem) {
+  .transfer-step__art {
+    grid-row: 1 / span 2
+  }
+
+  .transfer-step__text {
+    grid-column: 2
+  }
 }
 
 .funds {
+  container: funds / inline-size;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.75rem), 1fr));
+  gap: var(--space-2) var(--space-3);
+  max-width: 36rem;
   margin: 0;
   padding: 0;
   border: 0
@@ -150,78 +192,63 @@
 
 .fund {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
   gap: var(--space-2);
-  min-height: 4.5rem;
-  padding: var(--space-3);
-  border: 2px solid var(--color-control-border);
+  min-height: 3.5rem;
+  padding: .625rem .875rem;
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
-  cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out)
-}
-
-@media (min-width:576px) {
-  .funds {
-    gap: var(--space-3)
-  }
-
-  .fund {
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: var(--space-3);
-    padding: var(--space-3) var(--space-5) var(--space-3) var(--space-4)
-  }
+  background: var(--color-bg);
+  cursor: pointer
 }
 
 .fund__input {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   opacity: 0;
   cursor: pointer
 }
 
 .fund__name {
   color: var(--color-heading);
-  font-family: var(--font-primary);
-  font-size: var(--text-heading-sm);
-  font-weight: 700;
-  line-height: var(--leading-heading)
+  font: 700 1.125rem/1.2 var(--font-primary)
 }
 
 .fund__icon {
-  font-size: 1.35rem;
-  color: var(--color-brand-strong);
-  transition: color var(--dur-fast) var(--ease-out)
+  font-size: 1.25rem;
+  color: var(--color-text-secondary)
+}
+
+.fund__check {
+  padding: .125rem;
+  border: 1.5px solid var(--color-control-border);
+  border-radius: 50%;
+  color: transparent;
+  stroke-width: 3
+}
+
+@container funds (width < 16rem) or (20.5rem <= width < 31rem) {
+  .fund {
+    grid-template-columns: 1fr auto;
+    padding: .875rem .75rem
+  }
+
+  .fund__name {
+    grid-area: 2 / 1 / 3 / -1
+  }
+
+  .fund__icon {
+    font-size: 1.5rem
+  }
 }
 
 .fund:hover {
   border-color: var(--color-brand-strong);
-  background: var(--color-brand-tint)
-}
-
-.fund:has(:checked) {
-  --color-heading: var(--color-on-band);
-  --color-brand-strong: var(--color-brand);
-  border-color: var(--color-brand);
-  background: var(--gradient-band);
-  box-shadow: var(--shadow-raised)
-}
-
-.fund:has(:checked)::after {
-  content: "";
-  position: absolute;
-  top: var(--space-3);
-  right: var(--space-3);
-  width: .75rem;
-  height: .75rem;
-  border-radius: 2px;
-  background: var(--color-brand);
-  transform: rotate(45deg)
+  background: var(--color-surface)
 }
 
 .fund:has(:focus-visible) {
@@ -229,74 +256,114 @@
   outline-offset: 3px
 }
 
+.fund:has(:checked) {
+  border-color: var(--color-brand-strong);
+  background: var(--color-brand-tint);
+  box-shadow: inset 0 0 0 1px var(--color-brand-strong)
+}
+
+.fund__input:checked ~ .fund__icon {
+  color: var(--color-brand-strong)
+}
+
+.fund__input:checked ~ .fund__check {
+  border-color: var(--color-brand-strong);
+  color: var(--color-on-brand);
+  background: var(--color-action)
+}
+
 .transfer-steps:has(#fund-missions:checked) [data-fund="local"],
 .transfer-steps:not(:has(#fund-missions:checked)) [data-fund="missions"] {
   display: none
 }
 
+.transfer-details {
+  container-type: inline-size;
+  max-width: 36rem;
+  min-width: 0;
+  --details-pad: clamp(.875rem, 4cqi, 1.25rem)
+}
+
+.account {
+  padding-inline: var(--details-pad);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--color-surface)
+}
+
+.account__row,
 .bank {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-4);
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem;
+  padding-block: var(--space-3)
+}
+
+.account__row + .account__row {
+  border-top: 1px solid var(--color-border)
+}
+
+.bank {
+  padding-inline: var(--details-pad);
+  border-top: 2px dashed var(--color-border);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
   background: var(--color-brand-tint)
 }
 
 .bank__name {
   margin: 0;
   color: var(--color-heading);
-  font-family: var(--font-primary);
-  font-size: var(--text-heading-sm);
-  font-weight: 700
+  font: 700 1.1875rem/1.2 var(--font-primary)
 }
 
 .bank__holder {
-  margin: 0;
-  color: var(--color-text-secondary)
-}
-
-.account {
-  container-type: inline-size;
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card)
-}
-
-.account__row {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  padding-block: var(--space-3)
-}
-
-.account__row+.account__row {
-  border-top: 1px solid var(--color-border)
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-compact)
 }
 
 .account__label {
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
   color: var(--color-text-secondary);
   font-size: var(--text-small);
+  font-weight: 500;
+  line-height: var(--leading-compact)
+}
+
+[data-fund-changed] .account__row:first-of-type .account__label {
+  width: fit-content;
+  position: relative;
+  color: var(--color-brand-strong);
   font-weight: 600
+}
+
+[data-fund-changed] .account__row:first-of-type .account__label::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--color-brand);
+  transform-origin: left
 }
 
 .digits {
   margin: 0;
-  font-size: min(5.1cqi, 1.75rem)
+  color: var(--color-heading);
+  font: 600 clamp(1rem, 5.8cqi, 1.1875rem)/1.4 var(--font-secondary);
+  font-variant-numeric: tabular-nums
 }
 
 .digits__cells {
-  display: flex;
-  align-items: center;
   -webkit-user-select: all;
   user-select: all
+}
+
+.digits__cells > span {
+  display: inline-block;
+  max-width: 100%
+}
+
+.digits__cells > span + span {
+  margin-inline-start: .45em
 }
 
 .digits .visually-hidden {
@@ -304,31 +371,69 @@
   user-select: none
 }
 
-.digit {
-  display: inline-grid;
-  place-items: center;
-  width: .86em;
-  height: 1.3em;
-  margin-right: .12em;
-  border-radius: .16em;
-  background: var(--color-brand-tint-strong);
-  color: var(--color-heading);
-  font-family: var(--font-primary);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  line-height: 1
-}
-
-.digits__gap {
-  width: .4em
-}
-
 .copy-btn {
-  flex: none
+  width: 100%;
+  padding-inline: .625rem
+}
+
+.copy-btn.btn-app--outline {
+  border-width: 1px;
+  border-color: var(--color-control-border)
+}
+
+.copy-feedback {
+  width: 100%;
+  margin: 0;
+  color: var(--color-heading);
+  font-weight: 600;
+  font-size: var(--text-compact)
+}
+
+@container (min-width:14rem) and (width < 32rem) {
+  .account__row:has(.btn-app--outline),
+  .bank {
+    grid-template-columns: minmax(0, 1fr) var(--control-min-height);
+    gap: var(--space-2)
+  }
+
+  .copy-btn.btn-app--outline {
+    position: relative;
+    height: var(--control-min-height);
+    padding: 0
+  }
+
+  .copy-btn.btn-app--outline > span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap
+  }
+
+  .copy-feedback {
+    grid-column: 1 / -1
+  }
+}
+
+@container (min-width:32rem) {
+  .account__row,
+  .bank {
+    grid-template-columns: minmax(0, 1fr) 11rem;
+    gap: var(--space-3)
+  }
+
+  :lang(en):is(.account__row, .bank) {
+    grid-template-columns: minmax(0, 1fr) 14.25rem
+  }
+
+  .copy-feedback {
+    grid-column: 1 / -1
+  }
 }
 
 .copy-btn .icon+.icon,
-.copy-btn.is-copied .icon:first-child {
+.copy-btn.is-copied :is(.icon:first-child, .copy-btn__what) {
   display: none
 }
 
@@ -336,48 +441,116 @@
   display: inline-block
 }
 
-.copy-btn.is-copied,
-.copy-btn.is-copied:hover {
+.transfer-details .copy-btn.is-copied {
+  text-shadow: none;
   border-color: var(--color-success-strong);
   background: #fff0;
   color: var(--color-success-strong)
 }
 
-.thanks__inner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start
+@media (prefers-reduced-motion:no-preference) {
+  [data-fund-changed] .account__row:first-of-type .account__label::after {
+    animation: mark-fund var(--dur-slow) var(--ease-out)
+  }
+
+  .transfer-steps:has([data-fund] [data-copied]) .transfer-step:nth-child(2)::after {
+    transform-origin: top;
+    animation: connect-steps var(--dur-slow) var(--ease-out)
+  }
+
+  .copy-btn.is-copied .icon,
+  .transfer-steps:has([data-fund] [data-copied]) .transfer-step:nth-child(3) .transfer-step__node::before {
+    animation: accent-in var(--dur-base) var(--ease-out)
+  }
 }
 
-.thanks__icon {
-  font-size: 3rem;
-  margin-bottom: var(--space-4);
-  color: var(--color-brand)
+@keyframes mark-fund {
+  from { transform: scaleX(0) }
+}
+
+@keyframes connect-steps {
+  from { transform: scaleY(0) }
+}
+
+.thanks .sheet__diamonds span:first-child {
+  width: clamp(6rem, 15vw, 12rem);
+  right: -3rem;
+  top: 0
+}
+
+.thanks .sheet__diamonds span:last-child {
+  left: -3rem;
+  top: 5%;
+  bottom: auto
+}
+
+.thanks__inner {
+  max-width: 34rem;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance
+}
+
+.thanks__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3)
+}
+
+.thanks__art {
+  width: clamp(4rem, 19vw, 5rem)
 }
 
 .thanks__title {
-  margin-bottom: var(--space-3)
+  margin: 0
 }
 
 .thanks__lead {
-  margin-bottom: var(--space-2);
-  font-size: var(--text-lead);
-  font-weight: 600
+  margin: var(--space-3) 0 0;
+  font-weight: 500
+}
+
+.thanks [data-config-as="whatsapp"]:not([aria-disabled="true"]) {
+  background: var(--whatsapp);
+  color: var(--stone-950);
+  text-shadow: none
+}
+
+.thanks [data-config-as="whatsapp"] .icon {
+  color: var(--white)
+}
+
+.thanks [data-config-as="whatsapp"]:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em
 }
 
 .thanks__text {
-  max-width: 48ch;
-  margin-bottom: var(--space-5);
-  color: var(--color-on-band-muted)
+  margin: var(--space-2) auto var(--group-space);
+  max-width: 42ch;
+  text-wrap: balance;
+  color: var(--color-on-band-muted);
+  font-size: var(--text-compact)
+}
+
+.thanks__body a:not([href]) {
+  display: none
+}
+
+@media (min-width:40rem) {
+  .thanks__head {
+    flex-direction: row;
+    justify-content: center
+  }
 }
 
 @media (min-width:768px) {
-  .transfer-steps {
-    --gap: var(--space-6)
+  .transfer-step__node {
+    align-self: start
   }
 
-  .transfer-step>:not(.transfer-step__head),
-  .thanks__inner {
+  .transfer-step>:not(.transfer-step__head) {
     margin-left: calc(var(--node) + var(--space-3))
   }
 
@@ -388,21 +561,13 @@
   .transfer-step:not(:last-child)::after {
     content: ""
   }
-
-  .funds {
-    max-width: 36rem
-  }
 }
 
 @media (min-width:1024px) {
-  .transfer-step,
-  .thanks__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 20rem) minmax(0, 46rem);
-    column-gap: var(--space-6)
-  }
-
   .transfer-step {
+    display: grid;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 36rem);
+    column-gap: var(--column-gap);
     align-items: start
   }
 
@@ -412,17 +577,6 @@
 
   .transfer-step>:not(.transfer-step__head) {
     grid-column: 2;
-    margin-left: 0
-  }
-
-  .account__row,
-  .bank {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between
-  }
-
-  .thanks__inner {
     margin-left: 0
   }
 }

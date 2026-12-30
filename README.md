@@ -44,8 +44,9 @@ la vista es parcial y sin service worker.
 
 > [!NOTE]
 > Los servicios externos (analítica, notificaciones, formularios, YouTube) arrancan
-> desactivados hasta que completes los valores de [config.js](assets/js/core/config.js).
-> Nunca pongas secretos en ese archivo: se sirve a los navegadores.
+> desactivados: en Git, los valores de [config.js](assets/js/core/config.js) van vacíos a propósito
+> y los reales se administran fuera del repositorio. Nunca pongas secretos en ese archivo: se sirve
+> a los navegadores.
 
 ## Estructura
 
@@ -74,7 +75,8 @@ El verificador no sustituye una prueba en el navegador. Más en [desarrollo](doc
 ## Despliegue
 
 Cada push a `main` ejecuta [deploy.yml](.github/workflows/deploy.yml): verifica, empaqueta y
-publica por SFTP. Las credenciales viven solo en los secretos de GitHub, nunca en el repositorio.
+publica por SFTP. Las credenciales y el `config.js` real viven solo en los secretos de GitHub, nunca en
+el repositorio.
 Tratar un merge a `main` como un lanzamiento.
 
 ## Documentación

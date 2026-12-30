@@ -2,16 +2,14 @@
   {
     "id": "evento-love-fest",
     "label": "feb",
-    "status": "past",
-    "statusText": "Concluido",
     "image": "assets/images/events/love-fest.webp",
     "imageAlt": "Cartel de Love Fest",
     "lazy": true,
     "title": "Love Fest",
     "datetime": "2026-02",
-    "date": "febrero 2026",
+    "date": "Febrero de 2026",
     "place": null,
-    "text": "¡Festeja con nosotros este Día del Amor y la Amistad! Ven a disfrutar de una tarde increíble con feria, boliche, show de magia, torito mecánico y muchas sorpresas más...",
+    "text": "Celebramos el Día del Amor y la Amistad con feria, boliche, magia y un torito mecánico.",
     "links": [
       {
         "icon": "instagram",
@@ -19,21 +17,19 @@
         "url": "https://www.instagram.com/p/DUHDHjwjryg/"
       }
     ],
-    "share": "💘 ¡Qué tarde tan bonita fue Love Fest! Feria, boliche, magia y muchas risas con quienes más quieres. ¡Gracias por celebrar con nosotros! 🎉"
+    "share": "💘 ¿Te acuerdas del torito mecánico? Mira cómo celebramos Love Fest."
   },
   {
     "id": "evento-vistete-de-disenador",
     "label": "mar",
-    "status": "past",
-    "statusText": "Concluido",
     "image": "assets/images/events/vistete-de-disenador.webp",
     "imageAlt": "Cartel de Vístete de Diseñador",
     "lazy": true,
     "title": "Vístete de Diseñador",
     "datetime": "2026-03",
-    "date": "marzo 2026",
+    "date": "Marzo de 2026",
     "place": null,
-    "text": "Una conferencia para mujeres que buscan reencontrarse con la identidad y el diseño de Su Creador.",
+    "text": "En esta conferencia para mujeres redescubrimos cómo nos diseñó Dios.",
     "links": [
       {
         "icon": "instagram",
@@ -41,21 +37,19 @@
         "url": "https://www.instagram.com/vistetededisenador"
       }
     ],
-    "share": "👗 Gracias a todas las mujeres que vinieron a reencontrarse con el diseño de su Creador en Vístete de Diseñador. ¡Fue hermoso tenerlas! 💜"
+    "share": "👗 ¿Cómo nos diseñó Dios? Mira el tema de Vístete de Diseñador."
   },
   {
     "id": "evento-summer-camp",
     "label": "jul",
-    "status": "past",
-    "statusText": "Concluido",
     "image": "assets/images/events/summer-camp.webp",
     "imageAlt": "Cartel de Summer Camp Estación Iluminación",
     "lazy": true,
     "title": "Summer Camp",
     "datetime": "2026-07",
-    "date": "julio 2026",
+    "date": "Julio de 2026",
     "place": null,
-    "text": "Invitamos a niños de 3 a 11 años a una experiencia inolvidable llena de juegos, amigos y enseñanza.",
+    "text": "En el campamento, los niños de 3 a 11 años jugaron, aprendieron e hicieron amigos.",
     "links": [
       {
         "icon": "instagram",
@@ -63,27 +57,25 @@
         "url": "https://www.instagram.com/vistetededisenador"
       }
     ],
-    "share": "☀️ Niños de 3 a 11 años vivieron juegos, amigos y enseñanza en Summer Camp Estación Iluminación. ¡Gracias, familias, por traerlos! 🙌"
+    "share": "☀️ ¡Mira lo que hicieron los niños en Summer Camp Estación Iluminación!"
   },
   {
     "id": "evento-cima-2026-despliegue",
     "label": "nov",
-    "status": "past",
-    "statusText": "Concluido",
     "image": "assets/images/events/cima-2026.webp",
     "imageAlt": "Cartel de CIMA 2026",
     "lazy": false,
     "title": "¡CIMA 2026 | DESPLIEGUE!",
     "datetime": "2026-11-13",
-    "date": "13 al 16 de noviembre de 2026",
+    "end": "2026-11-16",
+    "date": "Noviembre de 2026",
     "place": "San Luis Potosí",
-    "text": "Celebra el llamado de Dios. El llamado que nos mueve a salir de lo desconocido y extendernos a lo inexplorado.",
+    "text": "En CIMA hablamos del llamado de Dios a ir más allá de lo conocido.",
     "links": [
       {
-        "icon": "arrow-up-right-from-square",
+        "icon": "external",
         "label": "Página de RIBBI",
-        "url": "https://www.ribbi.org/",
-        "family": "solid"
+        "url": "https://www.ribbi.org/"
       },
       {
         "icon": "instagram",
@@ -91,29 +83,27 @@
         "url": "https://www.instagram.com/cima.ribbi/"
       }
     ],
-    "share": "⛰️ Del 13 al 16 de noviembre, en San Luis Potosí, se vivió CIMA 2026 | Despliegue celebrando el llamado de Dios. ¡Él sigue llamando! 🙌"
+    "share": "⛰️ Te comparto el tema de CIMA 2026 en San Luis Potosí. ¿Lo vemos juntos?"
   },
   {
     "id": "evento-una-esperanza-de-navidad",
     "label": "dic",
-    "status": "past",
-    "statusText": "Concluido",
     "image": "assets/images/events/christmas-cantata.webp",
-    "imageAlt": "Cartel de Una Esperanza de Navidad, cantata navideña, 5 y 6 de diciembre de 2026 a las 6 PM, entrada libre",
+    "imageAlt": "Cartel de la cantata Una Esperanza de Navidad",
     "lazy": true,
     "title": "Una Esperanza de Navidad",
     "datetime": "2026-12-05",
-    "date": "5 y 6 de diciembre de 2026",
+    "end": "2026-12-06",
+    "date": "Diciembre de 2026",
     "place": null,
-    "text": "Cantata navideña con entrada libre. Disfrutamos coro navideño, churros y chocolate, sets de fotografía y fotos con Santa.",
+    "text": "Hubo coro, churros con chocolate caliente y espacios para tomarse fotos, incluso con Santa.",
     "links": [
       {
         "icon": "download",
-        "label": "Descargar las fotos",
-        "url": "https://drive.google.com/drive/folders/1nBSZ-UD0IanL1pmb_urlr6VZ-XL19hhn",
-        "family": "solid"
+        "label": "Descargar fotos",
+        "url": "https://drive.google.com/drive/folders/1nBSZ-UD0IanL1pmb_urlr6VZ-XL19hhn"
       }
     ],
-    "share": "🎄 ¡Gracias por acompañarnos en Una Esperanza de Navidad! Coro, churros con chocolate 🍫 y muchas fotos para recordar. ¡Feliz Navidad! ✨"
+    "share": "🎄 ¿Buscamos nuestras fotos de la cantata Una Esperanza de Navidad?"
   }
 ]

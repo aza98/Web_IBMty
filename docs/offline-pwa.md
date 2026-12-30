@@ -13,6 +13,7 @@
 | Registro | [register.js](../assets/js/pwa/register.js) |
 | Red, instalación y preferencias | `assets/js/pwa/connectivity.js`, `install.js`, `assets/js/components/settings-panel.js` |
 | Push (OneSignal) | [service-worker/push.js](../service-worker/push.js), [services/push.js](../assets/js/services/push.js) |
+| Retiro de la copia de `ibmty.com` | [retire.js](../service-worker/retire.js), que [.htaccess](../.htaccess) sirve como `sw.js` solo en esa dirección |
 | Pantallas | `app/splash.html`, `app/offline.html`, `app/settings.html` |
 
 RIBBI tiene la misma estructura (`service-worker/*.js`, precaché generado, redirección sin
@@ -44,8 +45,15 @@ Con permiso previo, la campana puede iniciar la comprobación al cargar cada pá
 La descarga, inicialización y operaciones del SDK tienen esperas acotadas; los reintentos de
 descarga no duplican `init`. Una inicialización que ya falló requiere recargar la página,
 como indica el error. Una operación tardía conserva su bloqueo hasta finalizar y publica
-entonces el estado actual. Si el worker no puede importar el SDK, la instalación falla y
-conserva el worker anterior en vez de sustituirlo por uno incapaz de recibir push.
+entonces el estado actual. Si el worker no puede importar el SDK (bloqueado o sin red), se
+instala sin push para no perder el uso sin conexión. La excepción es un navegador que ya tiene
+una suscripción: ahí la instalación falla y sigue el worker anterior, que sí muestra los avisos.
+`importScripts` solo funciona cuando el worker se evalúa por primera vez, así que un App ID nuevo
+entra con la siguiente actualización.
+
+`requestPermission()` puede quedarse sin respuesta en las apps web de iOS y con el aviso discreto de
+Chrome, y dejaría los controles en «Activando…». La espera termina cuando cambia el permiso o al
+minuto.
 
 Las regresiones locales se ejecutan con `node --test tools/test-push*.mjs`. No envían avisos
 ni crean suscripciones. Para la prueba real, usar un dispositivo autorizado como Test User
@@ -64,10 +72,12 @@ basadas en el contenido. El shell incluye inicio, nosotros, Salvación, donativo
 las tres pantallas de la PWA y los datos JSON (`extra`). El verificador muestra los totales.
 
 El generador sigue las etiquetas `link` y `script` de esas páginas, los recursos `url()` del CSS
-(importaciones y fuentes incluidas), el manifiesto y sus iconos, más `extra`. `extra` también
-acepta carpetas completas: `assets/images` se precachea porque la primera visita ocurre antes de
-que el worker controle la página y sus fotos nunca se guardarían. Las imágenes que el sitio no
-usa van en `ignore`.
+(importaciones y fuentes incluidas), el manifiesto y sus iconos, más `extra`. Ahí se anotan las
+bibliotecas que se cargan a demanda (Leaflet, GSAP, ScrollTrigger y canvas-confetti), porque no tienen etiqueta.
+`extra` también acepta carpetas completas: `assets/images` se precachea porque la primera visita
+ocurre antes de que el worker controle la página y sus fotos nunca se guardarían. Las imágenes
+que el sitio no usa van en `ignore`. Esta lista incluye `assets/images/social/`,
+donde se publican las vistas previas JPEG de 1200 × 630 px para los servicios externos.
 
 Regenera el precaché después de cambiar recursos del sitio. Cuando cambia una revisión, el
 worker vuelve a descargar ese recurso durante su instalación. El Markdown no está en el precaché
@@ -76,7 +86,8 @@ una versión nueva de la app.
 
 ## Estrategias
 
-La ruta del precaché se registra primero y gana sobre las rutas en tiempo de ejecución.
+La ruta del precaché se registra primero y gana sobre las rutas en tiempo de ejecución. La precarga
+de navegación está apagada: todas las páginas están en el precaché y descargaría HTML que nadie lee.
 
 | Petición que no responde el precaché | Estrategia |
 | --- | --- |
@@ -89,9 +100,10 @@ La ruta del precaché se registra primero y gana sobre las rutas en tiempo de ej
 
 Al activarse, se borran las cachés `ibmty-*` que no están entre los nombres actuales; vendor,
 imágenes y teselas conservan nombres estables. Workbox limpia su precaché. Los parámetros
-`source`, `from`, `utm_*` y `fbclid` se ignoran al buscar recursos precacheados. «Reintentar» en
-la página sin conexión vuelve a la página de `from` (o recarga si se abrió directamente), igual
-que cuando vuelve la conexión.
+`source`, `from`, `lang`, `utm_*` y `fbclid` se ignoran al buscar recursos precacheados. «Reintentar» abre la
+dirección de `from` si pertenece al mismo origen. Si falta o no es válida, lleva a Inicio.
+Cuando vuelve la conexión, la pantalla actualiza el mensaje y la ilustración sin cambiar
+de página ni mover el foco. El usuario decide cuándo reintentar.
 
 Workbox usa módulos `.prod.js` locales, `modulePathPrefix` y `debug: false`. Las cargas de
 módulos con `importScripts` deben ocurrir durante la evaluación del worker, no dentro de eventos
@@ -120,9 +132,14 @@ aparte la instalación manual en Safari/iOS.
 ## Identidad, migración y límites
 
 Conserva `id: "./"`, `scope: "./"`, `display: "standalone"` y
-`start_url: "./app/splash.html?source=pwa"` salvo una migración explícita. El splash combina un
-`meta refresh` de 1 s y un temporizador de 1000 ms en JS (300 ms con movimiento reducido).
+`start_url: "./app/splash.html?source=pwa"` salvo una migración explícita.
+El brillo del rombo dura 320 ms. La espera de apertura se cuenta desde que empieza la
+navegación. Si al arrancar el script ya pasaron 360 ms, se abre Inicio de inmediato.
+El fundido entre documentos dura 120 ms en los navegadores compatibles. Con movimiento
+reducido se omiten tanto la espera como los efectos.
+Si el script no se ejecuta, el navegador abre Inicio al cabo de un segundo mediante
+`meta refresh`.
 
-Las [rutas antiguas](development.md#rutas-antiguas) necesitan redirecciones en el hosting. No
+Las [rutas antiguas](development.md#rutas-antiguas) se redirigen en `.htaccess`. No
 hay cola de formularios. El video y los mapas externos no quedan disponibles sin conexión por
 instalar la app. La evidencia de pruebas está en el [estado](status.md).

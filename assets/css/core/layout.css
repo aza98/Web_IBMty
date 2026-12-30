@@ -1,27 +1,6 @@
-/*
- * Page shell, mobile first. Design tiers: base, 768px, 1024px, 1200px.
- * [data-display="standalone"] is set by boot/pwa-launch.js for installed mode.
- */
-body {
-  padding-inline: var(--safe-left) var(--safe-right)
-}
-
 .container {
-  --bs-gutter-x: 0;
   max-width: calc(var(--shell-max) + var(--gutter) * 2);
   padding-inline: var(--gutter)
-}
-
-html {
-  scroll-padding-top: calc(var(--nav-height) + var(--space-5))
-}
-
-.icon {
-  display: inline-block;
-  flex: none;
-  width: 1em;
-  height: 1em;
-  pointer-events: none
 }
 
 .section {
@@ -31,47 +10,36 @@ html {
 .section-title {
   display: flex;
   align-items: center;
-  gap: .6em;
+  gap: min(.42em, 14px);
   margin-bottom: var(--space-2);
   font-size: var(--text-title);
-  line-height: var(--leading-title);
-  letter-spacing: -.02em
-}
-
-.section-title::before {
-  content: "";
-  flex: none;
-  width: .38em;
-  height: .38em;
-  border-radius: .06em;
-  background: var(--color-brand);
-  box-shadow: var(--shadow-brand-glow);
-  transform: rotate(45deg)
+  line-height: var(--leading-title)
 }
 
 .section-lead {
   max-width: var(--reading-max);
   margin-bottom: 0;
   color: var(--color-text-secondary);
-  font-size: var(--text-lead)
+  font-size: var(--text-lead);
+  line-height: 1.55
+}
+
+.title-illustrated {
+  display: flex;
+  align-items: center;
+  gap: .3em
 }
 
 .title-display {
-  margin-bottom: var(--space-3);
-  font-size: var(--text-display);
+  margin-bottom: .875rem;
+  font-size: min(var(--text-display), 16vw);
   line-height: var(--leading-display);
-  letter-spacing: -.03em
+  letter-spacing: var(--tracking-display)
 }
 
 .title-lg {
   font-size: var(--text-title);
-  line-height: var(--leading-title);
-  letter-spacing: -.02em
-}
-
-.verse {
-  border-radius: var(--radius-md);
-  background: var(--color-warm-surface)
+  line-height: var(--leading-title)
 }
 
 .verse p {
@@ -98,7 +66,7 @@ html {
   font-family: var(--font-primary);
   font-size: var(--text-heading-sm);
   font-weight: 700;
-  transition: color var(--dur-slow) var(--ease-out)
+  line-height: 1
 }
 
 .step-node::before {
@@ -109,12 +77,34 @@ html {
   border: 2px solid var(--node-line, var(--color-border));
   border-radius: var(--radius-sm);
   background: var(--node-fill, var(--color-bg));
-  transform: rotate(45deg);
-  transition: background-color var(--dur-slow) var(--ease-out), border-color var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out)
+  transform: rotate(45deg)
 }
 
-@media (prefers-reduced-motion:reduce) {
-  .step-node::before {
-    transition-property: background-color, border-color
+@keyframes surface-open {
+  from {
+    opacity: .6;
+    translate: 0 var(--entry-y, 4px)
   }
+}
+
+@keyframes switch-content {
+  from {
+    opacity: .75;
+    translate: var(--entry-x, 5px) 0
+  }
+}
+
+@keyframes accent-in {
+  from {
+    opacity: .5;
+    scale: .92
+  }
+}
+
+@keyframes point-down {
+  50% { translate: 0 3px }
+}
+
+@keyframes turn-in {
+  from { rotate: -32deg }
 }

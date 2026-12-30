@@ -1,174 +1,269 @@
-/*
- * English texts used only on the privacy page (see i18n/en/common.js).
- * Informative translation of a legal text: the page states that the Spanish
- * version prevails. Names of Mexican laws and authorities keep their Spanish title.
- * Generated from the notice content; pending review by the church before publishing.
- */
-(function(IBMty) {
-    'use strict';
+(function (IBMty) {
+  'use strict';
 
-    IBMty.i18n.add('en', {
-        // Addresses stay as they are.
-        keep: [
-            "www.ibmty.com",
-            "https://policies.google.com/privacy",
-            "https://osmfoundation.org/wiki/Privacy_Policy",
-            "https://onesignal.com/privacy_policy",
-            "https://formspree.io/legal/privacy-policy/",
-            "https://www.spotify.com/legal/privacy-policy/",
-            "https://www.whatsapp.com/legal/privacy-policy",
-            "https://tools.google.com/dlpage/gaoptout"
-        ],
-        texts: {
-            "Privacidad": "Privacy",
-            "Transparencia sobre el uso de tu información": "Transparency about how your information is used. This English version is for information only; the Spanish version prevails.",
-            "Última actualización:": "Last updated:",
-            "30 de octubre de 2026": "October 30, 2026",
-            "Lo esencial": "The essentials",
-            "Aviso simplificado: resumen previo al aviso integral.": "Simplified notice: a summary before the full notice.",
-            "Contenido del aviso de privacidad": "Contents of the privacy notice",
-            "Abrir todo": "Expand all",
-            "Cerrar todo": "Collapse all",
-            "Volver arriba": "Back to top",
-            "Aviso de privacidad · Iglesia Bautista de Monterrey": "Privacy notice · Monterrey Baptist Church",
-            "Aviso de privacidad de la Iglesia Bautista de Monterrey: datos que recabamos, para qué los usamos y cómo ejercer tus derechos ARCO.": "Privacy notice of Monterrey Baptist Church: the data we collect, what we use it for and how to exercise your ARCO rights.",
-            "Responsable": "Controller",
-            "Iglesia Bautista de Monterrey, Asociación Religiosa. Avenida Eugenio Garza Sada 6309, Monterrey, N.L.": "Iglesia Bautista de Monterrey, Asociación Religiosa. Avenida Eugenio Garza Sada 6309, Monterrey, N.L.",
-            "Datos": "Data",
-            "Identificación, contacto y lo que compartas, incluida tu creencia religiosa (dato sensible, solo con tu consentimiento expreso).": "Identification, contact details and what you share, including your religious belief (sensitive data, only with your express consent).",
-            "Uso": "Use",
-            "Atenderte y dar seguimiento a tu solicitud. Solo con tu consentimiento: comunicaciones, estudios y visitas de cortesía.": "To attend to you and follow up on your request. Only with your consent: communications, studies and courtesy visits.",
-            "Control": "Control",
-            "Limita o revoca tu consentimiento cuando quieras, ejerce tus derechos ARCO y administra tus cookies y notificaciones.": "Limit or revoke your consent whenever you want, exercise your ARCO rights and manage your cookies and notifications.",
-            "En la Iglesia Bautista de Monterrey, Asociación Religiosa (en adelante, \"la Iglesia\"), con domicilio en Avenida Eugenio Garza Sada, número 6309, Colonia Residencia La Hacienda, Plaza Sur, Monterrey, Nuevo León, C.P. 64890, nos comprometemos a proteger la privacidad de los datos personales que nos proporcionas, ya sea de forma directa, a través de nuestra página de internet:": "At Iglesia Bautista de Monterrey, Asociación Religiosa (hereinafter, \"the Church\"), located at Avenida Eugenio Garza Sada, número 6309, Colonia Residencia La Hacienda, Plaza Sur, Monterrey, Nuevo León, C.P. 64890, we are committed to protecting the privacy of the personal data you give us, whether directly, through our website:",
-            ", o por medio de otros mecanismos permitidos por la Ley. Para lograrlo, contamos con medidas de seguridad administrativas, técnicas y físicas para el manejo y tratamiento de tus datos personales.": ", or through other means permitted by law. To do so, we have administrative, technical and physical security measures for the handling and processing of your personal data.",
-            "Este aviso se rige por la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (nueva Ley publicada en el Diario Oficial de la Federación el 20 de marzo de 2025).": "This notice is governed by the Ley Federal de Protección de Datos Personales en Posesión de los Particulares (Federal Law on the Protection of Personal Data Held by Private Parties) (new Law published in the Diario Oficial de la Federación on March 20, 2025).",
-            "El responsable del tratamiento de tus datos personales es la Iglesia Bautista de Monterrey, Asociación Religiosa, o el Lic. Brian Emil Brown Elbe, en el caso de sus miembros, asociados o visitantes.": "The party responsible for processing your personal data is Iglesia Bautista de Monterrey, Asociación Religiosa, or Lic. Brian Emil Brown Elbe, in the case of its members, associates or visitors.",
-            "La solicitud sobre datos personales la atiende la oficina de la Iglesia, en el domicilio indicado y por el correo de la sección «Tus derechos ARCO».": "Requests about personal data are handled by the Church office, at the address given and through the email in the section «Your ARCO rights».",
-            "Quién es el responsable": "Who is responsible",
-            "Los que nos entregas": "What you give us",
-            "Recabamos los datos que nos das al escribirnos, llenar un formulario de este sitio, contactarnos por WhatsApp, correo o teléfono, o al visitarnos y registrarte en persona:": "We collect the data you give us when you write to us, fill in a form on this site, contact us by WhatsApp, email or phone, or visit us and sign up in person:",
-            "Identificación y contacto: nombre, domicilio, correo electrónico y número telefónico fijo o celular.": "Identification and contact details: name, address, email address and landline or mobile number.",
-            "Datos personales y de perfil: edad, fecha de nacimiento, estado civil, ocupación, profesión, estudios, actividad o giro del negocio al que te dediques y fotografía.": "Personal and profile data: age, date of birth, marital status, occupation, profession, studies, the activity or line of business you work in, and photograph.",
-            "Lo que escribas en tu mensaje.": "What you write in your message.",
-            "Datos sensibles: tu creencia religiosa (véase «Datos sensibles»).": "Sensitive data: your religious belief (see «Sensitive data»).",
-            "Formularios de este sitio": "Forms on this site",
-            "Contacto (Nosotros):": "Contact (About us):",
-            "nombre, correo electrónico, teléfono (opcional) y mensaje.": " name, email address, phone number (optional) and message.",
-            "Quiero que me contacten (Salvación):": "I want you to contact me (Salvation):",
-            "nombre, correo electrónico o teléfono, la aceptación de este aviso y que lo enviaste desde la página de Salvación. Esto último revela tu creencia religiosa.": " name, email address or phone number, your acceptance of this notice and the fact that you sent it from the Salvation page. The latter reveals your religious belief.",
-            "Datos técnicos": "Technical data",
-            "Como en cualquier sitio web, al cargar una página tu dispositivo envía a quien la sirve, y a los terceros de la sección «Terceros y contenido externo», tu dirección IP, el tipo de navegador y de dispositivo, el idioma y la fecha y hora de la visita. No usamos esa información para identificarte.": "As on any website, when a page loads your device sends the party serving it, and the third parties in the section «Third parties and external content», your IP address, browser and device type, language, and the date and time of the visit. We do not use that information to identify you.",
-            "Lo que no recabamos": "What we do not collect",
-            "Este sitio no procesa pagos ni te pide datos bancarios o de tarjeta (Donativos solo muestra las cuentas de la Iglesia), no usa tu ubicación precisa, cámara ni micrófono, y no muestra publicidad ni crea perfiles publicitarios.": "This site does not process payments or ask for your bank or card details (Giving only shows the Church's accounts), does not use your precise location, camera or microphone, and does not show ads or build advertising profiles.",
-            "Datos que recabamos": "Data we collect",
-            "La ley considera sensibles los datos que afectan la esfera más íntima de la persona, entre ellos las creencias religiosas. Por la naturaleza de la Iglesia, algunos de tus datos pueden revelar tu creencia religiosa: por ejemplo, que nos pides acompañamiento tras una decisión de fe, que perteneces a la Iglesia o que participas en sus actividades.": "The law treats as sensitive the data that affects the most intimate sphere of a person, including religious beliefs. Because of what the Church is, some of your data may reveal your religious belief: for example, that you ask us for guidance after a decision of faith, that you belong to the Church or that you take part in its activities.",
-            "Solo tratamos tus datos sensibles con tu consentimiento expreso. En este sitio lo das al marcar la casilla del formulario de Salvación antes de enviarlo; en persona, lo das por escrito. Los usamos únicamente para las finalidades necesarias y no los transferimos sin ese consentimiento. Puedes revocarlo cuando quieras (véase «Limitar el uso y revocar tu consentimiento»).": "We process your sensitive data only with your express consent. On this site you give it by ticking the box on the Salvation form before sending it; in person, you give it in writing. We use it only for the necessary purposes and do not transfer it without that consent. You can revoke it at any time (see «Limiting use and revoking your consent»).",
-            "Datos sensibles": "Sensitive data",
-            "Finalidades necesarias": "Necessary purposes",
-            "Son las que dan origen a la relación contigo y no puedes oponerte a ellas si quieres que te atendamos:": "These are the purposes that give rise to our relationship with you, and you cannot object to them if you want us to attend to you:",
-            "Conocer tu identidad para brindarte una atención personalizada.": "To know your identity so we can give you personal attention.",
-            "Responder tus mensajes y solicitudes, incluido el seguimiento que pidas al compartir tu decisión de fe.": "To reply to your messages and requests, including the follow-up you ask for when you share your decision of faith.",
-            "Operar, proteger y mejorar el funcionamiento técnico del sitio y de la app: seguridad, funcionamiento sin conexión y recordar tus preferencias.": "To run, protect and improve the technical operation of the site and the app: security, offline use and remembering your preferences.",
-            "Finalidades adicionales": "Additional purposes",
-            "Requieren tu consentimiento y no son indispensables. Si no quieres que usemos tus datos con estos fines, dínoslo (véase «Limitar el uso y revocar tu consentimiento»); no afectará la atención que te damos:": "These need your consent and are not essential. If you do not want us to use your data for these purposes, tell us (see «Limiting use and revoking your consent»); it will not affect the attention we give you:",
-            "Hacerte llegar información mediante correos electrónicos, SMS, mensajes de voz, aplicaciones electrónicas, cartas o avisos, acerca de los servicios y/o eventos especiales que llevamos a cabo en nuestra Iglesia.": "To send you information by email, SMS, voice messages, electronic applications, letters or notices about the services and/or special events we hold at our Church.",
-            "Mantener actualizados tus datos para enviarte información referente a tu visita a la Iglesia Bautista de Monterrey, Asociación Religiosa.": "To keep your data up to date so we can send you information related to your visit to Iglesia Bautista de Monterrey, Asociación Religiosa.",
-            "Realizar estudios internos que nos permitan cumplir con las metas y objetivos que como Iglesia nos hemos planteado.": "To carry out internal studies that help us meet the goals and objectives we have set as a Church.",
-            "Efectuar, en el domicilio que nos proporcionaste, visitas personalizadas de cortesía y agradecimiento por haber visitado la Iglesia.": "To make personal courtesy visits, at the address you gave us, to thank you for visiting the Church.",
-            "Medir qué páginas del sitio son útiles, con estadísticas de uso, si las aceptas.": "To measure which pages of the site are useful, with usage statistics, if you accept them.",
-            "Enviarte notificaciones push, si las activas.": "To send you push notifications, if you turn them on.",
-            "Nuevas finalidades": "New purposes",
-            "Si quisiéramos usar tus datos para una finalidad distinta de las anteriores, te pediremos de nuevo tu consentimiento.": "If we wanted to use your data for a purpose other than those above, we would ask for your consent again.",
-            "Para qué los usamos": "What we use it for",
-            "Aplicamos medidas de seguridad administrativas, técnicas y físicas para proteger tus datos contra daño, pérdida, alteración, destrucción o uso, acceso o tratamiento no autorizado. Quien interviene en el tratamiento de tus datos guarda confidencialidad, incluso después de terminar su relación con la Iglesia.": "We apply administrative, technical and physical security measures to protect your data against damage, loss, alteration, destruction or unauthorized use, access or processing. Anyone involved in processing your data keeps it confidential, even after their relationship with the Church ends.",
-            "Los comunicados y/o mensajes en los que la Iglesia maneje información confidencial con titulares, terceros o familiares —ya sea enviados a domicilios o por cualquier otro medio— no estarán expuestos al público en ningún caso.": "Communications and/or messages in which the Church handles confidential information with data subjects, third parties or family members, whether sent to home addresses or by any other means, will not be exposed to the public under any circumstances.",
-            "Los datos incluidos en dichas comunicaciones corresponden exclusivamente a información que tú proporcionaste a la Iglesia Bautista de Monterrey, Asociación Religiosa.": "The data included in such communications is exclusively information that you provided to Iglesia Bautista de Monterrey, Asociación Religiosa.",
-            "Si ocurre una vulneración de seguridad que afecte de forma significativa tus derechos patrimoniales o morales, te lo informaremos de inmediato para que puedas tomar las medidas necesarias para defender tus derechos.": "If a security breach occurs that significantly affects your property or moral rights, we will tell you immediately so you can take the measures needed to defend your rights.",
-            "Seguridad y confidencialidad": "Security and confidentiality",
-            "Puedes limitar el uso o la divulgación de tus datos, o retirar el consentimiento que nos diste, en cualquier momento y sin efectos retroactivos:": "You can limit the use or disclosure of your data, or withdraw the consent you gave us, at any time and without retroactive effect:",
-            "Comunicaciones de la Iglesia:": "Church communications:",
-            "pídenos que dejemos de enviarte información, por el mismo medio por el que la recibes o por el correo de la sección «Tus derechos ARCO».": " ask us to stop sending you information, through the same channel you receive it by or at the email in the section «Your ARCO rights».",
-            "Datos sensibles y seguimiento:": "Sensitive data and follow-up:",
-            "escríbenos y dejaremos de tratar tus datos con ese fin.": " write to us and we will stop processing your data for that purpose.",
-            "Estadísticas de uso:": "Usage statistics:",
-            "apágalas en Ajustes › Privacidad o rechaza el aviso de cookies.": " turn them off in Settings › Privacy or decline the cookie notice.",
-            "Notificaciones:": "Notifications:",
-            "desactívalas en Ajustes o en los permisos del sitio de tu navegador o dispositivo.": " turn them off in Settings or in the site permissions of your browser or device.",
-            "Datos guardados en tu dispositivo:": "Data stored on your device:",
-            "bórralos desde los ajustes de tu navegador (datos del sitio).": " delete them from your browser settings (site data).",
-            "Limitar el uso y revocar tu consentimiento": "Limiting use and revoking your consent",
-            "Derechos disponibles": "Available rights",
-            "Acceso:": "Access:",
-            "puedes conocer los datos personales que tenemos de ti y las condiciones y generalidades de su tratamiento, que se explican en este aviso.": " you can know the personal data we hold about you and the conditions and general terms of its processing, which are explained in this notice.",
-            "Rectificación:": "Rectification:",
-            "puedes pedir que corrijamos tus datos cuando sean inexactos, incompletos o no estén actualizados, indicando las modificaciones y aportando la documentación que las respalde.": " you can ask us to correct your data when it is inaccurate, incomplete or out of date, stating the changes and providing the documentation that supports them.",
-            "Cancelación:": "Cancellation:",
-            "puedes pedir que eliminemos tus datos de nuestros archivos, registros y sistemas. Si procede, tus datos pasan por un periodo de bloqueo, durante el cual ya no se tratan, y después se suprimen. Si ya los compartimos con terceros, les avisamos para que también los cancelen.": " you can ask us to delete your data from our files, records and systems. If it applies, your data goes through a blocking period, during which it is no longer processed, and is then erased. If we have already shared it with third parties, we tell them so they cancel it too.",
-            "Oposición:": "Opposition:",
-            "puedes oponerte, por causa legítima, a que tratemos tus datos o pedir que dejemos de hacerlo, por ejemplo cuando su tratamiento te cause un daño o perjuicio.": " you can object, for a legitimate reason, to us processing your data, or ask us to stop doing so, for example when the processing causes you harm.",
-            "Ejercer uno de estos derechos no es requisito previo ni impide ejercer otro.": "Exercising one of these rights is not a prerequisite for, and does not prevent, exercising another.",
-            "Cómo presentar tu solicitud": "How to submit your request",
-            "Envíanos tu solicitud al correo de esta sección o presenta una solicitud por escrito, dirigida al responsable, en las oficinas de la Iglesia. Debe incluir:": "Send us your request at the email in this section or submit a written request, addressed to the controller, at the Church offices. It must include:",
-            "Tu nombre y un domicilio o medio para recibir notificaciones.": "Your name and an address or means to receive notifications.",
-            "Copia de una identificación oficial o, si actúas en representación de otra persona, los documentos que acrediten su identidad y tu personalidad.": "A copy of an official ID or, if you act on behalf of someone else, the documents proving their identity and your authority.",
-            "La descripción clara y precisa de los datos sobre los que quieres ejercer el derecho (no es necesaria para el acceso).": "A clear and precise description of the data on which you want to exercise the right (not needed for access).",
-            "El derecho que quieres ejercer o lo que solicitas. Para rectificar, las modificaciones y la documentación que las respalde.": "The right you want to exercise or what you are asking for. To rectify, the changes and the documentation that supports them.",
-            "Cualquier otro elemento o documento que ayude a localizar tus datos.": "Any other element or document that helps locate your data.",
-            "Plazos y costo": "Time frames and cost",
-            "Te comunicaremos nuestra respuesta en un máximo de 20 días hábiles contados desde que recibamos tu solicitud. Si procede, la haremos efectiva dentro de los 15 días hábiles siguientes a la respuesta. Estos plazos pueden ampliarse una sola vez por un periodo igual si las circunstancias lo justifican. Ejercer tus derechos es gratuito; solo podemos cobrar los costos de reproducción, copias o envío.": "We will give you our answer within 20 business days of receiving your request. If it applies, we will carry it out within the 15 business days after the answer. These periods may be extended once, for an equal period, if the circumstances justify it. Exercising your rights is free of charge; we may only charge the costs of reproduction, copies or shipping.",
-            "Solicitud por correo electrónico": "Request by email",
-            "Para ejercer tus derechos ARCO, envíanos tu solicitud por correo electrónico; te pediremos algunos datos para poder contactarte y dar atención a tu petición.": "To exercise your ARCO rights, send us your request by email; we will ask you for some details so we can contact you and attend to your request.",
-            "El correo para solicitudes ARCO aún no está publicado. Mientras tanto, presenta tu solicitud por escrito en las oficinas de la Iglesia.": "The email address for ARCO requests hasn't been published yet. Meanwhile, submit your request in writing at the Church's offices.",
-            "Enviar solicitud ARCO": "Send an ARCO request",
-            "Si no estás conforme": "If you are not satisfied",
-            "Si no recibes respuesta o no estás conforme con ella, puedes presentar una solicitud de protección de datos ante la Secretaría Anticorrupción y Buen Gobierno, la autoridad en esta materia, dentro de los 15 días hábiles siguientes a la fecha en que te comuniquemos la respuesta. Si no te respondimos, puedes presentarla en cuanto venza nuestro plazo.": "If you receive no answer or are not satisfied with it, you can file a data protection request with the Secretaría Anticorrupción y Buen Gobierno (the Mexican Anti-Corruption and Good Governance Secretariat), the authority on this matter, within 15 business days of the date we communicate our answer. If we did not answer, you can file it as soon as our deadline expires.",
-            "Tus derechos ARCO": "Your ARCO rights",
-            "Tus datos personales pueden ser transferidos y tratados dentro y fuera del país por personas distintas a esta Iglesia, en estos casos:": "Your personal data may be transferred and processed, inside and outside the country, by persons other than this Church, in these cases:",
-            "Con nuestras Iglesias en formación y misioneros, para fines estadísticos, promocionales o de planeación.": "With our churches in formation and missionaries, for statistical, promotional or planning purposes.",
-            "Con terceros mexicanos que provean servicios necesarios para la debida operación de la Iglesia, tales como visitas domiciliarias de cortesía, envío de cartas y volantes en forma física o electrónica, SMS y mensajes de voz.": "With Mexican third parties that provide services needed for the proper operation of the Church, such as courtesy home visits, sending letters and flyers in physical or electronic form, SMS and voice messages.",
-            "Con los miembros o asociados de la Iglesia Bautista de Monterrey, Asociación Religiosa, para cumplir con las finalidades descritas en este aviso.": "With the members or associates of Iglesia Bautista de Monterrey, Asociación Religiosa, to fulfill the purposes described in this notice.",
-            "Con las autoridades, cuando la ley lo exija.": "With authorities, when the law requires it.",
-            "Los proveedores que operan partes del sitio se describen en «Terceros y contenido externo».": "The providers that operate parts of the site are described in «Third parties and external content».",
-            "Cláusula de transferencia": "Transfer clause",
-            "Al darnos tus datos aceptas estas transferencias. Si no quieres que tus datos se transfieran, o solo algunas de las transferencias, dínoslo en cualquier momento por los medios de «Limitar el uso y revocar tu consentimiento»; mientras no lo hagas, entendemos que las aceptas. Tus datos sensibles nunca se transfieren sin tu consentimiento expreso.": "By giving us your data you accept these transfers. If you do not want your data to be transferred, or only some of the transfers, tell us at any time through the means in «Limiting use and revoking your consent»; until you do, we understand that you accept them. Your sensitive data is never transferred without your express consent.",
-            "Transferencia de datos": "Data transfers",
-            "Algunas partes del sitio usan servicios de otras empresas. Cuando cargan, tu dispositivo se conecta directamente a sus servidores y ellas reciben, como mínimo, tu dirección IP y datos de tu navegador, a veces fuera de México. Cada empresa trata esos datos según su propio aviso de privacidad. Fuera de lo que aquí se lista, el sitio no carga fuentes, bibliotecas ni scripts de seguimiento desde servidores externos.": "Some parts of the site use services from other companies. When they load, your device connects directly to their servers and they receive, at a minimum, your IP address and browser data, sometimes outside Mexico. Each company processes that data under its own privacy notice. Apart from what is listed here, the site does not load fonts, libraries or tracking scripts from external servers.",
-            "Contenido que se carga al abrir la página": "Content that loads when you open the page",
-            "YouTube y Google LLC:": "YouTube and Google LLC:",
-            "en Inicio consultamos la API de YouTube para mostrar la transmisión más reciente, que se reproduce en modo de privacidad ampliada (youtube-nocookie.com). Aviso:": " on Home we query the YouTube API to show the latest broadcast, which plays in enhanced privacy mode (youtube-nocookie.com). Notice:",
-            "Google Maps (Google LLC):": "Google Maps (Google LLC):",
-            "en Nosotros se muestra un mapa incrustado con la ubicación de la Iglesia. Aviso:": " on About us an embedded map shows the Church's location. Notice:",
-            "OpenStreetMap (Fundación OpenStreetMap):": "OpenStreetMap (OpenStreetMap Foundation):",
-            "el mapa de misioneros en Nosotros pide los mosaicos del mapa a tile.openstreetmap.org. Aviso:": " the missionaries map on About us requests map tiles from tile.openstreetmap.org. Notice:",
-            "Servicios que tú activas": "Services you turn on",
-            "OneSignal (notificaciones):": "OneSignal (notifications):",
-            "si activas los avisos o ya concediste el permiso, se carga el código de OneSignal desde sus servidores para comprobar tu suscripción, también al volver al sitio. OneSignal recibe un identificador de tu dispositivo y datos básicos como navegador, idioma y país para gestionar y enviarte los avisos. Aviso:": " if you enable announcements or have already granted permission, OneSignal's code loads from its servers to check your subscription, including when you return to the site. OneSignal receives an identifier for your device and basic data such as browser, language and country to manage and send you announcements. Notice:",
-            "Formspree (formularios):": "Formspree (forms):",
-            "lo que escribes en los formularios pasa por Formspree, Inc., en Estados Unidos, que nos lo entrega por correo. Aviso:": " what you type into the forms goes through Formspree, Inc., in the United States, which delivers it to us by email. Notice:",
-            "Enlaces a otros sitios": "Links to other sites",
-            "Los botones y enlaces a WhatsApp (Meta), Facebook, Instagram, YouTube, YouVersion, RIBBI y El Saucillo abren sitios que no controlamos; al entrar a ellos aplican sus propios avisos. Aviso de WhatsApp:": "The buttons and links to WhatsApp (Meta), Facebook, Instagram, YouTube, YouVersion, RIBBI and El Saucillo open sites we do not control; once you enter them, their own notices apply. WhatsApp notice: ",
-            "Terceros y contenido externo": "Third parties and external content",
-            "Lo que guardamos en tu dispositivo": "What we store on your device",
-            "Guardamos en tu navegador, en su almacenamiento local y no en cookies, solo lo necesario para recordar tus preferencias y hacer funcionar el sitio. No se usa para identificarte ni se envía a ningún servidor:": "We store in your browser, in its local storage rather than in cookies, only what is needed to remember your preferences and make the site work. It is not used to identify you and is not sent to any server:",
-            "El tema (claro, oscuro o automático) y el idioma.": "The theme (light, dark or automatic) and the language.",
-            "Tu decisión sobre las estadísticas de uso y sobre la invitación a las notificaciones.": "Your choice about usage statistics and about the invitation to turn on notifications.",
-            "Si se muestra el botón de WhatsApp, en la app instalada.": "Whether the WhatsApp button is shown, in the installed app.",
-            "La última transmisión de YouTube consultada y la versión del sitio, para no repetir consultas y para gestionar las actualizaciones.": "The latest YouTube broadcast looked up and the site version, to avoid repeating queries and to manage updates.",
-            "Para funcionar sin conexión, el sitio también guarda en tu dispositivo una copia de sus páginas, imágenes y datos, y de los mosaicos de mapa que ya viste durante 7 días como máximo.": "To work offline, the site also stores on your device a copy of its pages, images and data, and of the map tiles you have already viewed for up to 7 days.",
-            "Estadísticas de uso (Google Analytics)": "Usage statistics (Google Analytics)",
-            "Si las aceptas, usamos Google Analytics 4, un servicio de análisis web de Google LLC que usa cookies y tecnologías de rastreo. Nos permite recopilar información sobre el uso del sitio, como páginas visitadas, tiempo de navegación, tipo de dispositivo y ubicación geográfica aproximada, con el único fin de mejorar la experiencia del usuario y obtener estadísticas internas.": "If you accept them, we use Google Analytics 4, a web analytics service from Google LLC that uses cookies and tracking technologies. It lets us collect information about how the site is used, such as pages visited, browsing time, device type and approximate geographic location, with the sole purpose of improving the user experience and obtaining internal statistics.",
-            "Google Analytics está apagado hasta que pulsas «Aceptar» en el aviso de cookies; si lo rechazas, no se carga. Además lo configuramos sin almacenamiento publicitario, sin datos de usuario para publicidad y sin personalización de anuncios. Puedes cambiar tu decisión en cualquier momento en Ajustes › Privacidad.": "Google Analytics stays off until you press «Accept» on the cookie notice; if you decline, it is not loaded. We also set it up without advertising storage, without user data for advertising and without ad personalization. You can change your choice at any time in Settings › Privacy.",
-            "Google LLC actúa como encargado del tratamiento de dichos datos y cuenta con su propia política de privacidad, disponible en:": "Google LLC acts as the processor of this data and has its own privacy policy, available at: ",
-            "Si prefieres que Google Analytics no recopile tu información en ningún sitio, puedes instalar el complemento de inhabilitación disponible en:": "If you prefer that Google Analytics not collect your information on any site, you can install the opt-out add-on available at: ",
-            "Controla las cookies": "Control cookies",
-            "Puedes configurar tu navegador para bloquear o eliminar las cookies y los datos del sitio en cualquier momento, aunque esto podría afectar la funcionalidad de algunas secciones.": "You can set your browser to block or delete cookies and site data at any time, although this could affect how some sections work.",
-            "Cookies y almacenamiento": "Cookies and storage",
-            "Los formularios de este sitio están pensados para personas adultas. Si eres menor de edad, pide a tu madre, padre o tutor que te acompañe y que sea quien nos escriba o presente cualquier solicitud sobre tus datos.": "The forms on this site are meant for adults. If you are a minor, ask your mother, father or guardian to accompany you and to be the one who writes to us or submits any request about your data.",
-            "Menores de edad": "Minors",
-            "Cualquier modificación a este aviso de privacidad se publicará en esta página, con la fecha de «Última actualización», donde podrás consultar en todo momento la versión vigente.": "Any change to this privacy notice will be published on this page, with its «Last updated» date, where you can always see the current version.",
-            "Si el cambio altera las finalidades para las que usamos tus datos, te pediremos de nuevo tu consentimiento.": "If the change alters the purposes for which we use your data, we will ask for your consent again.",
-            "Cambios al aviso": "Changes to this notice"
-        }
-    });
-})(self.IBMty = self.IBMty || {});
+  IBMty.i18n.add('en', {
+    keep: [
+      'www.ibmty.com',
+      'https://policies.google.com/privacy',
+      'https://osmfoundation.org/wiki/Privacy_Policy',
+      'https://onesignal.com/privacy_policy',
+      'https://formspree.io/legal/privacy-policy/',
+      'https://www.spotify.com/legal/privacy-policy/',
+      'https://www.whatsapp.com/legal/privacy-policy',
+      'https://tools.google.com/dlpage/gaoptout'
+    ],
+    texts: {
+      'Solicitud de derechos ARCO': 'ARCO rights request',
+      'Nombre y apellidos:': 'Full name:',
+      'Domicilio o medio para recibir notificaciones:': 'Mailing address or other way to receive notices:',
+      'Datos personales a los que se refiere mi solicitud (no se requieren para el derecho de acceso):':
+        'Personal data this request concerns (not required for access requests):',
+      'Derecho que deseo ejercer (acceso, rectificación, cancelación u oposición) y descripción de mi solicitud:':
+        'Right I wish to exercise (access, rectification, cancellation or opposition) and description of my request:',
+      'Adjunto copia de una identificación oficial.': 'I am attaching a copy of my official ID.',
+      'Completa la solicitud y envíala desde tu correo.': 'Complete the request and send it from your email account.',
+      Privacidad: 'Privacy',
+      'Consulta qué datos personales tratamos, con qué fines y cómo ejercer tus derechos.':
+        'Learn what personal data we process, why we process it and how to exercise your rights. This translation is for information only. The Spanish version prevails.',
+      'Última actualización:': 'Last updated:',
+      '30 de octubre de 2026': 'October 30, 2026',
+      'Ruta de navegación': 'Breadcrumb',
+      'Temas del aviso': 'Topics in this notice',
+      'Tus datos': 'Your data',
+      Cookies: 'Cookies',
+      'Derechos ARCO': 'ARCO rights',
+      'Aviso integral': 'Full notice',
+      'Aviso simplificado': 'Privacy notice at a glance',
+      'Abrir todo': 'Expand all',
+      'Cerrar todo': 'Collapse all',
+      'Volver arriba': 'Back to top',
+      'Aviso de privacidad · Iglesia Bautista de Monterrey': 'Privacy notice · Monterrey Baptist Church',
+      'Conoce qué datos recaba la Iglesia Bautista de Monterrey, cómo los protege y cómo ejercer tus derechos ARCO.':
+        'Learn what personal data Monterrey Baptist Church collects, how it protects that data and how to exercise your ARCO rights.',
+      Responsable: 'Data controller',
+      'Iglesia Bautista de Monterrey, Asociación Religiosa. Avenida Eugenio Garza Sada 6309, Monterrey, N.L.':
+        'Iglesia Bautista de Monterrey, Asociación Religiosa. Avenida Eugenio Garza Sada 6309, Monterrey, N.L.',
+      Datos: 'Data',
+      'Tratamos datos de identificación y contacto y la información que nos proporcionas. Tu creencia religiosa es un dato sensible. Solo la tratamos con tu consentimiento expreso.':
+        'We process identifying and contact details and the information you provide. Religious beliefs are sensitive data. We process them only with your express consent.',
+      Uso: 'How we use it',
+      'Atendemos tu solicitud y le damos seguimiento. Para enviarte información, realizar estudios o hacer visitas de cortesía necesitamos tu consentimiento.':
+        'We respond to your request and follow up. We need your consent to send information, conduct studies or make courtesy visits.',
+      'Tus opciones': 'Your choices',
+      'Puedes limitar el uso de tus datos, retirar tu consentimiento, ejercer tus derechos ARCO y gestionar cookies y notificaciones en cualquier momento.':
+        'You may limit the use of your data, withdraw consent, exercise your ARCO rights and manage cookies and notifications at any time.',
+      'La Iglesia Bautista de Monterrey, Asociación Religiosa (en adelante,':
+        'Iglesia Bautista de Monterrey, Asociación Religiosa (the',
+      'la Iglesia': 'Church',
+      '), tiene su domicilio en Avenida Eugenio Garza Sada, número 6309, Colonia Residencia La Hacienda, Plaza Sur, Monterrey, Nuevo León, C.P. 64890. Protegemos los datos personales que nos proporcionas directamente, en nuestro sitio':
+        '), is located at Avenida Eugenio Garza Sada, número 6309, Colonia Residencia La Hacienda, Plaza Sur, Monterrey, Nuevo León, C.P. 64890. We protect the personal data you provide directly, through our website',
+      'o por otros medios permitidos por la ley. Para ello aplicamos medidas de seguridad administrativas, técnicas y físicas.':
+        'or by other means permitted by law. We apply administrative, technical and physical safeguards to protect your data.',
+      'Este aviso se rige por la Ley Federal de Protección de Datos Personales en Posesión de los Particulares, publicada en el Diario Oficial de la Federación el 20 de marzo de 2025.':
+        'This notice is governed by Mexico’s Ley Federal de Protección de Datos Personales en Posesión de los Particulares, published in the Diario Oficial de la Federación on March 20, 2025.',
+      'El responsable del tratamiento de tus datos personales es la Iglesia Bautista de Monterrey, Asociación Religiosa, o el Lic. Brian Emil Brown Elbe, en el caso de sus miembros, asociados o visitantes.':
+        'For Church members, associates and visitors, the data controller is Iglesia Bautista de Monterrey, Asociación Religiosa, or Lic. Brian Emil Brown Elbe.',
+      'La oficina de la Iglesia atiende las solicitudes sobre datos personales en el domicilio indicado y en el correo de la sección':
+        'The Church office handles personal data requests at the address above and at the email address under',
+      'Quién es el responsable': 'Who is responsible for your data',
+      'Datos que proporcionas': 'Data you provide',
+      'Recabamos los datos que proporcionas por escrito, en los formularios del sitio, por WhatsApp, correo electrónico o teléfono, o al registrarte en persona durante tu visita.':
+        'We collect the information you provide in writing, through the website’s forms, by WhatsApp, email or phone, or when you register in person during a visit.',
+      'Identificación y contacto: nombre, domicilio, correo electrónico y número telefónico fijo o celular.':
+        'Identification and contact details: name, address, email address and landline or mobile number.',
+      'Datos personales y de perfil: edad, fecha de nacimiento, estado civil, ocupación, profesión, estudios, actividad o giro de tu negocio y fotografía.':
+        'Personal and profile data include age, date of birth, marital status, occupation, profession, education, business activity or industry, and photograph.',
+      'El contenido de tu mensaje.': 'The contents of your message.',
+      'Datos sensibles: tu creencia religiosa (véase': 'Your religious beliefs are sensitive information (see',
+      'Formularios de este sitio': 'Forms on this site',
+      'Contacto (Nosotros):': 'Contact (About us):',
+      'nombre, correo electrónico, teléfono (opcional) y mensaje.':
+        'your name, email address, phone number (optional) and message.',
+      'Quiero que me contacten (Salvación):': 'I’d like someone to contact me (Salvation):',
+      'nombre, correo electrónico o teléfono, aceptación de este aviso y registro del envío desde Salvación. Este registro revela tu creencia religiosa.':
+        'your name, email address or phone number, acceptance of this notice and a record that you submitted the form on the Salvation page. This record reveals your religious beliefs.',
+      'Datos técnicos': 'Technical data',
+      'Al cargar una página, tu dispositivo envía al proveedor del sitio y a los terceros indicados en':
+        'When a page loads, the site host and the providers listed under',
+      'tu dirección IP, tipo de navegador y dispositivo, idioma, fecha y hora de la visita. No usamos estos datos para identificarte.':
+        'receive your IP address, browser and device type, language, and the date and time of your visit. We do not use this information to identify you.',
+      'Lo que no recabamos': 'What we do not collect',
+      'El sitio no procesa pagos ni solicita datos bancarios o de tarjetas. Donativos solo muestra las cuentas de la Iglesia. No usamos tu ubicación precisa, cámara ni micrófono. Tampoco mostramos publicidad ni creamos perfiles publicitarios.':
+        'The site does not process payments or request bank or card details. Giving only displays the Church’s accounts. We do not use your precise location, camera or microphone, display ads or create advertising profiles.',
+      'Datos que recabamos': 'Data we collect',
+      'La ley considera sensibles los datos que afectan la esfera más íntima de la persona, como las creencias religiosas. Pertenecer a la Iglesia, participar en sus actividades o pedir acompañamiento tras decidir seguir a Jesús puede revelar tu creencia religiosa.':
+        'The law treats information about the most private aspects of your life, including religious beliefs, as sensitive. Church membership, participation in Church activities or a request for spiritual guidance after deciding to follow Jesus may reveal your religious beliefs.',
+      'Solo tratamos tus datos sensibles con tu consentimiento expreso y para las finalidades necesarias. En Salvación, das tu consentimiento al marcar la casilla antes de enviar el formulario. En persona, lo das por escrito. No transferimos estos datos sin tu consentimiento expreso. Puedes retirarlo en cualquier momento (véase':
+        'We process sensitive data only with your express consent and for necessary purposes. On the Salvation page, you give consent by checking the box before submitting the form. In person, you give written consent. We do not transfer sensitive data without your express consent. You may withdraw it at any time (see',
+      'Datos sensibles': 'Sensitive data',
+      'Finalidades necesarias': 'Necessary uses',
+      'Estas finalidades son indispensables para atenderte. Si te opones, no podremos prestar la atención solicitada.':
+        'These purposes are essential to providing the assistance you request. If you object, we cannot provide that assistance.',
+      'Identificarte para ofrecerte atención personalizada.': 'To identify you and provide personalized assistance.',
+      'Responder tus mensajes y solicitudes, incluido el acompañamiento que pidas tras decidir seguir a Jesús.':
+        'To respond to your messages and requests, including any spiritual guidance you request after deciding to follow Jesus.',
+      'Operar, proteger y mejorar el sitio y la app, permitir su uso sin conexión y recordar tus preferencias.':
+        'To operate, protect and improve the site and app, provide offline access and remember your preferences.',
+      'Finalidades adicionales': 'Optional uses',
+      'Estas finalidades requieren tu consentimiento. Puedes rechazarlas sin afectar la atención que recibes. Consulta':
+        'These purposes require your consent. You may decline without affecting the assistance you receive. See',
+      'Informarte sobre los servicios y las actividades especiales de la Iglesia por correo electrónico, SMS, mensajes de voz, aplicaciones, cartas o avisos.':
+        'To inform you about Church services and special activities by email, text message, voice message, app, letter or notice.',
+      'Actualizar tus datos para enviarte información sobre tu visita a la Iglesia Bautista de Monterrey, Asociación Religiosa.':
+        'To keep your details up to date so we can send information about your visit to Iglesia Bautista de Monterrey, Asociación Religiosa.',
+      'Realizar estudios internos para cumplir los objetivos de la Iglesia.':
+        'To conduct internal studies to help the Church meet its objectives.',
+      'Hacer visitas de cortesía al domicilio que proporcionaste para agradecerte tu visita a la Iglesia.':
+        'To make courtesy visits to the address you provided to thank you for visiting the Church.',
+      'Medir el uso de las páginas mediante estadísticas, si las aceptas.':
+        'To measure page usage if you consent to analytics.',
+      'Enviarte notificaciones push, si las activas.': 'To send you push notifications if you turn them on.',
+      'Nuevas finalidades': 'New purposes',
+      'Antes de usar tus datos con un fin distinto, volveremos a pedir tu consentimiento.':
+        'We will ask for your consent again before using your data for a different purpose.',
+      'Para qué usamos tus datos': 'How we use your data',
+      'Aplicamos medidas administrativas, técnicas y físicas contra daño, pérdida, alteración, destrucción, uso, acceso o tratamiento no autorizado de tus datos. Toda persona que los trate debe mantener la confidencialidad, incluso después de terminar su relación con la Iglesia.':
+        'We use administrative, technical and physical safeguards to protect your data against damage, loss, alteration, destruction and unauthorized use, access or processing. Anyone who handles your data must keep it confidential, even after their relationship with the Church ends.',
+      'La Iglesia nunca hará públicas las comunicaciones confidenciales con titulares de datos, terceros o familiares, ya se envíen a domicilio o por cualquier otro medio.':
+        'The Church never discloses confidential messages exchanged with data subjects, third parties or relatives to the public, regardless of how or where they are delivered.',
+      'Estas comunicaciones solo contienen datos que proporcionaste a la Iglesia Bautista de Monterrey, Asociación Religiosa.':
+        'These communications contain only information you provided to Iglesia Bautista de Monterrey, Asociación Religiosa.',
+      'Si una vulneración de seguridad afecta de forma significativa tus derechos patrimoniales o morales, te informaremos de inmediato para que puedas protegerlos.':
+        'If a security breach significantly affects your economic or moral rights, we will notify you immediately so you can protect those rights.',
+      'Seguridad y confidencialidad': 'Security and confidentiality',
+      'Puedes limitar el uso o la divulgación de tus datos o retirar tu consentimiento en cualquier momento, sin efectos retroactivos.':
+        'You may limit the use or disclosure of your data or withdraw consent at any time. These changes do not apply retroactively.',
+      'Comunicaciones de la Iglesia:': 'Church communications:',
+      'solicita que dejemos de enviarlas por el medio en que las recibes o por el correo de':
+        'ask us to stop sending them through the channel where you receive them or by email under',
+      'Datos sensibles y seguimiento:': 'Sensitive data and follow-up:',
+      'escríbenos y dejaremos de tratar tus datos con ese fin.':
+        'write to us and we will stop processing your data for that purpose.',
+      'Estadísticas de uso:': 'Usage statistics:',
+      'desactívalas en Ajustes o selecciona': 'turn them off in Settings or select',
+      'en el aviso de cookies.': 'in the cookie notice.',
+      'Notificaciones:': 'Notifications:',
+      'desactívalas en Ajustes o en los permisos del sitio en tu navegador o dispositivo.':
+        'turn them off in Settings or in the site permissions on your browser or device.',
+      'Datos guardados en tu dispositivo:': 'Data stored on your device:',
+      'elimínalos en la sección de datos del sitio de tu navegador.': 'clear site data in your browser settings.',
+      'Limitar el uso y revocar tu consentimiento': 'Limiting use and withdrawing consent',
+      'Derechos disponibles': 'Your rights',
+      'Acceso:': 'Access:',
+      'puedes conocer los datos que tenemos sobre ti y las condiciones de su tratamiento descritas en este aviso.':
+        'you may find out what personal data we hold about you and how we process it under this notice.',
+      'Rectificación:': 'Rectification:',
+      'puedes solicitar que corrijamos datos inexactos, incompletos o desactualizados. Indica los cambios y aporta los documentos que los respalden.':
+        'you may ask us to correct inaccurate, incomplete or outdated data. Specify the changes and provide supporting documents.',
+      'Cancelación:': 'Cancellation:',
+      'puedes pedir que eliminemos tus datos de archivos, registros y sistemas. Si procede, bloqueamos los datos, suspendemos su tratamiento y después los eliminamos. Si los compartimos con terceros, les avisamos para que también los cancelen.':
+        'you may request deletion of your data from our files, records and systems. If approved, we block the data, suspend processing and then delete it. If we shared it with third parties, we notify them so they can also delete it.',
+      'Oposición:': 'Opposition:',
+      'por causa legítima, puedes oponerte al tratamiento de tus datos o pedir que cese, por ejemplo, si te causa un daño o perjuicio.':
+        'you may object to processing or ask us to stop on legitimate grounds, for example if processing causes you harm or loss.',
+      'Puedes ejercer cada derecho de forma independiente.': 'You can exercise each right independently.',
+      'Cómo presentar tu solicitud': 'How to submit your request',
+      'Envía tu solicitud al correo de esta sección o preséntala por escrito en las oficinas de la Iglesia. Dirígela al responsable e incluye lo siguiente.':
+        'Email your request to the address in this section or submit it in writing at the Church office. Address it to the data controller and include the following.',
+      'Tu nombre y un domicilio o medio para recibir notificaciones.':
+        'Your name and an address or other way to receive notices.',
+      'Copia de una identificación oficial o, si actúas en representación de otra persona, los documentos que acrediten su identidad y tu personalidad.':
+        'A copy of an official ID. If you represent someone else, provide documents proving their identity and your authority to act on their behalf.',
+      'Una descripción clara y precisa de los datos en cuestión, excepto si solicitas acceso.':
+        'A clear, precise description of the data involved, except for access requests.',
+      'El derecho que quieres ejercer o lo que solicitas. Para rectificar, las modificaciones y la documentación que las respalde.':
+        'The right you wish to exercise or what you are requesting. For corrections, specify the changes and include supporting documents.',
+      'Cualquier otro elemento o documento que ayude a localizar tus datos.':
+        'Any other information or documents that could help us locate your data.',
+      'Plazos y costo': 'Response times and costs',
+      'Responderemos en un máximo de 20 días hábiles desde que recibamos tu solicitud. Si procede, la haremos efectiva dentro de los 15 días hábiles siguientes a la respuesta. Cada plazo puede ampliarse una sola vez por un periodo igual si las circunstancias lo justifican. El trámite es gratuito. Solo podemos cobrar los costos de reproducción, copias o envío.':
+        'We will respond within 20 business days of receiving your request. If approved, we will carry it out within 15 business days after our response. If justified, each period may be extended once for the same length of time. The process is free. We may charge only for reproduction, copying or shipping.',
+      'Solicitud por correo electrónico': 'Request by email',
+      'Para ejercer tus derechos ARCO por correo, incluye los datos necesarios para contactarte y atender tu solicitud.':
+        'To exercise your ARCO rights by email, include the details we need to contact you and process your request.',
+      'No hay un correo publicado para solicitudes ARCO. Puedes presentarlas por escrito en las oficinas de la Iglesia.':
+        'No email address is currently listed for ARCO requests. You may submit a written request at the Church office.',
+      'Redactar solicitud ARCO': 'Draft an ARCO request',
+      'Si no recibes respuesta o no estás conforme': 'If you receive no reply or disagree with our response',
+      'Si no estás conforme con la respuesta, puedes presentar una solicitud de protección de datos ante la Secretaría Anticorrupción y Buen Gobierno dentro de los 15 días hábiles siguientes a su notificación. Si no recibes respuesta, puedes presentarla en cuanto venza el plazo para responder.':
+        'If you disagree with our response, you may file a data protection request with the Secretaría Anticorrupción y Buen Gobierno within 15 business days of receiving it. If we do not respond, you may file as soon as the response period expires.',
+      'Tus derechos ARCO': 'Your ARCO rights',
+      'Podemos transferir tus datos a terceros para su tratamiento dentro o fuera de México en los siguientes casos.':
+        'We may transfer your data to third parties for processing in or outside Mexico in the following cases.',
+      'Con nuestras Iglesias en formación y misioneros, para fines estadísticos, promocionales o de planeación.':
+        'Our missionaries and the churches we are helping establish, for statistical, promotional or planning purposes.',
+      'Con proveedores mexicanos que prestan servicios necesarios para la Iglesia, como visitas de cortesía a domicilio, envío de cartas y volantes impresos o electrónicos, SMS y mensajes de voz.':
+        'With Mexican providers of essential Church services, including courtesy visits, printed or electronic letters and flyers, text messages and voice messages.',
+      'Con los miembros o asociados de la Iglesia Bautista de Monterrey, Asociación Religiosa, para cumplir con las finalidades descritas en este aviso.':
+        'Members or associates of Iglesia Bautista de Monterrey, Asociación Religiosa, for the purposes described in this notice.',
+      'Con las autoridades, cuando la ley lo exija.': 'Authorities, when required by law.',
+      'Los proveedores que operan partes del sitio se describen en':
+        'The providers that operate parts of this site are listed under',
+      'Cláusula de transferencia': 'Transfer clause',
+      'Al proporcionarnos tus datos, entendemos que aceptas estas transferencias mientras no indiques lo contrario. Puedes rechazar todas o algunas en cualquier momento por los medios de':
+        'When you provide your data, we understand that you accept these transfers unless you tell us otherwise. You may decline some or all transfers at any time as described in',
+      '. Nunca transferimos datos sensibles sin tu consentimiento expreso.':
+        '. We never transfer sensitive data without your express consent.',
+      'Transferencia de datos': 'Data transfers',
+      'Al cargar servicios externos, tu dispositivo se conecta directamente a sus servidores. Los proveedores reciben al menos tu dirección IP y datos del navegador, en ocasiones fuera de México. Cada proveedor aplica su propio aviso de privacidad. El sitio no carga otras fuentes, bibliotecas ni scripts de seguimiento desde servidores externos.':
+        'When external services load, your device connects directly to their servers. Providers receive at least your IP address and browser information, sometimes outside Mexico. Each provider’s privacy notice applies. The site loads no other fonts, libraries or tracking scripts from external servers.',
+      'Contenido que se carga al abrir la página': 'Content that loads when you open the page',
+      'YouTube y Google LLC:': 'YouTube and Google LLC:',
+      'en Inicio consultamos la API de YouTube para mostrar la transmisión más reciente, que se reproduce en modo de privacidad ampliada (youtube-nocookie.com). Aviso:':
+        'the home page uses the YouTube API to find the latest live stream. The player uses privacy-enhanced mode (youtube-nocookie.com). Privacy notice:',
+      'Google Maps (Google LLC):': 'Google Maps (Google LLC):',
+      'en Nosotros se muestra un mapa incrustado con la ubicación de la Iglesia. Aviso:':
+        'the embedded map on the About us page shows the Church’s location. Privacy notice:',
+      'OpenStreetMap (Fundación OpenStreetMap):': 'OpenStreetMap (OpenStreetMap Foundation):',
+      'el mapa de familias misioneras solicita imágenes del mapa a tile.openstreetmap.org. Aviso:':
+        'the missionary map requests map tiles from tile.openstreetmap.org. Privacy notice:',
+      'Servicios que tú activas': 'Services you turn on',
+      'OneSignal (notificaciones):': 'OneSignal (notifications):',
+      'si activas los avisos o ya diste permiso, el sitio carga el código de OneSignal desde sus servidores para comprobar tu suscripción, incluso al volver al sitio. OneSignal recibe un identificador de dispositivo, navegador, idioma y país para gestionar y enviar avisos. Aviso:':
+        'if you enable alerts or have already granted permission, the site loads code from OneSignal’s servers to check your subscription, including on return visits. OneSignal receives a device identifier, browser type, language and country to manage and deliver alerts. Privacy notice:',
+      'Formspree (formularios):': 'Formspree (forms):',
+      'lo que escribes en los formularios pasa por Formspree, Inc., en Estados Unidos, que nos lo entrega por correo. Aviso:':
+        'Formspree, Inc., in the United States, receives the information you enter in our forms and forwards it to us by email. Privacy notice:',
+      'Enlaces a otros sitios': 'Links to other sites',
+      'Los enlaces a WhatsApp (Meta), Facebook, Instagram, YouTube, YouVersion, RIBBI y El Saucillo abren sitios externos sujetos a sus propios avisos de privacidad. Aviso de WhatsApp:':
+        'Links to WhatsApp (Meta), Facebook, Instagram, YouTube, YouVersion, RIBBI and El Saucillo open external sites governed by their own privacy notices. WhatsApp privacy notice:',
+      'Terceros y contenido externo': 'Third parties and external content',
+      'Lo que guardamos en tu dispositivo': 'What we store on your device',
+      'Para recordar tus preferencias y prestar el servicio, guardamos solo lo necesario en el almacenamiento local del navegador, separado de las cookies. No se usan para identificarte ni se envían a ningún servidor.':
+        'The site uses your browser’s local storage, separate from cookies, to remember your preferences and operate. It stores only what is necessary for these purposes. This information is not used to identify you or sent to any server.',
+      'El tema (claro, oscuro o automático) y el idioma.': 'The theme (light, dark or automatic) and the language.',
+      'Tu decisión sobre las estadísticas de uso y sobre la invitación a las notificaciones.':
+        'Your choice about usage statistics and your response to the invitation to turn on notifications.',
+      'Si se muestra el botón de WhatsApp, en la app instalada.':
+        'Whether you want to see the WhatsApp button in the installed app.',
+      'La última transmisión de YouTube consultada y la versión del sitio para evitar consultas repetidas y gestionar actualizaciones.':
+        'The last YouTube stream retrieved and the site version, to avoid duplicate requests and manage updates.',
+      'Para funcionar sin conexión, el sitio guarda copias de páginas, imágenes y datos en tu dispositivo. También guarda los mosaicos de mapa que ya viste durante un máximo de 7 días.':
+        'For offline use, the site saves copies of pages, images and data on your device. It also stores previously viewed map tiles for up to 7 days.',
+      'Estadísticas de uso (Google Analytics)': 'Usage statistics (Google Analytics)',
+      'Con tu consentimiento, usamos Google Analytics 4 de Google LLC. Este servicio usa cookies y tecnologías de rastreo para recopilar las páginas visitadas, el tiempo de navegación, el tipo de dispositivo y la ubicación aproximada. Solo usamos estos datos para obtener estadísticas internas y mejorar el sitio.':
+        'With your consent, we use Google Analytics 4, a Google LLC service. It uses cookies and tracking technologies to collect page views, browsing time, device type and approximate location. We use these data only for internal statistics and to improve the site.',
+      'Google Analytics solo se carga si eliges': 'Google Analytics loads only if you select',
+      'en el aviso de cookies o activas las estadísticas de uso en Ajustes. Si las rechazas, no se carga. Desactivamos el almacenamiento publicitario, el uso de datos para publicidad y la personalización de anuncios. Puedes cambiar tu decisión en Ajustes en cualquier momento.':
+        'in the cookie notice or enable usage analytics in Settings. If you decline, it stays off. We disable advertising storage, the use of personal data for advertising and ad personalization. You may change your choice in Settings at any time.',
+      'Google LLC actúa como encargado del tratamiento de dichos datos y cuenta con su propia política de privacidad, disponible en:':
+        'Google LLC processes this data on our behalf. You can read its privacy policy here:',
+      'Para impedir que Google Analytics recopile tu información en todos los sitios, puedes instalar este complemento de inhabilitación:':
+        'To opt out of Google Analytics across websites, you can install this browser add-on:',
+      'Controla las cookies': 'Managing cookies',
+      'Puedes bloquear o eliminar cookies y datos del sitio en tu navegador en cualquier momento. Algunas secciones podrían dejar de funcionar correctamente.':
+        'You may block or delete cookies and site data in your browser at any time. Some sections may stop working properly.',
+      'Cookies y almacenamiento': 'Cookies and storage',
+      'Los formularios son para personas adultas. Si eres menor de edad, pide a tu madre, padre o tutor que te acompañe y que nos escriba o presente cualquier solicitud sobre tus datos en tu nombre.':
+        'These forms are for adults. If you are a minor, ask a parent or guardian to assist you and to contact us or submit any request about your data on your behalf.',
+      'Menores de edad': 'Minors',
+      'Publicaremos aquí los cambios al aviso con la fecha de': 'We will publish changes here under',
+      'Última actualización': 'Last updated',
+      '. La versión vigente estará siempre disponible en esta página.':
+        '. The current version will always be available on this page.',
+      'Si cambian las finalidades del tratamiento, volveremos a pedir tu consentimiento.':
+        'If the purposes of processing change, we will ask for your consent again.',
+      'Cambios al aviso': 'Changes to this notice'
+    }
+  });
+})((self.IBMty = self.IBMty || {}));

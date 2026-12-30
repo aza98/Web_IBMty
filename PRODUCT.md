@@ -1,7 +1,5 @@
 # Product
 
-<!-- impeccable:product-schema 1 -->
-
 ## Platform
 
 web
@@ -41,7 +39,7 @@ presented as guided by the Word of God.
 
 ## Brand Commitments
 
-IBMty; logo in `assets/icons/app/logo.svg`, cyan identity, League Spartan for headings and
+IBMty; logo in `assets/icons/app/isotipo.svg`, cyan identity, League Spartan for headings and
 Poppins for text. See [design](DESIGN.md) and the
 [contrast criteria](docs/design-review.md#contraste-de-botones-primarios).
 

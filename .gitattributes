@@ -1,4 +1,3 @@
-# Text files use LF; images, fonts and archives are binary.
 * text=auto eol=lf
 *.png binary
 *.jpg binary
@@ -14,7 +13,5 @@
 *.gz binary
 *.zip binary
 
-# Vendored originals must stay byte-identical. Exempt them from whitespace
-# checks so `git diff --check` reports only the project's own source.
 vendor/** -whitespace
 vendor/** -text

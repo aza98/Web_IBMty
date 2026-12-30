@@ -26,6 +26,9 @@ node tools/verify.mjs                   # debe terminar sin errores
 - No envíes formularios reales ni cambies suscripciones al probar.
 - Cada texto nuevo o modificado en español necesita su entrada en inglés
   ([arquitectura](docs/architecture.md), sección «Traducción»).
+- El código propio lleva dos espacios de sangría y no lleva comentarios. Si un motivo no se ve en el
+  código, anótalo en la
+  [arquitectura](docs/architecture.md#motivos-que-el-código-no-explica).
 - Anota los pendientes y la evidencia en [docs/status.md](docs/status.md).
 
 ## Lo que no se toca

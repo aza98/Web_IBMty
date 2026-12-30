@@ -1,13 +1,7 @@
-/*
- * app/splash.html: three diamond ripples burst from the centre, the logo lands with a
- * small overshoot, then the name and a cyan rule rise in. The sequence ends by 0.9s,
- * inside the 1s redirect (meta refresh and splash.js): it never delays the app, and the
- * rule is an accent, not a progress meter.
- *
- * Follows the theme: light is the sky-over-ground hero surface, dark is the night band.
- * Paint the gradient on the fixed screen: iOS can clip fixed-attachment body backgrounds
- * before the bottom safe area. Body keeps the end color as the canvas fallback.
- */
+html.splash-page {
+  scrollbar-gutter: auto
+}
+
 body[data-page="splash"] {
   --color-status-bar: var(--splash-start);
   background: var(--splash-end)
@@ -17,18 +11,18 @@ body[data-page="splash"] {
   position: fixed;
   inset: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-content: center;
   align-content: safe center;
   justify-items: center;
-  gap: var(--space-4);
-  padding: calc(var(--safe-top) + var(--space-5)) calc(var(--safe-right) + var(--space-4)) calc(var(--safe-bottom) + var(--space-5)) calc(var(--safe-left) + var(--space-4));
-  overflow: hidden;
+  gap: min(5vmin, var(--space-3));
+  --inset: min(4vmin, var(--space-3));
+  padding: calc(var(--safe-top) + var(--inset)) calc(var(--safe-right) + var(--inset)) calc(var(--safe-bottom) + var(--inset)) calc(var(--safe-left) + var(--inset));
+  overflow: clip;
   background: var(--splash-ground) var(--splash-end);
-  color: var(--color-text-primary);
   text-align: center
 }
 
-/* iOS may paint safe areas outside the fixed box: every installed surface must match. */
 html.splash-page[data-display="standalone"],
 html.splash-page[data-display="standalone"] body,
 html.splash-page[data-display="standalone"] .splash {
@@ -39,108 +33,56 @@ html.splash-page[data-display="standalone"] .splash {
   position: relative;
   display: grid;
   place-items: center;
-  width: 9rem;
-  height: 9rem
-}
-
-.splash__ring {
-  position: absolute;
-  inset: 22%;
-  border: 2px solid var(--color-brand);
-  border-radius: 14%;
-  opacity: 0;
-  transform: rotate(45deg) scale(.4)
-}
-
-.splash__ring:nth-child(1) {
-  animation-delay: 0.05s
-}
-
-.splash__ring:nth-child(2) {
-  animation-delay: 0.15s;
-  border-width: 1.5px
-}
-
-.splash__ring:nth-child(3) {
-  animation-delay: 0.25s;
-  border-width: 1px
+  width: min(58vw, 68svh, 13rem)
 }
 
 .splash__logo {
-  position: relative;
-  width: 7rem;
-  height: 7rem;
-  filter: drop-shadow(0 10px 24px rgb(0 192 246 / .35))
+  width: 100%;
+  height: auto
 }
 
-.splash__name {
-  max-width: 12ch;
-  margin: 0;
-  color: var(--color-heading)
+.splash__logo--dark,
+[data-bs-theme="dark"] .splash__logo:not(.splash__logo--dark) {
+  display: none
 }
 
-.splash__bar {
-  width: 3rem;
-  height: 4px;
-  overflow: hidden;
-  border-radius: var(--radius-pill)
+[data-bs-theme="dark"] .splash__logo--dark {
+  display: block
 }
 
-.splash__bar span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--color-brand);
-  transform-origin: 50% 50%
+.splash__trace {
+  position: absolute;
+  top: -3%;
+  left: 18.75%;
+  width: 62.5%;
+  height: auto;
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-linecap: round;
+  stroke-width: 1.8
 }
 
-/* Without motion the rings stay hidden and the logo, name and rule show at rest. */
+.splash__trace > path {
+  opacity: .28
+}
+
+.splash__trace use {
+  opacity: 0
+}
+
 @media (prefers-reduced-motion:no-preference) {
-  .splash__ring {
-    animation: splash-ripple 0.9s var(--ease-out) forwards
+  @view-transition {
+    navigation: auto
   }
 
-  .splash__logo {
-    animation: splash-logo 0.5s cubic-bezier(.34, 1.56, .64, 1) both
-  }
-
-  .splash__name {
-    animation: splash-rise 0.45s 0.25s var(--ease-out) both
-  }
-
-  .splash__bar span {
-    animation: splash-draw 0.4s 0.45s var(--ease-out) both
+  .splash__trace use {
+    transform-origin: center;
+    animation: splash-glint 320ms var(--ease-out)
   }
 }
 
-@keyframes splash-ripple {
-  0% {
-    opacity: .9;
-    transform: rotate(45deg) scale(.4)
-  }
-
-  100% {
-    opacity: 0;
-    transform: rotate(45deg) scale(3.2)
-  }
-}
-
-@keyframes splash-logo {
-  from {
-    opacity: 0;
-    transform: scale(.3) rotate(-45deg)
-  }
-}
-
-@keyframes splash-rise {
-  from {
-    opacity: 0;
-    transform: translateY(.75rem)
-  }
-}
-
-@keyframes splash-draw {
-  from {
-    transform: scaleX(0)
-  }
+@keyframes splash-glint {
+  from { opacity: 0; transform: scale(.95) }
+  45% { opacity: .85 }
+  to { opacity: 0; transform: scale(1.02) }
 }

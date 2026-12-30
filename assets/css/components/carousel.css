@@ -1,12 +1,4 @@
-/*
- * Carousels (assets/js/components/carousel.js): a native scroll-snap row that bleeds into the
- * page gutters below 1200 px, so the next card peeks in; the month line used as their
- * pagination; and the slide card (events, ministries). --per is how many cards fit a view;
- * cards are sized from the carousel (cqi), so the side padding that lets the first and last
- * card reach the centre does not shrink them. The track's block padding keeps card shadows.
- */
 .carousel-app {
-  --per: 1.08;
   --gap: var(--space-3);
   --bleed: var(--gutter);
   display: flow-root;
@@ -14,7 +6,7 @@
 }
 
 .carousel-track {
-  --slide: calc((100cqi - (var(--per) - 1) * var(--gap)) / var(--per));
+  --slide: min(92cqi, 26rem);
   position: relative;
   display: flex;
   gap: var(--gap);
@@ -39,16 +31,14 @@
 
 @media (min-width:768px) {
   .carousel-app {
-    --per: 1.5;
     --gap: var(--space-4)
   }
 }
 
 @media (min-width:1200px) {
   .carousel-app {
-    --per: 2;
     --gap: 2rem;
-    --bleed: 0px
+    --bleed: calc((100vw - var(--shell-max)) / 2)
   }
 }
 
@@ -58,105 +48,15 @@
   }
 }
 
-.nowrap {
-  white-space: nowrap
-}
-
-.month-line {
-  --marker-x: -2rem;
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  margin-block: var(--space-4);
-  padding-top: 1.5rem
-}
-
-.month-line:empty {
-  display: none
-}
-
-.month-line::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: .55rem;
-  height: 2px;
-  background: var(--color-border)
-}
-
-.month-line::after {
-  content: "";
-  position: absolute;
-  top: .15rem;
-  left: 0;
-  width: .9rem;
-  height: .9rem;
-  margin-left: -.45rem;
-  border-radius: 2px;
-  background: var(--color-brand);
-  box-shadow: var(--shadow-brand-glow);
-  transform: translateX(var(--marker-x)) rotate(45deg);
-  transition: transform var(--dur-fast) var(--ease-out)
-}
-
-@media (prefers-reduced-motion:reduce) {
-  .month-line::after {
-    transition: none
-  }
-}
-
-.month-line__item {
-  position: relative;
-  min-width: var(--control-min-height);
-  min-height: var(--control-min-height);
-  padding: 0 var(--space-1);
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: none;
-  color: var(--color-text-muted);
-  font-size: var(--text-compact);
-  font-weight: 500;
-  cursor: pointer
-}
-
-.month-line__item::before {
-  content: "";
-  position: absolute;
-  top: -1.2rem;
-  left: 50%;
-  width: .6rem;
-  height: .6rem;
-  margin-left: -.3rem;
-  border-radius: 1px;
-  background: var(--color-border);
-  transform: rotate(45deg)
-}
-
-.month-line__item[data-status="upcoming"]::before {
-  background: var(--color-bg);
-  box-shadow: inset 0 0 0 2px var(--color-brand)
-}
-
-.month-line__item:hover,
-.month-line__item.is-active {
-  color: var(--color-heading)
-}
-
-.month-line__item.is-active {
-  font-weight: 700
-}
-
 .slide-card {
   display: flex;
   flex-direction: column;
-  padding: var(--space-3);
+  padding: var(--space-2);
   border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  transition: background-color var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow) var(--ease-out)
+  background: var(--color-surface)
 }
 
-.slide-card.is-active,
-.carousel-app:not([data-carousel-ready]) .event-card[data-status="upcoming"] {
+.slide-card.is-active {
   background: var(--color-brand-tint);
   box-shadow: var(--shadow-raised)
 }
@@ -174,11 +74,7 @@
   object-fit: cover;
   border-radius: var(--radius-md);
   background: var(--color-surface-2);
-  transition: opacity var(--dur-slow) var(--ease-out)
-}
-
-[data-carousel-ready] .event-card:not(.is-active) .slide-card__photo {
-  opacity: .78
+  transition: opacity var(--dur-base) var(--ease-out)
 }
 
 .slide-card__body {
@@ -195,65 +91,48 @@
   padding-top: var(--space-3)
 }
 
-.event-status {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  width: fit-content;
-  margin-bottom: var(--space-2);
-  padding: .2rem .65rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-2);
-  color: var(--color-text-secondary);
-  font-size: var(--text-small);
-  font-weight: 600
+.slide-card__actions .btn-app--compact {
+  gap: .375rem;
+  padding-inline: .625rem
 }
 
-.event-status--upcoming {
-  background: var(--color-band);
-  color: var(--color-on-band)
+@container (width < 26rem) {
+  .slide-card__actions:has(> :nth-child(3)) .btn-app--compact {
+    padding-inline: .375rem
+  }
+
+  .slide-card__actions:has(> :nth-child(3)) [data-share-item] {
+    width: var(--control-min-height);
+    padding: 0
+  }
+
+  .slide-card__actions:has(> :nth-child(3)) [data-share-item] span {
+    display: none
+  }
 }
 
-.event-status--upcoming::before {
-  content: "";
-  width: .5rem;
-  height: .5rem;
-  background: var(--color-brand);
-  transform: rotate(45deg)
+@container (max-width:15rem) {
+  .slide-card__actions [data-share-item] {
+    min-width: var(--control-min-height)
+  }
+
+  .slide-card__actions [data-share-item] span {
+    display: none
+  }
 }
 
-.event-card__body {
-  padding: var(--space-4) var(--space-1) 0
-}
-
-.event-card__title {
-  margin-bottom: var(--space-1);
-  font-size: var(--text-heading-sm)
-}
-
-.event-card__meta {
-  margin-bottom: var(--space-3);
-  color: var(--color-brand-strong);
-  font-weight: 600
-}
-
-.event-card__text {
-  max-width: 60ch;
-  margin: 0 0 var(--space-3);
-  color: var(--color-text-secondary)
-}
 .carousel-nav {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
   color: var(--color-text-muted);
   font-weight: 600
 }
 
 .carousel-nav__count {
-  min-width: 4.5ch;
+  min-width: 6.5ch;
   font-variant-numeric: tabular-nums;
   text-align: center
 }
@@ -266,8 +145,7 @@
   border: 1.5px solid var(--color-control-border);
   border-radius: 50%;
   background: var(--color-bg);
-  color: var(--color-heading);
-  cursor: pointer
+  color: var(--color-heading)
 }
 
 .carousel-nav__button:hover {
@@ -279,26 +157,18 @@
   pointer-events: none
 }
 
-.carousel-nav__button--prev .icon {
-  transform: scaleX(-1)
-}
-
-
 .carousel-hint {
   display: flex;
   width: fit-content;
   align-items: center;
   gap: var(--space-2);
-  margin: var(--space-3) auto 0;
+  margin: var(--space-2) auto 0;
   padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-2);
   color: var(--color-text-secondary);
   font-size: var(--text-small)
 }
 
 .carousel-hint svg {
-  flex: none;
   color: var(--color-brand-strong)
 }
 

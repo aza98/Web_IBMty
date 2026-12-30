@@ -1,30 +1,24 @@
-/* Floating notices (assets/js/components/notices.js): app updates and sharing. The offline state is the .offline-fab button below. */
 .notices {
   position: fixed;
-  inset: auto 0 0;
-  z-index: 1040;
+  inset: auto var(--chrome-end) var(--fab-bottom) var(--chrome-start);
+  z-index: var(--z-notice);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  gap: var(--space-2);
-  max-height: calc(100dvh - var(--tabbar-clearance) - var(--safe-top) - 1rem);
-  padding: 0 calc(var(--safe-right) + var(--gutter)) calc(var(--safe-bottom) + var(--space-3)) calc(var(--safe-left) + var(--gutter));
-  overflow-y: auto;
   pointer-events: none
 }
 
-[data-display="standalone"] .notices {
-  bottom: var(--tabbar-clearance);
-  padding-bottom: 0
-}
-
 .notice {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-2) var(--space-3);
-  width: min(100%, 32rem);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
+  gap: var(--chrome-gap) 8px;
+  width: min(100%, 22rem);
+  max-height: calc(100dvh - var(--fab-bottom) - var(--chrome-limit));
+  padding: var(--chrome-gap) var(--chrome-edge);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--chrome-radius);
   border: 1px solid var(--color-band-line);
   background: var(--color-band);
   box-shadow: var(--shadow-raised);
@@ -32,135 +26,139 @@
   pointer-events: auto
 }
 
-@media (prefers-reduced-motion:no-preference) {
+@media (max-width:479.98px) {
   .notice {
-    animation: notice-in var(--dur-slow) var(--ease-out)
+    width: 100%
   }
+}
+
+.notice:has(.notice__close:last-child) {
+  width: fit-content;
+  max-width: min(100%, 22rem);
+  padding: 6px 8px 6px 16px
 }
 
 .notice__text {
-  flex: 1 1 14rem;
+  grid-column: 1 / -1;
   margin: 0;
+  font-size: var(--text-compact);
+  line-height: 1.4;
   font-weight: 500
 }
 
-.notice__text a {
+.notice__text:has(+ .notice__close) {
+  grid-column: 1
+}
+
+.notice .notice__close {
   color: inherit;
-  text-decoration: underline;
-  text-underline-offset: .2em
+  font-size: 1.125rem
 }
 
+.notice .notice__close:hover,
+.notice__actions .notice__later {
+  background: var(--color-band-raised);
+  color: inherit
+}
+
+.notice__actions .notice__later:hover {
+  background: var(--color-band-line)
+}
+
+.notice textarea.field__input {
+  min-height: 5.5rem;
+  padding: 8px;
+  line-height: 1.4
+}
+
+.notice textarea,
 .notice__actions {
-  display: flex;
-  width: 100%;
-  gap: var(--space-2)
-}
-
-.notice__button {
-  flex: 1 1 0%;
-  min-height: var(--control-min-height);
-  padding: .5rem 1rem
-}
-
-@media (min-width:576px) {
-  .notice__actions {
-    width: auto
-  }
-
-  .notice__button {
-    flex: none
-  }
-}
-
-@keyframes notice-in {
-  from {
-    opacity: 0;
-    transform: translateY(.75rem)
-  }
+  grid-column: 1 / -1;
+  min-width: 0
 }
 
 .prompt-card {
   position: fixed;
-  right: calc(var(--safe-right) + var(--gutter));
+  left: var(--chrome-start);
   bottom: var(--fab-bottom);
-  left: calc(var(--safe-left) + var(--gutter));
-  z-index: 1032;
+  z-index: var(--z-prompt);
+  container-type: inline-size;
   display: grid;
-  gap: var(--space-3);
-  max-height: calc(100dvh - var(--fab-bottom) - var(--safe-top) - 1rem);
-  padding: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--chrome-gap);
+  width: var(--chrome-panel);
+  max-height: calc(100dvh - var(--fab-bottom) - var(--chrome-limit));
+  padding: var(--chrome-gap) var(--chrome-edge) var(--chrome-edge);
   overflow-y: auto;
-  border-radius: var(--radius-lg);
-  background-color: var(--color-bg);
-  background-image: linear-gradient(165deg, var(--color-brand-tint) 0%, var(--color-bg) 48%);
-  box-shadow: var(--shadow-raised);
+  overscroll-behavior: contain;
+  border-radius: var(--chrome-radius);
+  background: var(--color-chrome-bg);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-chrome);
   color: var(--color-text-primary)
 }
 
-@media (prefers-reduced-motion:no-preference) {
-  .prompt-card {
-    animation: prompt-card-in var(--dur-slow) var(--ease-out)
-  }
-}
-
-[data-bs-theme="dark"] .prompt-card {
-  border: 1px solid var(--color-border);
-  background-color: var(--stone-850);
-  background-image: linear-gradient(165deg, var(--cyan-900) 0%, var(--stone-850) 52%)
-}
-
-.prompt-card[hidden] {
-  display: none
-}
-
-.prompt-card__close {
-  position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
-  color: var(--color-text-muted);
-  font-size: 1rem
-}
-
-.prompt-card__close:hover {
-  background: var(--color-surface-2)
+.prompt-card[data-push-popup] {
+  left: auto;
+  right: var(--chrome-end)
 }
 
 .prompt-card__body {
   display: grid;
-  grid-template-columns: 4.75rem minmax(0, 1fr);
-  gap: var(--space-3);
-  align-items: center
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 12px
+}
+
+.prompt-card--dismissible .prompt-card__body {
+  grid-template-columns: 44px minmax(0, 1fr) var(--control-min-height)
 }
 
 .prompt-card__art {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible
+  width: 100%
+}
+
+.prompt-card[data-consent-popup] .prompt-card__art {
+  --art-paper: var(--clay-300);
+  --art-accent: var(--clay-600)
 }
 
 .prompt-card__title {
-  margin: 0 0 var(--space-1);
-  font-size: var(--text-heading-sm);
-  letter-spacing: -.02em
+  margin: 0;
+  font-size: 1.375rem
 }
 
-.prompt-card--dismissible .prompt-card__title {
-  padding-right: 2.25rem
+.prompt-card .prompt-card__close {
+  justify-self: end;
+  background: var(--color-surface);
+  font-size: 1.125rem
 }
 
-.prompt-card__text {
+.prompt-card .prompt-card__close:hover {
+  color: var(--color-brand-strong);
+  background: var(--color-brand-tint)
+}
+
+.prompt-card__text,
+.prompt-card__privacy {
+  grid-column: 1 / -1;
   margin: 0;
   color: var(--color-text-secondary);
   font-size: var(--text-compact);
-  line-height: 1.45
+  line-height: var(--leading-compact);
+  text-wrap: pretty
 }
 
-.prompt-card__text a {
+.prompt-card__privacy {
+  display: inline-flex;
+  justify-self: start;
+  gap: .4em;
+  min-height: var(--control-min-height);
+  align-items: center;
   color: var(--color-brand-strong);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: .2em
+  font-size: var(--text-small);
+  font-weight: 600
 }
 
 .prompt-card__note {
@@ -168,259 +166,278 @@
   color: var(--color-accent-warm);
   font-size: var(--text-small);
   font-weight: 600;
-  line-height: 1.35
+  line-height: 1.4
 }
 
 .prompt-card__note:empty {
   display: none
 }
 
-.prompt-card__actions {
-  display: flex;
-  gap: var(--space-2)
+.prompt-card :focus {
+  scroll-margin-block: 8px
 }
 
+.notice__actions,
+.prompt-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px
+}
+
+.notice__actions .btn-app,
 .prompt-card__actions .btn-app {
-  flex: 1 1 0%;
-  gap: .4rem;
+  flex: 1 1 7.5rem;
+  gap: .35rem;
+  min-width: 0;
   min-height: var(--control-min-height);
-  padding: .5rem .75rem;
+  padding: var(--space-2) .375rem;
   font-size: var(--text-compact)
 }
 
-.prompt-ill__ground {
-  fill: var(--color-bg);
-  fill-opacity: .82
+.prompt-card__actions [data-push-accept] {
+  flex: 2 1 9.5rem
 }
 
-[data-bs-theme="dark"] .prompt-ill__ground {
-  fill: var(--stone-900);
-  fill-opacity: .76
-}
-
-.prompt-ill__cookie {
-  fill: var(--clay-300);
-  stroke: var(--ill-wood);
-  stroke-width: 1.5
-}
-
-.prompt-ill__cookie-shade,
-.prompt-ill__cookie-crumb {
-  fill: var(--ill-wood-light)
-}
-
-.prompt-ill__chip {
-  fill: var(--ill-wood-deep)
-}
-
-.prompt-ill__wave {
-  fill: none;
-  stroke: var(--color-brand);
-  stroke-linecap: round;
-  stroke-width: 2
-}
-
-@media (max-width:359.98px) {
-  .prompt-card__body {
-    grid-template-columns: 4rem minmax(0, 1fr);
-    gap: var(--space-2)
-  }
-}
-
-@media (min-width:576px) {
-  .prompt-card {
-    right: auto;
-    width: min(25.5rem, calc(100vw - var(--gutter) * 2 - var(--safe-left) - var(--safe-right)));
-    padding: var(--space-4)
-  }
-}
-
-@keyframes prompt-card-in {
-  from {
-    opacity: 0;
-    transform: translateY(.85rem)
-  }
-}
-
-.float-btn {
-  position: fixed;
-  right: calc(var(--safe-right) + var(--gutter));
-  bottom: var(--fab-bottom);
-  z-index: 1020;
-  display: grid;
-  place-items: center;
-  width: var(--fab-size);
-  height: var(--fab-size);
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  box-shadow: var(--shadow-raised);
-  color: var(--color-on-brand-ink);
-  cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out)
-}
-
-.float-btn[hidden] {
-  display: none
-}
-
-.float-btn:hover {
-  transform: scale(1.06)
-}
-
-.float-btn:active {
-  transform: scale(.96)
-}
-
-@media (prefers-reduced-motion:reduce) {
-  .float-btn {
-    transition-property: background-color
-  }
-}
-
-.whatsapp-fab {
-  background: var(--whatsapp);
-  color: var(--white);
-  font-size: 1.75rem;
-  text-decoration: none
-}
-
-.push-fab {
-  background: var(--color-chrome-bg);
-  box-shadow: var(--shadow-chrome);
-  color: var(--color-brand-strong)
-}
-
-@media (prefers-reduced-motion:no-preference) {
-  .push-fab {
-    animation: push-fab-in var(--dur-base) var(--ease-out)
-  }
-}
-
-body:has(.whatsapp-fab:not([hidden])) .push-fab {
-  bottom: calc(var(--fab-bottom) + var(--fab-size) + var(--space-2))
-}
-
-[data-display="standalone"]:has(.float-btn:not([hidden])) {
-  --tabbar-reserve: calc(var(--fab-bottom) + var(--fab-size) + var(--space-3))
-}
-
-[data-display="standalone"]:has(.whatsapp-fab:not([hidden])):has(.push-fab:not([hidden])) {
-  --tabbar-reserve: calc(var(--fab-bottom) + var(--fab-size) * 2 + var(--space-2) + var(--space-3))
-}
-
-.push-fab:hover {
+.prompt-card__actions .prompt-card__later {
+  flex-basis: 6rem;
   background: var(--color-surface-2);
   color: var(--color-heading)
 }
 
-.push-fab__svg {
-  width: 1.75rem;
-  height: 1.75rem;
-  overflow: visible
+.prompt-card__actions .prompt-card__later:hover {
+  background: var(--color-brand-tint);
+  color: var(--color-brand-strong)
 }
 
-.push-fab__dot {
-  fill: var(--clay-400);
-  stroke: var(--white);
-  stroke-width: 1.75
+.prompt-card[data-consent-popup] .btn-app {
+  border: 1px solid var(--color-control-border)
 }
 
-@keyframes push-fab-in {
-  from {
-    opacity: 0;
-    transform: scale(.75)
+.prompt-card--inline {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  grid-column: 1 / -1;
+  width: 100%;
+  max-height: none;
+  margin-top: var(--space-3);
+  background: var(--color-surface);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none
+}
+
+.prompt-card--inline .prompt-card__body {
+  grid-template-columns: minmax(0, 1fr)
+}
+
+@container (max-width:15.75rem) {
+  .prompt-card .prompt-card__body {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .prompt-card--dismissible .prompt-card__body {
+    grid-template-columns: minmax(0, 1fr) var(--control-min-height)
+  }
+
+  .prompt-card__art {
+    display: none
+  }
+
+  .prompt-card__actions .btn-app {
+    flex-basis: 100%
   }
 }
 
-/* Persistent install button: stays on every web page after the card is dismissed, until the app is installed. */
-:is(.install-fab, .offline-fab) {
-  right: auto;
-  left: calc(var(--safe-left) + var(--gutter));
-  display: inline-flex;
-  width: auto;
-  gap: var(--space-2);
-  padding: 0 var(--space-4) 0 var(--space-3);
-  border-radius: var(--radius-pill);
-  background: var(--color-brand);
-  font: inherit;
-  font-weight: 700
+@container (max-width:10rem) {
+  .prompt-card__actions .icon {
+    display: none
+  }
 }
 
-.install-fab:hover {
-  background: var(--color-brand-hover, var(--color-brand))
-}
-
-/* Offline state (assets/js/pwa/connectivity.js): quiet chrome pill with a warm icon, never alarm red.
-   It sits above the install button when both show. */
-.offline-fab {
+.float-btn,
+.offline-note {
+  position: fixed;
+  margin: 0;
+  border: 0;
   background: var(--color-chrome-bg);
   box-shadow: var(--shadow-chrome);
   color: var(--color-heading);
-  font-size: var(--text-compact);
-  font-weight: 600
+  font-size: var(--text-small);
+  line-height: 1.2
 }
 
-.offline-fab:hover {
-  background: var(--color-surface-2)
+.float-btn {
+  right: var(--chrome-end);
+  bottom: var(--fab-bottom);
+  z-index: var(--z-shortcut);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px 0 12px;
+  min-width: var(--fab-size);
+  height: var(--fab-size);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  text-decoration: none
 }
 
-.offline-fab__svg {
-  width: 1.375rem;
-  height: 1.375rem;
+[data-network="offline"] .float-btn:not(.offline-fab) {
+  display: none
+}
+
+.float-btn .icon {
+  width: 24px;
+  height: 24px;
+  color: var(--color-brand-strong)
+}
+
+.whatsapp-fab {
+  width: var(--fab-size);
+  padding: 0;
+  background: var(--whatsapp);
+  color: var(--white)
+}
+
+.whatsapp-fab .icon {
+  width: 29px;
+  height: 29px;
+  color: inherit
+}
+
+.push-fab {
+  color: var(--color-brand-strong)
+}
+
+.push-fab .icon {
+  --icon-node: var(--color-accent-warm)
+}
+
+body:has(.whatsapp-fab:not([hidden])) .push-fab {
+  right: calc(var(--chrome-end) + var(--fab-size) + var(--chrome-gap))
+}
+
+.install-fab,
+.offline-fab {
+  right: auto;
+  left: var(--chrome-start)
+}
+
+.install-fab {
+  background: var(--color-brand-tint);
+  color: var(--color-brand-strong)
+}
+
+.offline-fab .icon {
   color: var(--color-accent-warm)
 }
 
-body:has(.install-fab:not([hidden], .is-tucked)) {
-  --offline-bottom: calc(var(--fab-bottom) + var(--fab-size) + var(--space-2))
-}
-
-.offline-fab:not([hidden]) {
-  bottom: var(--offline-bottom, var(--fab-bottom))
+.offline-fab[aria-expanded="true"] {
+  background: var(--color-surface-2);
+  color: var(--color-accent-warm)
 }
 
 .offline-note {
-  position: fixed;
-  inset: auto auto calc(var(--offline-bottom, var(--fab-bottom)) + var(--fab-size) + var(--space-2)) calc(var(--safe-left) + var(--gutter));
-  margin: 0;
-  width: min(18rem, calc(100vw - var(--gutter) * 2 - var(--safe-left) - var(--safe-right)));
-  padding: var(--space-3);
-  border: 0;
-  border-radius: var(--radius-md);
+  z-index: var(--z-shortcut-note);
   background: var(--color-bg);
-  box-shadow: var(--shadow-chrome);
-  color: var(--color-text-primary);
+  inset: auto auto calc(var(--fab-bottom) + var(--fab-size) + var(--chrome-gap)) var(--chrome-start);
+  width: min(18rem, var(--chrome-width));
+  max-height: calc(100dvh - var(--fab-bottom) - var(--fab-size) - var(--chrome-limit) - var(--chrome-gap));
+  padding: 14px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius-md);
   font-size: var(--text-compact);
-  line-height: 1.45
+  line-height: var(--leading-compact)
 }
 
+@media (max-width:575.98px) {
+  .install-fab {
+    width: var(--fab-size);
+    padding: 0
+  }
+
+  .install-fab span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap
+  }
+}
+
+@media (hover:hover) {
+  .push-fab:hover,
+  .offline-fab:hover {
+    background: var(--color-surface-2)
+  }
+
+  .install-fab:hover {
+    background: var(--color-brand-tint-strong)
+  }
+
+  .whatsapp-fab:hover {
+    box-shadow: var(--shadow-raised)
+  }
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .notice,
+  .prompt-card:not(.prompt-card--inline),
+  .offline-note {
+    animation: surface-open var(--dur-base) var(--ease-out)
+  }
+
+  .float-btn {
+    transition-property: background-color, color, opacity
+  }
+}
+
+.float-btn.is-obstructing:not(:focus-visible),
 .install-fab.is-tucked {
   visibility: hidden;
   opacity: 0
 }
 
-@media (prefers-reduced-motion:no-preference) {
-  :is(.install-fab, .offline-fab) {
-    animation: push-fab-in var(--dur-base) var(--ease-out)
+@media (min-height:481px) {
+  [data-display="standalone"]:has(body:not([data-page="settings"], [data-page="privacy"], [data-page="offline"]) .float-btn:not([hidden])) {
+    --tabbar-reserve: calc(var(--fab-bottom) + var(--fab-size) + var(--chrome-gap))
   }
 }
 
+body:has(.navbar-collapse.show, .tabbar-menu[data-compact][open], .settings-panel:is(:popover-open, :not([popover], [hidden])), dialog[open])
+  :is(.notices, .prompt-card:not(.prompt-card--inline)),
+.notice:not(:last-child),
+body:has(.prompt-card:not(.prompt-card--inline):focus-within, [data-push-popup]:not([hidden])) [data-notice="update"],
+body:has([data-notice="share"]) .prompt-card:not(.prompt-card--inline),
+body:has([data-notice="update"]) .prompt-card:not(.prompt-card--inline, [data-push-popup], :focus-within) {
+  display: none
+}
 
 body:is([data-page="settings"], [data-page="privacy"], [data-page="offline"]) .float-btn,
-body:has(main :focus-visible, form :focus, .settings-panel:is(:popover-open, :not([popover], [hidden]))) .float-btn {
+body:has(.notice, .navbar-collapse.show, .tabbar-menu[data-compact][open], .settings-panel:is(:popover-open, :not([popover], [hidden])), dialog[open],
+  .prompt-card:not(.prompt-card--inline, [hidden]), main :focus-visible, form :focus) :is(.float-btn, .offline-note) {
   visibility: hidden;
+  opacity: 0;
   pointer-events: none
 }
 
 @media (max-height:480px) {
 
   .float-btn,
+  .offline-note,
   .prompt-card__art {
     display: none
   }
 
   .prompt-card__body {
     grid-template-columns: minmax(0, 1fr)
+  }
+
+  .prompt-card--dismissible .prompt-card__body {
+    grid-template-columns: minmax(0, 1fr) var(--control-min-height)
   }
 }
 
@@ -430,6 +447,6 @@ body:has(main :focus-visible, form :focus, .settings-panel:is(:popover-open, :no
   .prompt-card,
   .offline-note,
   .float-btn {
-    display: none !important
+    display: none
   }
 }

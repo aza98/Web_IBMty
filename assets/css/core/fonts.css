@@ -1,7 +1,3 @@
-/*
- * Local font faces (OFL-1.1, see vendor/vendor.json). No remote font requests,
- * so typography also works offline. Latin subset covers Spanish.
- */
 @font-face {
   font-family: "Poppins";
   font-style: normal;

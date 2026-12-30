@@ -1,3 +1,4 @@
-# Indexing is disabled while content is prepared (pages also carry noindex).
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://www.ibmty.com/sitemap.xml

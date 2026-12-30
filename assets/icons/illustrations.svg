@@ -1,0 +1,366 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="visit-art" viewBox="0 0 96 80">
+    <path fill="var(--art-shadow)" stroke="none" d="M6 67 17 29l21 6 24-9 24 8 5 39-29-8-24 11z"/>
+    <path fill="var(--art-paper)" d="m5 61 10-38 22 6 23-9 22 8 6 38-28-8-23 11z"/>
+    <path d="m37 29v40m23-49v38" opacity=".4"/>
+    <path d="M19 48c9-18 15 18 37 1" stroke-dasharray="3 6"/>
+    <circle cx="19" cy="48" r="4.5" fill="var(--art-accent)"/>
+  </symbol>
+  <symbol id="visit-pin" viewBox="0 0 96 80">
+    <path fill="var(--color-brand)" d="M59 50S40 31 40 22a19 19 0 0 1 38 0c0 10-19 28-19 28Z"/>
+    <circle cx="59" cy="22" r="7" fill="var(--color-on-brand)" stroke="none"/>
+  </symbol>
+  <symbol id="date-art" viewBox="0 0 96 80">
+    <g transform="rotate(-8 44 40)">
+      <rect x="16" y="18" width="62" height="55" rx="8" fill="var(--art-shadow)" stroke="none"/>
+      <rect x="10" y="12" width="62" height="55" rx="8" fill="var(--art-paper)"/>
+      <path fill="var(--art-red)" d="M10 30V20q0-8 8-8h46q8 0 8 8v10z"/>
+      <path d="M25 6v13M56 6v13" stroke-width="5"/>
+      <path d="M24 42h1m14 0h1m14 0h1M24 54h1m14 0h1" stroke-width="5"/>
+    </g>
+  </symbol>
+  <symbol id="date-check" viewBox="0 0 96 80">
+    <circle cx="70" cy="57" r="17" fill="var(--cyan-850)" stroke="var(--art-paper)" stroke-width="4"/>
+    <path d="m80 16 5-8m-2 16 9-2" stroke="var(--art-accent)"/>
+  </symbol>
+  <symbol id="date-tick" viewBox="0 0 96 80">
+    <path pathLength="100" d="m62 57 5 5 10-11" stroke="var(--color-brand)" stroke-width="4"/>
+  </symbol>
+  <symbol id="together-art" viewBox="0 0 96 80">
+    <path d="M5 60a19 19 0 0 1 38 0" fill="var(--art-sky)"/>
+    <circle cx="24" cy="28" r="10" fill="var(--art-paper)"/>
+  </symbol>
+  <symbol id="together-right" viewBox="0 0 96 80">
+    <path d="M53 60a19 19 0 0 1 38 0" fill="var(--art-sage)"/>
+    <circle cx="72" cy="28" r="10" fill="var(--art-paper)"/>
+  </symbol>
+  <symbol id="together-center" viewBox="0 0 96 80">
+    <path d="M24 72a24 24 0 0 1 48 0" fill="var(--art-paper)"/>
+    <circle cx="48" cy="33" r="13" fill="var(--color-brand)"/>
+    <path d="m35 13-4-6m17 3V3m13 10 4-6" stroke="var(--art-accent)"/>
+  </symbol>
+  <symbol id="privacy-art" viewBox="0 0 96 80">
+    <g transform="rotate(-10 45 40)">
+      <rect x="17" y="11" width="49" height="61" rx="6" fill="var(--art-shadow)" stroke="none"/>
+      <rect x="11" y="5" width="49" height="61" rx="6" fill="var(--art-paper)"/>
+      <path d="M22 19h14M22 30h25M22 40h17M22 50h9"/>
+    </g>
+  </symbol>
+  <symbol id="privacy-shield" viewBox="0 0 96 80">
+    <path fill="var(--color-brand)" d="M65 21q10 8 24 9 2 35-24 46-26-11-24-46 14-1 24-9Z"/>
+    <path d="m54 47 8 8 14-16" stroke="var(--color-on-brand)" stroke-width="5"/>
+    <path d="M74 14V3m8 14 7-8" stroke="var(--art-accent)"/>
+  </symbol>
+  <symbol id="bible-art" viewBox="0 0 96 80">
+    <path fill="var(--color-brand)" d="M5 21q24-6 43 4 19-10 43-4v46q-24-6-43 4-19-10-43-4Z"/>
+    <path fill="var(--art-paper)" d="M11 13q19-5 37 5 18-10 37-5v45q-19-5-37 5-18-10-37-5Z"/>
+    <path d="M48 18v45M20 27q10-2 19 2M20 36q10-2 19 2M20 45q7-1 13 1M57 28q10-4 19-2M57 37q10-4 19-2"/>
+  </symbol>
+  <symbol id="bible-ribbon" viewBox="0 0 96 80">
+    <path fill="var(--art-red)" d="M62 46q7-2 13-2v29l-6-5-7 6Z"/>
+  </symbol>
+  <symbol id="settings-art" viewBox="0 0 96 80">
+    <g transform="rotate(-6 48 40)">
+      <rect x="16" y="12" width="72" height="60" rx="12" fill="var(--art-shadow)" stroke="none"/>
+      <rect x="9" y="6" width="72" height="60" rx="12" fill="var(--art-paper)"/>
+      <path d="M21 25h47M21 47h47"/>
+    </g>
+  </symbol>
+  <symbol id="settings-top" viewBox="0 0 96 80">
+    <circle transform="rotate(-6 48 40)" cx="36" cy="25" r="9" fill="var(--color-brand)"/>
+  </symbol>
+  <symbol id="settings-bottom" viewBox="0 0 96 80">
+    <circle transform="rotate(-6 48 40)" cx="56" cy="47" r="9" fill="var(--art-accent)"/>
+  </symbol>
+  <symbol id="cookie-art" viewBox="0 0 64 64">
+    <path d="M31 9a25 25 0 1 0 25 25 11 11 0 0 1-12-11A13 13 0 0 1 31 9Z" fill="var(--art-shadow)" stroke="none" transform="translate(3 4)"/>
+    <path d="M31 9a25 25 0 1 0 25 25 11 11 0 0 1-12-11A13 13 0 0 1 31 9Z" fill="var(--art-paper)"/>
+    <circle cx="21" cy="27" r="4.5" fill="var(--art-accent)"/>
+    <circle cx="38" cy="41" r="5" fill="var(--color-brand)"/>
+    <circle cx="21" cy="44" r="2.7" stroke="none" fill="currentColor"/>
+    <circle cx="43" cy="10" r="3" stroke="none" fill="currentColor"/>
+    <circle cx="55" cy="19" r="4.5" fill="var(--art-accent)"/>
+  </symbol>
+  <symbol id="install-art" viewBox="0 0 64 64">
+    <g transform="rotate(-8 30 32)">
+      <rect x="17" y="9" width="35" height="51" rx="7" stroke="none" fill="var(--art-shadow)"/>
+      <rect x="13" y="5" width="35" height="51" rx="7" fill="var(--art-paper)"/>
+      <path d="M26 11h9M22 40h17M29 49h3"/>
+      <path d="M27 18h7v9h6l-9.5 9-9.5-9h6z" stroke-width="2.5" fill="var(--color-brand)"/>
+    </g>
+    <path d="m50 13 4-5m-2 12 7-1"/>
+  </symbol>
+  <symbol id="bell-art" viewBox="0 0 64 64">
+    <g transform="rotate(-10 32 32)">
+      <circle cx="32" cy="50" r="8" fill="var(--art-yellow)"/>
+      <path d="M28 13V9a4 4 0 0 1 8 0v4"/>
+      <path d="M12 48q-5 0-3-5c9-8 2-31 23-31s14 23 23 31q2 5-3 5Z" fill="var(--art-yellow)"/>
+      <path d="M21 30q0-7 5-10" stroke="var(--art-ink)"/>
+      <circle cx="49" cy="16" r="9" fill="var(--color-brand)"/>
+    </g>
+    <path d="M7 27q-1-6 3-11m47 16q2 4 1 8"/>
+  </symbol>
+
+  <symbol id="world" viewBox="0 0 96 80">
+    <circle cx="40" cy="44" r="30" fill="var(--art-sky)"/>
+    <path d="M10 44h60M40 14c-19 13-19 47 0 60 19-13 19-47 0-60ZM16 26q24 12 48 0M16 62q24-12 48 0" stroke="var(--art-ink)"/>
+    <path d="M6 61Q49 60 75 22" stroke-dasharray="4 6"/>
+  </symbol>
+  <symbol id="plane" viewBox="0 0 96 80">
+    <path fill="var(--color-brand)" d="M55 17 91 4 78 40l-7-16Z"/>
+    <path d="m71 24 9-9" stroke="var(--color-on-brand)"/>
+  </symbol>
+
+  <symbol id="camera" viewBox="0 0 96 80">
+    <g transform="rotate(-7 45 43)">
+      <rect x="11" y="25" width="77" height="47" rx="9" fill="var(--art-shadow)" stroke="none"/>
+      <path fill="var(--art-paper)" d="M14 19h11l6-10h23l7 10h13q8 0 8 9v29q0 9-8 9H14q-8 0-8-9V28q0-9 8-9Z"/>
+      <path d="M6 33h76v21H6z" fill="var(--art-sky)"/>
+      <circle cx="44" cy="42" r="18" fill="var(--art-paper)"/>
+      <circle cx="44" cy="42" r="10" fill="var(--art-accent)"/>
+      <path d="M39 40q1-3 4-3" stroke="var(--art-contrast)" stroke-width="2.4"/>
+      <path d="M13 26h6" stroke-width="4"/>
+    </g>
+  </symbol>
+  <symbol id="flash" viewBox="0 0 96 80">
+    <path fill="var(--art-yellow)" d="M77 3q1 13 14 14-13 2-14 15-2-13-15-15Q75 16 77 3Z"/>
+  </symbol>
+  <symbol id="broadcast" viewBox="0 0 96 80">
+    <path d="M19 67h58M41 56l-3 11m17-11 3 11" stroke-width="4"/>
+    <rect x="13" y="19" width="74" height="42" rx="7" fill="var(--art-shadow)" stroke="none"/>
+    <rect x="8" y="14" width="74" height="42" rx="7" fill="var(--art-paper)"/>
+    <rect x="28" y="23" width="34" height="24" rx="7" fill="var(--color-video)" stroke="none"/>
+    <path d="M42 29v12l10-6Z" fill="white" stroke="none"/>
+    <circle cx="75" cy="15" r="8" fill="var(--art-red)"/>
+  </symbol>
+  <symbol id="waves" viewBox="0 0 96 80">
+    <path d="M76 2q12 1 13 13" stroke="var(--art-red)"/>
+  </symbol>
+  <symbol id="church-sun" viewBox="0 0 96 80">
+    <circle cx="48" cy="41" r="34" stroke="none" fill="var(--art-sun)"/>
+  </symbol>
+  <symbol id="church" viewBox="0 0 96 80">
+    <path d="M9 68V48l22-11 32 2 24 9v20Z" fill="var(--art-paper)"/>
+    <path d="M26 69V36l22-17 22 17v33Z" fill="var(--art-paper)"/>
+    <path d="M20 40l28-23 28 23M48 17V3m-6 5h12M4 69h88" stroke-width="4"/>
+    <path d="M38 69V56a10 10 0 0 1 20 0v13Z" fill="var(--art-accent)"/>
+    <circle cx="48" cy="34" r="5" fill="var(--color-brand)"/>
+    <path d="M17 51v7m62-7v7"/>
+  </symbol>
+  <symbol id="chat" viewBox="0 0 96 80">
+    <path d="M19 9h37a12 12 0 0 1 12 12v13a13 13 0 0 1-13 13H33L16 59V46Q6 43 6 33V21A12 12 0 0 1 19 9Z" fill="var(--color-brand)"/>
+    <path d="M20 23h30m-30 9h15" stroke="var(--color-on-brand)"/>
+  </symbol>
+  <symbol id="reply" viewBox="0 0 96 80">
+    <path d="M47 32h31a12 12 0 0 1 12 12v9q0 8-9 11v11L65 64H47a12 12 0 0 1-12-12v-8a12 12 0 0 1 12-12Z" fill="var(--art-paper)"/>
+    <path d="M62 58s-11-6-11-13a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 7-11 13-11 13Z" fill="var(--art-red)" stroke-width="2.3"/>
+  </symbol>
+  <symbol id="steps" viewBox="0 0 96 80">
+    <path d="M8 62h18V49h17V36h16V23h19v43H8Z" fill="var(--art-shadow)" stroke="none" transform="translate(5 5)"/>
+    <path d="M8 62h18V49h17V36h16V23h19v43H8Z" fill="var(--art-paper)"/>
+    <path d="M59 23V4l21 7-21 8" fill="var(--art-accent)"/>
+  </symbol>
+  <symbol id="steps-arrow" viewBox="0 0 96 80">
+    <path d="M11 42q4-24 29-26m-8-7 9 7-7 9" stroke="var(--art-accent)" stroke-width="4"/>
+  </symbol>
+
+  <symbol id="phone" viewBox="0 0 96 80">
+    <g transform="rotate(-8 35 38)">
+      <rect x="18" y="9" width="43" height="67" rx="8" fill="var(--art-shadow)" stroke="none"/>
+      <rect x="13" y="4" width="43" height="67" rx="8" fill="var(--art-paper)"/>
+      <path d="M28 11h13M30 64h9M22 47h15m-15 8h10"/>
+      <rect x="21" y="20" width="27" height="19" rx="3" fill="var(--art-tint)"/>
+      <path d="M22 27h25m-20 6h4" stroke="var(--color-on-brand)" stroke-width="2.5"/>
+    </g>
+    <path d="M63 8q17 2 18 19" stroke-dasharray="1 7"/>
+  </symbol>
+  <symbol id="offering" viewBox="0 0 96 80">
+    <circle cx="67" cy="52" r="22" fill="var(--art-paper)"/>
+  </symbol>
+  <symbol id="offering-heart" viewBox="0 0 96 80">
+    <path d="M67 65S53 56 53 48a7.5 7.5 0 0 1 14-4 7.5 7.5 0 0 1 14 4c0 8-14 17-14 17Z" fill="var(--art-red)" stroke-width="2.6"/>
+  </symbol>
+  <symbol id="form" viewBox="0 0 96 80">
+    <g transform="rotate(-5 42 42)">
+      <rect x="11" y="18" width="71" height="54" rx="7" fill="var(--art-shadow)" stroke="none"/>
+      <rect x="6" y="13" width="71" height="54" rx="7" fill="var(--art-paper)"/>
+      <circle cx="23" cy="26" r="4" fill="var(--color-brand)"/>
+      <path d="M15 37q8-12 16 0m6-10h13M16 57h45"/>
+    </g>
+  </symbol>
+  <symbol id="signature" viewBox="0 0 96 80">
+    <path transform="rotate(-5 42 42)" d="M17 52q8-18 9-5t8-1q-1 10 10 2" pathLength="100" stroke="var(--art-accent)" stroke-width="2.6"/>
+  </symbol>
+  <symbol id="pen" viewBox="0 0 96 80">
+    <path d="m50 47 3-13L80 6q4-4 9 1t1 9L63 44Z" fill="var(--art-accent)"/>
+    <path d="m50 47 3-13 10 10Zm22-32 10 10" fill="var(--art-paper)"/>
+  </symbol>
+  <symbol id="palm" viewBox="0 0 96 80">
+    <path d="M18 48q13-11 28-3h11a6 6 0 0 1 6 7l17-9c7-4 13 4 6 9L60 69q-5 3-13 1l-27-6Z" fill="var(--art-paper)"/>
+    <path d="M63 52q-1 5-8 5H40"/>
+    <rect x="6" y="43" width="15" height="27" rx="4" fill="var(--color-brand)"/>
+    <circle cx="13.5" cy="62" r="2" stroke="none" fill="var(--color-on-brand)"/>
+  </symbol>
+  <symbol id="heart" viewBox="0 0 96 80">
+    <path d="M48 38S29 27 29 16C29 5 42 2 48 12 54 2 67 5 67 16 67 27 48 38 48 38Z" fill="var(--art-red)"/>
+    <path d="m20 14-7-3m7 12-9 2m65-11 7-3m-7 12 9 2" stroke="var(--art-red)"/>
+  </symbol>
+  <symbol id="offline-sun" viewBox="0 0 96 80">
+    <circle cx="70" cy="23" r="11" stroke-width="2.4" fill="var(--art-yellow)"/>
+    <path d="M70 3v4m10-1-2 3m9 4-3 2m6 8h-4M60 6l2 3" stroke-width="2.6"/>
+  </symbol>
+  <symbol id="offline-page" viewBox="0 0 96 80">
+    <path d="m6 36 3 3-3 3-3-3zM88 56l4 4-4 4-4-4z" fill="var(--color-brand)" stroke="none"/>
+    <g transform="translate(12 13) scale(.76) rotate(-9 32 42)">
+      <rect x="14" y="15" width="48" height="59" rx="6" stroke="none" fill="var(--art-shadow)"/>
+      <rect x="8" y="9" width="48" height="59" rx="6" fill="var(--art-paper)"/>
+      <path d="M18 21h16m-16 9h23m-23 9h10"/>
+      <circle cx="24" cy="54" r="9" fill="var(--color-brand)" stroke="none"/>
+      <path d="m20 54 3 3 6-7" stroke-width="2.6" stroke="var(--color-on-brand)"/>
+    </g>
+  </symbol>
+  <symbol id="offline-cloud" viewBox="0 0 96 80">
+    <g transform="translate(19 16) scale(.72)">
+      <path d="M44 56a14 14 0 0 1-1-28 20 20 0 0 1 39-2 15 15 0 0 1-2 30Z" fill="var(--art-paper)"/>
+      <path d="M49 33q12-10 25 0m-20 6q7-6 15 0" stroke="var(--signal, currentColor)"/>
+      <circle cx="61" cy="45" r="2.5" fill="var(--signal, currentColor)" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="offline-slash" viewBox="0 0 96 80">
+    <path transform="translate(19 16) scale(.72)" d="m49 21 25 29" stroke="var(--art-accent)" stroke-width="4.5"/>
+  </symbol>
+
+  <symbol id="gift" viewBox="0 0 96 80">
+    <path d="M19 38h58v30q0 6-6 6H25q-6 0-6-6Z" fill="var(--art-yellow)"/>
+    <path d="M42 38h12v36H42Z" fill="var(--art-paper)"/>
+    <path d="M20 45h56" opacity=".28"/>
+  </symbol>
+  <symbol id="lid" viewBox="0 0 96 80">
+    <path d="M47 27C19 25 18 4 31 7c8 1 13 11 16 20ZM49 27C77 25 78 4 65 7c-8 1-13 11-16 20Z" fill="var(--art-paper)"/>
+    <rect x="13" y="25" width="70" height="14" rx="4" fill="var(--art-accent)"/>
+    <path d="M41 25h14v14H41Z" fill="var(--art-paper)"/>
+  </symbol>
+  <symbol id="open-lid" viewBox="0 0 96 80">
+    <g transform="translate(0 5) rotate(-9 20 32)">
+      <path d="M48 22C24 19 25 6 35 7c6 1 11 8 13 15ZM49 22C71 19 72 6 62 7c-6 1-11 8-13 15Z" fill="var(--art-paper)"/>
+      <rect x="13" y="21" width="70" height="12" rx="3" fill="var(--art-accent)"/>
+      <path d="M41 21h14v12H41Z" fill="var(--art-paper)"/>
+    </g>
+  </symbol>
+  <symbol id="sparks" viewBox="0 0 96 80">
+    <path d="m10 39-6-4m7 11-6 3m79-12 8-5" stroke="var(--art-accent)"/>
+    <path d="M89 46q0 6-5 7 5 0 5 6 0-6 5-6-5-1-5-7Z" fill="var(--color-brand)" stroke="none"/>
+  </symbol>
+  <symbol id="broken" viewBox="0 0 96 80">
+    <path d="M44 38S23 28 23 15C23 4 35 1 44 10l-4 10 8 6Z" fill="var(--art-red)"/>
+    <path d="m14 18-7-3m8 12-8 3m74-12 7-3m-8 12 8 3" stroke="var(--art-red)"/>
+  </symbol>
+  <symbol id="broken-right" viewBox="0 0 96 80">
+    <path d="M53 39s20-11 20-24C73 5 62 1 54 9l-5 9 8 6Z" fill="var(--art-red)"/>
+  </symbol>
+  <symbol id="cliffs" viewBox="0 0 96 80">
+    <circle cx="67" cy="26" r="23" fill="var(--art-sun)" stroke="none"/>
+    <path d="M5 71V45h33l-6 13 4 4-3 9Zm56 0-2-14 6-6-6-11h32v31Z" fill="var(--art-paper)"/>
+    <path d="M76 39V12m-9 9h18" stroke-width="5"/>
+    <path d="M13 54h8m51-5h9m-7 11h4" opacity=".4"/>
+    <path d="M41 32h3m6 0h3" stroke-dasharray="1 3" stroke="var(--art-accent)"/>
+  </symbol>
+  <symbol id="traveler" viewBox="0 0 96 80">
+    <circle cx="22" cy="20" r="6" fill="var(--art-paper)"/>
+    <path d="M11 44v-6a11 11 0 0 1 22 0v6Z" fill="var(--color-brand)"/>
+  </symbol>
+  <symbol id="jesus" viewBox="0 0 96 80">
+    <circle cx="48" cy="33" r="30" fill="var(--art-sun)" stroke="none"/>
+    <path d="M12 73q1-19 20-25h32q19 6 20 25Z" fill="var(--art-paper)"/>
+    <g stroke="var(--art-ink)">
+      <path d="M28 48c4-8-2-21 6-32 6-8 22-8 28 0 8 11 2 24 6 32l-11 5H39Z" fill="var(--art-hair)"/>
+      <path d="M34 30q10-2 14-10 4 8 14 10v5c0 12-6 18-14 18s-14-6-14-18Z" fill="var(--art-face)" stroke-width="2.7"/>
+      <path d="M34 35q6 9 14 6 8 3 14-6-2 18-14 18T34 35Z" fill="var(--art-hair)" stroke-width="2.1"/>
+      <path d="M42 33v1m12-1v1M46 45h4" stroke-width="2.3"/>
+    </g>
+    <path d="M20 14l5 4m46 0 5-4M48 3v2" stroke="var(--art-accent)"/>
+  </symbol>
+  <symbol id="embrace" viewBox="0 0 96 80">
+    <path d="M48 76S34 68 34 60a7.5 7.5 0 0 1 14-4 7.5 7.5 0 0 1 14 4c0 8-14 16-14 16Z" fill="var(--art-red)" stroke-width="2.7"/>
+    <path d="m26 64 10-2c6-1 8 8 2 9l-9 2m41-9-10-2c-6-1-8 8-2 9l9 2" fill="var(--art-paper)" stroke-width="2.7"/>
+  </symbol>
+  <symbol id="threshold" viewBox="0 0 96 80">
+    <path d="M27 65V9h43v56Z" fill="var(--art-sun)"/>
+    <path d="M9 67h77M55 45V23m-7 8h14" stroke-width="3.8"/>
+    <path d="m80 27 8-4m-8 13h10m-10 9 8 4" stroke="var(--art-accent)"/>
+  </symbol>
+  <symbol id="door" viewBox="0 0 96 80">
+    <path d="M15 17 44 4v72L15 65Z" fill="var(--art-paper)"/>
+    <path d="m22 23 14-5v10l-14 3Zm0 24 14 2v13l-14-4Z" fill="var(--art-accent)" stroke-width="2.5"/>
+    <circle cx="35" cy="39" r="3.2" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="prayer" viewBox="0 0 96 80">
+    <circle cx="48" cy="40" r="29" stroke="none" fill="var(--art-sun)"/>
+    <path d="m12 56 13-13 13-24c3-6 10-4 10 2v21q0 11-7 17L29 71Z" fill="var(--art-paper)"/>
+    <path d="m84 56-13-13-13-24c-3-6-10-4-10 2v21q0 11 7 17l12 12Z" fill="var(--art-paper)"/>
+    <path d="m31 48 9-14M65 48l-9-14" stroke-width="2.5"/>
+    <path d="m8 56 12-11 20 18-12 12Zm80 0L76 45 56 63l12 12Z" fill="var(--art-accent)"/>
+    <path d="m20 55 2 2m54-2-2 2" stroke="var(--art-contrast)"/>
+  </symbol>
+  <symbol id="light" viewBox="0 0 96 80">
+    <path d="m24 14-5-6m53 6 5-6M48 8V3M16 24l-8-3m72 3 8-3" stroke="var(--art-accent)" stroke-width="3.8"/>
+  </symbol>
+
+  <symbol id="tree-print" viewBox="0 0 340 224">
+    <g transform="rotate(-14 88 123)">
+      <rect x="27" y="48" width="123" height="146" rx="8" fill="var(--art-shadow)" stroke="none"/>
+      <rect x="21" y="42" width="123" height="146" rx="8" fill="var(--art-paper)"/>
+      <rect x="32" y="53" width="101" height="101" rx="3" fill="var(--art-tint)"/>
+      <path d="M75 139v13H62v-13" fill="var(--art-accent)"/>
+      <path d="m69 72-18 26h9l-16 21h11l-16 21h60l-16-21h11L78 98h9Z" fill="var(--art-green)"/>
+      <path d="m69 60 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="var(--art-yellow)" stroke-width="2"/>
+      <path d="M55 112q14 9 28-6m-34 24q22 9 40-3" stroke="var(--art-paper)" stroke-width="3"/>
+      <circle cx="67" cy="97" r="4" fill="var(--art-red)" stroke-width="2"/>
+      <path d="M44 73v8m-4-4h8m47-6v8m-4-4h8M43 169h27"/>
+    </g>
+  </symbol>
+  <symbol id="song-print" viewBox="0 0 340 224">
+    <g transform="rotate(14 254 121)">
+      <rect x="200" y="48" width="122" height="146" rx="8" fill="var(--art-shadow)" stroke="none"/>
+      <rect x="194" y="42" width="122" height="146" rx="8" fill="var(--art-paper)"/>
+      <rect x="205" y="53" width="100" height="101" rx="3" fill="var(--art-tint)"/>
+      <path d="M248 90h38v40q0 12-12 12h-14q-12 0-12-12ZM286 97q14-3 14 10t-14 12" fill="var(--art-paper)"/>
+      <path d="M267 126s-12-7-12-14a6.5 6.5 0 0 1 12-3 6.5 6.5 0 0 1 12 3c0 7-12 14-12 14Z" fill="var(--art-red)" stroke-width="2.4"/>
+      <path d="M261 81c6-6-7-9 0-17m12 17c6-6-7-9 0-17M236 142h58m-28 27h30"/>
+    </g>
+  </symbol>
+  <symbol id="choir-print" viewBox="0 0 340 224">
+    <rect x="101" y="34" width="150" height="175" rx="9" stroke="none" fill="var(--art-shadow)"/>
+    <rect x="94" y="27" width="150" height="175" rx="9" fill="var(--art-paper)"/>
+    <rect x="106" y="39" width="126" height="127" rx="4" fill="var(--art-tint)"/>
+    <path d="M107 165v-31a26 26 0 0 1 52 0v31Zm72 0v-31a26 26 0 0 1 52 0v31Z" fill="var(--art-sky)"/>
+    <g color="var(--art-ink)" stroke="var(--art-ink)">
+      <circle cx="133" cy="93" r="17" fill="var(--art-face)"/>
+      <circle cx="205" cy="93" r="17" fill="var(--art-face)"/>
+      <path d="M128 94h1m8 0h1m62 0h1m8 0h1" stroke-width="3.4"/>
+      <path d="M131 101a2 2 0 1 0 4 0 2 2 0 1 0-4 0m72 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0" fill="currentColor" stroke-width="1.5"/>
+      <path d="M117 87q2-19 21-13 12 3 11 15-8-1-13-8-5 7-19 6Zm71 4c-1-20 29-25 33-5q-9 3-18-5-6 9-15 10Z" fill="var(--art-hair)"/>
+    </g>
+    <path d="M140 165v-14a29 29 0 0 1 58 0v14Z" fill="var(--art-accent)"/>
+    <g color="var(--art-ink)" stroke="var(--art-ink)">
+      <circle cx="169" cy="106" r="21" fill="var(--art-face)"/>
+      <path d="M147 103c0-12 9-22 22-22q22 0 22 22-9-2-16-10-10 9-28 10Z" fill="currentColor"/>
+      <path d="M161 107h1m14 0h1" stroke-width="4"/>
+      <circle cx="169" cy="117" r="3" fill="currentColor" stroke-width="1.5"/>
+    </g>
+    <path d="M132 165v-28q18-3 37 5 19-8 37-5v28Z" fill="var(--art-paper)"/>
+    <path d="M169 142v23m-26-17 13 2m26 0 13-2M151 183h36"/>
+  </symbol>
+  <symbol id="music" viewBox="0 0 340 224">
+    <g fill="var(--color-brand)">
+      <path d="M158 67V48l22-6v19" fill="none"/>
+      <ellipse cx="153" cy="68" rx="6" ry="4.5"/>
+      <ellipse cx="175" cy="62" rx="6" ry="4.5"/>
+    </g>
+    <path d="M72 33V11l11 6m186 16V11l10 6"/>
+    <ellipse cx="66" cy="34" rx="7" ry="5" fill="var(--art-accent)"/>
+    <ellipse cx="263" cy="34" rx="7" ry="5" fill="var(--art-accent)"/>
+    <path d="M28 20v20m-10-10h20m264 12v19m-9-9h18m-103 0v14m-7-7h14m-91-7v14m-7-7h14" stroke="var(--art-accent)"/>
+  </symbol>
+
+</svg>

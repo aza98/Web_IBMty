@@ -1,35 +1,55 @@
-# Apache configuration for the shared hosting (shipped by tools/package.sh).
-# If the host answers 500 after upload, remove the Options line first: some
-# shared hosts do not allow it in .htaccess.
-
 Options -Indexes -Includes -ExecCGI
 
-# HTTPS on the production domain stated in pages/privacy.html; never built from
-# the Host header. X-Forwarded-Proto avoids a loop behind a TLS proxy.
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://www.ibmty.com%{REQUEST_URI} [R=301,L]
+
+  RewriteRule ^(settings|splash|offline)\.html$ https://www.ibmty.com/app/$1.html [R=301,L]
+  RewriteRule ^nosotros\.html$ https://www.ibmty.com/pages/about.html [R=301,L]
+  RewriteRule ^salvacion\.html$ https://www.ibmty.com/pages/salvation.html [R=301,L]
+  RewriteRule ^donativo\.html$ https://www.ibmty.com/pages/donate.html [R=301,L]
+  RewriteRule ^privacidad\.html$ https://www.ibmty.com/pages/privacy.html [R=301,L]
+  RewriteRule ^pages/events\.html$ https://www.ibmty.com/index.html#eventos [R=301,NE,L]
+  RewriteRule ^pages/messages\.html$ https://www.ibmty.com/index.html#transmision [R=301,NE,L]
+  RewriteRule ^pages/ministries\.html$ https://www.ibmty.com/pages/about.html#ministerios [R=301,NE,L]
+  RewriteRule ^pages/missions\.html$ https://www.ibmty.com/pages/about.html#misiones [R=301,NE,L]
+  RewriteRule ^pages/contact\.html$ https://www.ibmty.com/pages/about.html#contacto [R=301,NE,L]
+
+  RewriteCond %{HTTP_HOST} ^ibmty\.com$ [NC]
+  RewriteRule ^sw\.js$ service-worker/retire.js [L]
+  RewriteCond %{HTTP_HOST} ^ibmty\.com$ [NC]
+  RewriteCond %{REQUEST_URI} !/service-worker/retire\.js$
+  RewriteRule ^ https://www.ibmty.com%{REQUEST_URI} [R=301,L]
+
+  RewriteRule ^social(?:/|$) - [R=404,L]
+  RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$)
+  RewriteRule ^$ social/index.html [END]
+  RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$)
+  RewriteRule ^(index|(?:pages|app)/[a-z-]+)\.html$ social/$1.html [END]
 </IfModule>
 
-# Compress text responses; fonts and images are already compressed. Both modules are
-# checked, so a host without them serves files unchanged instead of answering 500.
 <IfModule mod_deflate.c>
   <IfModule mod_filter.c>
     AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/manifest+json image/svg+xml
   </IfModule>
 </IfModule>
 
-# Dotfiles and dot-folders (.git*, .env, .ftp-deploy-sync-state.json) are never
-# served; /.well-known/ stays reachable for certificate validation.
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType application/xml .xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js|json|webmanifest|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  RequestHeader edit If-None-Match '-gzip"$' '"'
+</IfModule>
+
 RedirectMatch 404 "/\.(?!well-known/)"
 
-# CSP hosts follow the code: Formspree and the YouTube Data API (fetch), OSM
-# tiles (images and the worker), YouTube and Google Maps embeds, blob: workers
-# (canvas-confetti). 'unsafe-inline' styles: style= attributes in salvation.html.
-# OneSignal fetches the SDK from its CDN and app configuration via API JSONP.
-# Report-only until checked in the browser console; GA4 hosts are still pending.
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"

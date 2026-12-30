@@ -1,90 +1,49 @@
-/*
- * Shared parts of the scene illustrations (page heroes, offline, consent and push prompts).
- * Stroke widths stay in each SVG; parts unique to a scene live in its own stylesheet.
- */
-.art__ring {
+.illustration {
+  --art-red: var(--color-heart);
+  --art-green: #22b779;
+  --art-yellow: #ffca38;
+  --art-paper: var(--color-bg);
+  --art-ink: var(--stone-950);
+  --art-face: var(--clay-50);
+  --art-hair: var(--clay-600);
+  --art-accent: var(--color-accent-warm);
+  --art-contrast: var(--color-bg);
+  --art-shadow: rgb(47 59 67 / 20%);
+  --art-tint: rgb(104 159 189 / 18%);
+  --art-sky: color-mix(in srgb, #76b8e1 58%, var(--art-paper));
+  --art-sage: color-mix(in srgb, #63b38a 68%, var(--art-paper));
+  --art-sun: color-mix(in srgb, var(--art-yellow) 38%, var(--art-paper));
+  display: block;
+  flex: none;
+  overflow: visible;
+  color: var(--color-heading);
   fill: none;
-  stroke: var(--color-ornament);
-  stroke-width: 1.5
-}
-
-.art__ground {
-  fill: var(--color-bg);
-  fill-opacity: .76
-}
-
-.art__shadow {
-  fill: var(--ill-shadow)
-}
-
-.art__card {
-  fill: var(--ill-card);
-  stroke: var(--ill-card-line);
-  stroke-width: 1.5
-}
-
-.art__row {
-  fill: var(--ill-row)
-}
-
-.art__tint {
-  fill: var(--color-brand-tint-strong)
-}
-
-.art__brand {
-  fill: var(--color-brand)
-}
-
-.art__brand-deep {
-  fill: var(--cyan-700)
-}
-
-.art__ink {
-  fill: var(--color-heading)
-}
-
-.art__ink-soft {
-  fill: var(--color-brand-strong)
-}
-
-.art__muted {
-  fill: var(--ill-muted)
-}
-
-.art__line {
-  fill: var(--ill-line)
-}
-
-.art__warm {
-  fill: var(--clay-400)
-}
-
-.art__white {
-  fill: var(--white)
-}
-
-.art__notif {
-  fill: var(--clay-400);
-  stroke: var(--ill-card)
-}
-
-.art__check {
-  fill: none;
-  stroke: var(--white);
+  stroke: currentColor;
+  stroke-width: 3.2;
   stroke-linecap: round;
-  stroke-linejoin: round
+  stroke-linejoin: round;
+  pointer-events: none
 }
 
-.art__shine {
-  fill: none;
-  stroke: var(--cyan-100);
-  stroke-linecap: round
+:is(.sheet--band, .step--decision) .illustration {
+  --art-paper: var(--color-band);
+  --art-contrast: var(--color-band)
 }
 
-.art__arc {
-  fill: none;
-  stroke: var(--color-brand);
-  stroke-dasharray: 4 4;
-  stroke-linecap: round;
-  stroke-width: 2.2
+.title-illustrated > .illustration {
+  width: min(1.45em, 15vw)
+}
+
+.section-title > .illustration {
+  width: min(2em, 15vw);
+  max-width: 5.5rem
+}
+
+.illustration[data-art="cantata"] {
+  width: 100%;
+  stroke-width: 3.7
+}
+
+.illustration.prompt-card__art {
+  stroke-width: 2.8
 }
