@@ -77,7 +77,7 @@ bibliotecas que se cargan a demanda (Leaflet, GSAP, ScrollTrigger y canvas-confe
 `extra` también acepta carpetas completas: `assets/images` se precachea porque la primera visita
 ocurre antes de que el worker controle la página y sus fotos nunca se guardarían. Las imágenes
 que el sitio no usa van en `ignore`. Esta lista incluye `assets/images/social/`,
-donde se publican las vistas previas JPEG de 1200 × 630 px para los servicios externos.
+donde se publican los JPEG de las páginas (1200 × 630 px) y las tarjetas (1200 × 675 px).
 
 Regenera el precaché después de cambiar recursos del sitio. Cuando cambia una revisión, el
 worker vuelve a descargar ese recurso durante su instalación. El Markdown no está en el precaché
@@ -100,7 +100,7 @@ de navegación está apagada: todas las páginas están en el precaché y descar
 
 Al activarse, se borran las cachés `ibmty-*` que no están entre los nombres actuales; vendor,
 imágenes y teselas conservan nombres estables. Workbox limpia su precaché. Los parámetros
-`source`, `from`, `lang`, `utm_*` y `fbclid` se ignoran al buscar recursos precacheados. «Reintentar» abre la
+`source`, `from`, `card`, `lang`, `utm_*` y `fbclid` se ignoran al buscar recursos precacheados. «Reintentar» abre la
 dirección de `from` si pertenece al mismo origen. Si falta o no es válida, lleva a Inicio.
 Cuando vuelve la conexión, la pantalla actualiza el mensaje y la ilustración sin cambiar
 de página ni mover el foco. El usuario decide cuándo reintentar.
@@ -133,11 +133,12 @@ aparte la instalación manual en Safari/iOS.
 
 Conserva `id: "./"`, `scope: "./"`, `display: "standalone"` y
 `start_url: "./app/splash.html?source=pwa"` salvo una migración explícita.
-El brillo del rombo dura 320 ms. La espera de apertura se cuenta desde que empieza la
-navegación. Si al arrancar el script ya pasaron 360 ms, se abre Inicio de inmediato.
+El SVG vertical se incluye en el HTML para que el primer arranque no dependa de otra descarga.
+El logotipo se asienta en 520 ms y el brillo del rombo dura 700 ms. Inicio se abre 950 ms
+después de iniciar el módulo de entrada.
 El fundido entre documentos dura 120 ms en los navegadores compatibles. Con movimiento
 reducido se omiten tanto la espera como los efectos.
-Si el script no se ejecuta, el navegador abre Inicio al cabo de un segundo mediante
+Si el script no se ejecuta, el navegador abre Inicio al cabo de dos segundos mediante
 `meta refresh`.
 
 Las [rutas antiguas](development.md#rutas-antiguas) se redirigen en `.htaccess`. No

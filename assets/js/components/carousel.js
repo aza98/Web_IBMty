@@ -131,12 +131,18 @@
       settle();
       mark(current);
     }).observe(track);
-    const linked = location.hash ? slides.findIndex((slide) => `#${slide.id}` === location.hash) : -1;
+    const card = new URL(location.href).searchParams.get('card');
+    const linked = slides.findIndex((slide) => slide.id === (location.hash.slice(1) || card));
     const statuses = slides.map((slide) => slide.dataset.status);
     const upcoming = statuses.indexOf('upcoming');
     const fallback = upcoming >= 0 ? upcoming : Math.max(statuses.lastIndexOf('past'), 0);
     go(linked >= 0 ? linked : fallback, 'instant');
     root.dataset.carouselReady = '';
+    if (linked >= 0 && card === slides[linked].id && !location.hash) {
+      requestAnimationFrame(() =>
+        slides[linked].scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' })
+      );
+    }
   }
   IBMty.register('component:carousel', {
     init() {

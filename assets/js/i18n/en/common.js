@@ -59,9 +59,8 @@
         'On iPhone or iPad, add IBMty to your Home Screen and open it there to enable alerts. Requires iOS 16.4 or later.',
       'Avisos bloqueados. Revisa los permisos del sitio en el navegador o los de IBMty en tu dispositivo.':
         'Notifications are blocked. Check site permissions in your browser or IBMty’s permissions on your device.',
-      'Activa los avisos en cada navegador o app donde quieras recibirlos.':
-        'Turn on alerts in each browser or app where you want to receive them.',
-      'Avisos activos en este navegador o app.': 'Alerts are on in this browser or app.',
+      'Actívalos por navegador o app.': 'Turn on alerts for each browser or app.',
+      'Avisos activados.': 'Alerts are on.',
       'No pudimos confirmar si recibes avisos. Revisa tu conexión e inténtalo de nuevo. Si el problema continúa, recarga la página.':
         'We couldn’t confirm your alert settings. Check your connection and try again. If the problem continues, reload the page.',
       'Volver a comprobar': 'Check again',
@@ -79,8 +78,7 @@
       'Cerrar ajustes': 'Close settings',
       'Aún no están disponibles.': 'Not available yet.',
       'Estadísticas de uso': 'Usage statistics',
-      'Con tu permiso, Google Analytics mide qué páginas visitas.':
-        'With your permission, Google Analytics measures which pages you visit.',
+      'Google Analytics mide las visitas.': 'Google Analytics counts visits.',
       Aspecto: 'Appearance',
       Preferencias: 'Preferences',
       'Lleva IBMty contigo': 'Take IBMty with you',
@@ -131,10 +129,9 @@
       Cerrar: 'Close',
       'Escribir por WhatsApp': 'Message us on WhatsApp',
       'Cookies de análisis': 'Analytics cookies',
-      'Con tu permiso, usamos Google Analytics para medir las visitas y mejorar el sitio.':
-        'With your permission, we use Google Analytics to measure visits and improve the site.',
-      'Recibe avisos de transmisiones y actividades de la iglesia.':
-        'Get alerts about live streams and church activities.',
+      '¿Permites que Google Analytics mida las visitas para mejorar el sitio?':
+        'May we use Google Analytics to count visits and improve the site?',
+      'Te avisamos de transmisiones y actividades.': 'Get alerts for live streams and activities.',
       'Ahora no': 'Not now',
       Aceptar: 'Accept',
       Rechazar: 'Decline'

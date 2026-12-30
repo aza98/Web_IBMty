@@ -21,7 +21,7 @@
         <div class="event-card__footer">
           <span class="event-card__perforation" aria-hidden="true"><span></span></span>
           <span data-share-part="" class="event-status${past ? '' : ' event-status--upcoming'}">${past ? app.icon('check') : app.icon('clock')}${past ? 'Concluido' : 'Próximamente'}</span>
-${IBMty.shareActions(app, item.image, item.links, item.share)}
+${IBMty.shareActions(app, item.links, item.share)}
         </div>
       </article>`;
   }

@@ -24,7 +24,7 @@
             </div>
           </div>${chips ? `<ul class="chips">${chips}</ul>` : ''}
           <p class="leader-card__text" data-share-part="">${e(item.text)}</p>
-${IBMty.shareActions(app, item.flyer || item.logo, item.links, item.share)}
+${IBMty.shareActions(app, item.links, item.share)}
         </div>
       </article>`;
   }

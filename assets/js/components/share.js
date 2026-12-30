@@ -1,7 +1,7 @@
 (function (IBMty) {
   'use strict';
   const clean = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
-  IBMty.shareActions = (app, image, links = [], text = '') => {
+  IBMty.shareActions = (app, links = [], text = '') => {
     const e = app.escapeHtml;
     const actions = links.map(({ icon, label, url }) => {
       const glyph = app.icon(icon);
@@ -13,27 +13,9 @@
     });
     return `
           <div class="slide-card__actions">
-            <button class="btn-app btn-app--outline btn-app--compact" type="button" aria-label="Compartir" title="Compartir" data-share-item=""${text ? ` data-share-text="${e(text)}"` : ''} data-share-image="${e(app.root + image)}" hidden="">${IBMty.icon('share')}<span>Compartir</span></button>${actions.join('')}
+            <button class="btn-app btn-app--outline btn-app--compact" type="button" aria-label="Compartir" title="Compartir" data-share-item=""${text ? ` data-share-text="${e(text)}"` : ''} hidden="">${IBMty.icon('share')}<span>Compartir</span></button>${actions.join('')}
           </div>`;
   };
-
-  function picture(button) {
-    if (!button.dataset.shareImage || !navigator.canShare) return Promise.resolve(null);
-    button.picture ||= fetch(button.dataset.shareImage)
-      .then((response) => response.blob())
-      .then((blob) => {
-        const file = new File([blob], button.dataset.shareImage.split('/').pop(), {
-          type: blob.type
-        });
-        return navigator.canShare({
-          files: [file]
-        })
-          ? file
-          : null;
-      })
-      .catch(() => null);
-    return button.picture;
-  }
 
   function payload(button, app) {
     const translated = (text) => app.i18n?.translate(text) || text;
@@ -63,7 +45,11 @@
     const lines = data.shareText ? [translated(data.shareText), schedule] : [title, ...parts.map(clean)];
     const text = lines.filter(Boolean).join('\n');
     const url = new URL(data.shareUrl || location.href, location.href);
-    if (!data.shareUrl) url.hash = scope ? scope.id : '';
+    if (scope && !data.shareUrl) {
+      url.search = '';
+      url.searchParams.set('card', scope.id);
+      url.hash = scope.id;
+    }
     return {
       title,
       text,
@@ -99,18 +85,6 @@
         button.hidden = !1;
       });
       const target = (event) => event.target.closest?.(BUTTONS);
-      ['pointerover', 'touchstart', 'focusin'].forEach((type) =>
-        document.addEventListener(
-          type,
-          (event) => {
-            const button = target(event);
-            if (button) picture(button);
-          },
-          {
-            passive: !0
-          }
-        )
-      );
       document.addEventListener('click', async (event) => {
         const button = target(event);
         if (!button) return;
@@ -118,15 +92,7 @@
         const message = `${data.text}\n${data.url}`;
         try {
           if (navigator.share) {
-            const file = await Promise.race([picture(button), new Promise((resolve) => setTimeout(resolve, 3000))]);
-            await navigator.share(
-              file
-                ? {
-                    ...data,
-                    files: [file]
-                  }
-                : data
-            );
+            await navigator.share(data);
             return;
           }
           await navigator.clipboard.writeText(message);

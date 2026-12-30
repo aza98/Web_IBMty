@@ -4,6 +4,30 @@ Todos los cambios importantes del proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/).
 
+## [9.0.1] - 2026-12-30
+
+Vista previa propia para cada actividad y ministerio, ajustes a la app instalada y textos más breves.
+
+### Agregado
+
+- Cada actividad y ministerio tiene su enlace con vista previa propia (cartel, volante o foto de
+  líderes) y con título y descripción en el idioma del enlace. Al abrirlo, el carrusel muestra esa
+  tarjeta.
+
+### Cambiado
+
+- Compartir envía el mensaje y el enlace, sin adjuntar la imagen.
+- Los botones flotantes se quedan fijos al desplazarse y el final de la página les deja espacio.
+- App instalada: el botón de avisos, solo con su icono, va arriba del de WhatsApp; la portada de
+  Inicio se ajusta al teléfono, la barra de pestañas baja y el doble toque ya no amplía la página.
+- La pantalla de arranque lleva el logotipo en su HTML, lo anima y abre Inicio a los 950 ms.
+- Textos más breves en avisos, cookies, Ajustes y las notas de privacidad de los formularios,
+  incluido el consentimiento de Salvación, en español e inglés.
+
+### Eliminado
+
+- En Ajustes, el enlace «Contacto» y la nota del botón de WhatsApp.
+
 ## [9.0.0] - 2026-12-30
 
 Rediseño de las ocho pantallas, código reorganizado y descargas más ligeras.

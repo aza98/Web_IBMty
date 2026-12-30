@@ -75,6 +75,7 @@
       }
     ],
     "flyer": "assets/images/shared/volantes_Profesionistas.jpg",
+    "flyerAlt": "Volante de Profesionistas. Viernes a las 8:00 p. m. en el auditorio de IBMty.",
     "links": [
       {
         "icon": "facebook",
@@ -147,6 +148,7 @@
       }
     ],
     "flyer": "assets/images/shared/volantes_Jovenes.jpg",
+    "flyerAlt": "Volante de Jóvenes. Sábados a las 5:00 p. m. en el auditorio de IBMty.",
     "links": [
       {
         "icon": "facebook",

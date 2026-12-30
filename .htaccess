@@ -24,6 +24,16 @@ Options -Indexes -Includes -ExecCGI
   RewriteRule ^ https://www.ibmty.com%{REQUEST_URI} [R=301,L]
 
   RewriteRule ^social(?:/|$) - [R=404,L]
+  RewriteCond %{QUERY_STRING} (^|&)card=(evento-[a-z0-9-]+)(&|$)
+  RewriteRule ^(?:index\.html)?$ - [E=CARD:%2]
+  RewriteCond %{QUERY_STRING} (^|&)card=(ministerio-[a-z0-9-]+)(&|$)
+  RewriteRule ^pages/about\.html$ - [E=CARD:%2]
+  RewriteCond %{ENV:CARD} !^$
+  RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$)
+  RewriteRule ^ social/cards/en/%{ENV:CARD}.html [END]
+  RewriteCond %{ENV:CARD} !^$
+  RewriteRule ^ social/cards/es/%{ENV:CARD}.html [END]
+
   RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$)
   RewriteRule ^$ social/index.html [END]
   RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$)

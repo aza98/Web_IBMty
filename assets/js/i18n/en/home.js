@@ -1,6 +1,7 @@
 (function (IBMty) {
   'use strict';
   IBMty.i18n.add('en', {
+    keep: ['Love Fest', 'Vístete de Diseñador', 'Summer Camp', '¡CIMA 2026 | DESPLIEGUE!'],
     texts: {
       'Compartir transmisión': 'Share live stream',
       'Transmisión en vivo · Iglesia Bautista de Monterrey': 'Live stream · Monterrey Baptist Church',

@@ -407,10 +407,7 @@
         defaults: { duration: entrance && !layout.desktop ? 0.24 : 0.3, ease: 'power2.out' },
         delay: running > 1 ? 0.06 : 0,
         onComplete() {
-          if (entrance) {
-            this.pause().revert({ kill: false, suppressEvents: true });
-            IBMty.emit('content-settled');
-          }
+          if (entrance) this.pause().revert({ kill: false, suppressEvents: true });
           if (step) playingStep = false;
           running--;
           playVisible();

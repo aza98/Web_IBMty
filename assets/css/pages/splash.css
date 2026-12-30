@@ -37,17 +37,13 @@ html.splash-page[data-display="standalone"] .splash {
 }
 
 .splash__logo {
+  color: #000;
   width: 100%;
   height: auto
 }
 
-.splash__logo--dark,
-[data-bs-theme="dark"] .splash__logo:not(.splash__logo--dark) {
-  display: none
-}
-
-[data-bs-theme="dark"] .splash__logo--dark {
-  display: block
+[data-bs-theme="dark"] .splash__logo {
+  color: var(--white)
 }
 
 .splash__trace {
@@ -75,10 +71,19 @@ html.splash-page[data-display="standalone"] .splash {
     navigation: auto
   }
 
+  .splash__mark {
+    animation: splash-settle 520ms var(--ease-out)
+  }
+
   .splash__trace use {
     transform-origin: center;
-    animation: splash-glint 320ms var(--ease-out)
+    animation: splash-glint 700ms var(--ease-out) 100ms
   }
+}
+
+@keyframes splash-settle {
+  from { opacity: .55; transform: translateY(6px) scale(.97) }
+  to { opacity: 1; transform: none }
 }
 
 @keyframes splash-glint {

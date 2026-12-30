@@ -134,9 +134,13 @@
       tag.dataset.es = source;
       if (lang === SOURCE) tag.content = source;
       else if (key === 'og:locale') tag.content = 'en_US';
-      else if (key === 'og:url') tag.content = source + '?lang=en';
-      else if (key.endsWith(':image')) tag.content = source.replace(/\.jpg$/, '-en.jpg');
-      else tag.content = translate(source) || source;
+      else if (key === 'og:url') {
+        const url = new URL(source);
+        url.searchParams.set('lang', lang);
+        tag.content = url.href;
+      } else if (key.endsWith(':image') && /\/social\/[^/]+\.jpg$/.test(source)) {
+        tag.content = source.replace(/\.jpg$/, '-en.jpg');
+      } else tag.content = translate(source) || source;
     }
   }
 

@@ -130,12 +130,14 @@ diálogo son nativos (sin Swiper ni el JavaScript de Bootstrap).
   y el original en español con `lang=es` o sin parámetro. Así los lectores de enlaces pueden
   obtener la tarjeta sin ejecutar JavaScript. La URL canónica se mantiene en ambos idiomas.
 - Cada página tiene dos imágenes en `assets/images/social/`, con sufijo `-en` para el inglés.
-  Los fragmentos comparten la imagen de su página. Las direcciones de servicios externos
-  conservan la vista previa que ofrece cada proveedor.
+  Cada actividad y ministerio tiene también una variante en `social/cards/{es,en}/` dentro
+  del paquete. Apache selecciona la respuesta según la página, `card` y `lang`. Usa el
+  título, la descripción y el texto alternativo del registro, con el cartel o volante original en español
+  en ambos idiomas. Si el ministerio no tiene volante, usa la foto de sus líderes. Las direcciones externas conservan la vista previa
+  que ofrece cada proveedor.
 - `data-share-title`, `data-share-text` y `data-share-url` del botón tienen prioridad. Si faltan,
   salen del `[data-share-scope]` más cercano: su título, sus `[data-share-part]` y su `id` como
-  ancla. `data-share-image` adjunta la imagen donde se pueden compartir archivos y `[data-share]`
-  comparte la ubicación. `IBMty.shareActions(app, image, links, text)` arma las acciones de
+  ancla. `[data-share]` comparte la ubicación. `IBMty.shareActions(app, links, text)` arma las acciones de
   cada tarjeta. La invitación menciona el tema sin repetir el título en otra línea. Se agregan
   los datos marcados con `data-share-prefix`, como la próxima fecha o el lugar y el horario.
   Si el dispositivo no permite compartir, la copia incluye el mensaje y el enlace.
@@ -284,8 +286,7 @@ Aquí está lo que no se ve al leer el código. El resto está en [DESIGN.md](..
   desplazamiento se comparan esas medidas con la posición de lectura en ambos sentidos.
   En un teléfono, el título de Eventos puede entrar una pantalla antes que el estado del
   boleto. El estado marca la entrada y el talón completo marca la salida para que el gesto
-  espere mientras se usan los botones. El evento `ibmty:content-settled` permite a los accesos
-  flotantes comprobar de nuevo el espacio libre al terminar el movimiento.
+  espere mientras se usan los botones. Los botones flotantes se mantienen fijos al desplazarse.
 - El carrusel actualiza su selección durante el desplazamiento. El gesto de cada tarjeta
   espera a `scrollend` al cambiar de tarjeta para evitar animar las que pasan de largo.
   Si el detalle aún queda por debajo de la pantalla, lo activa el desplazamiento vertical.
@@ -327,10 +328,14 @@ Aquí está lo que no se ve al leer el código. El resto está en [DESIGN.md](..
   - Leaflet deja enfocar las marcas, pero solo responde a Enter si tienen una ventana; el módulo
     agrega Enter y espacio.
   - Encuadra la ruta con `fitBounds`, porque `flyToBounds` puede alejarse más que `minZoom`.
-- **`components/notices.js`** mide las líneas de texto junto a los botones flotantes, no el ancho
-  vacío del párrafo.
-- **`components/share.js`** espera la imagen 3 s como máximo: unos 5 s después del toque el navegador
-  ya no permite compartir. El siguiente toque la encuentra lista.
+- **`app/splash.html`** incorpora los trazos de `assets/icons/app/vertical-color.svg` con
+  `currentColor` para las letras. Al cambiar la marca, actualiza también esos trazos.
+- **`components/share.js`** incluye el identificador en `card` porque los fragmentos
+  no llegan al servidor. El enlace conserva además el ancla para navegar a la tarjeta.
+  Compartir solo el mensaje y el enlace permite que la aplicación receptora consulte
+  los metadatos sociales sin que un archivo adjunto reemplace la vista previa.
+- **`components/carousel.js`** espera un cuadro antes de llevar la página a la tarjeta compartida:
+  las pestañas ocultan los demás paneles después y Safari no corrige la posición.
 - **`components/video.js`** gasta 2 unidades de cuota por consulta (`playlistItems.list` y
   `videos.list`); `search.list` gastaría 100. Consulta cada 2 minutos durante el servicio y con la
   pestaña visible. Fuera de ese horario, una vez al terminar y luego cada 12 horas como máximo.

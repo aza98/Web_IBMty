@@ -6,6 +6,11 @@ html {
   scroll-padding-top: calc(var(--chrome-limit) + var(--chrome-gap))
 }
 
+[data-display="standalone"],
+[data-display="standalone"] :is(body, a, button, summary, input, select, textarea, [role="button"]) {
+  touch-action: manipulation
+}
+
 body {
   background-color: var(--color-bg);
   color: var(--color-text-primary);

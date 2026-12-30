@@ -168,6 +168,13 @@ ambos temas, con movimiento reducido, sin JavaScript y sin conexión tras regene
    `assets/`, `favicon.ico`, `sw.js`, `service-worker/`, `manifest.webmanifest`, `robots.txt`, `sitemap.xml`, `social/`, `vendor/` y
    `THIRD_PARTY_NOTICES.md`. Herramientas, documentación y carpetas de agentes se quedan fuera.
    El empaquetado genera `social/` en un directorio temporal y lo incluye en el archivo.
+   Para cada registro de actividades y ministerios, conserva el prefijo `evento-` o
+   `ministerio-` en el identificador. En `assets/images/social/cards/`, guarda las fotos de líderes
+   como `<id>.jpg` de 1200 × 675 px. Para carteles y volantes usa `<id>-preview.jpg`
+   de 1600 × 1440 y 1600 × 960 px respectivamente. Centra el original sin recortarlo
+   sobre un fondo difuminado y limita su tamaño a 1344 × 756 o 752 × 752 px para
+   admitir recortes centrados de 1:1 a 2:1. Conserva `flyer` y `flyerAlt` para volantes.
+   Revisa el título, la descripción y el texto alternativo en el diccionario en inglés.
    Para comprobar las tarjetas, sirve el paquete en Apache con `mod_rewrite` y compara
    el HTML inicial de la misma ruta con `?lang=es` y `?lang=en`. No despliega.
 4. Sirve por HTTPS con rutas relativas y el worker en la raíz del sitio (una subruta funciona).

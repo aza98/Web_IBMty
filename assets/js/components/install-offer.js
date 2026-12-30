@@ -37,7 +37,6 @@
       const KEY = 'ibmty:install-card';
       let card = null;
       let fab = null;
-      let footerObserver;
       const dismissed = () => {
         try {
           return sessionStorage.getItem(KEY) === 'dismissed';
@@ -53,19 +52,9 @@
       };
 
       function clear() {
-        footerObserver?.disconnect();
         card?.remove();
         fab?.remove();
         card = fab = null;
-      }
-
-      function tuck(button) {
-        const footer = document.querySelector('.site-footer');
-        if (!footer) return;
-        footerObserver = new IntersectionObserver(([entry]) =>
-          button.classList.toggle('is-tucked', entry.isIntersecting)
-        );
-        footerObserver.observe(footer);
       }
 
       function dismiss() {
@@ -93,7 +82,6 @@
             } else app.install.prompt();
           });
           document.body.append(fab);
-          tuck(fab);
           return;
         }
         card = document.createElement('aside');

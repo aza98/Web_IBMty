@@ -166,8 +166,8 @@ body[data-page="settings"] {
     column-gap: var(--space-4)
   }
 
-  .settings-links li:first-child {
-    grid-column: 1 / -1
+  .settings-links li+li {
+    border-top: 0
   }
 }
 
@@ -200,7 +200,7 @@ body[data-page="settings"] {
 }
 
 .settings-group details,
-.settings-links li+li,
+:where(.settings-links) li+li,
 [data-analytics-note]:not([hidden])+.settings-link {
   border-top: 1px solid var(--color-border)
 }

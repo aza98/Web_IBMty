@@ -25,8 +25,12 @@
   };
 
   IBMty.i18n.add('en', {
-    keep: ['Monterrey, Nuevo León', 'Monterrey'],
+    keep: ['Monterrey, Nuevo León', 'Monterrey', 'Laura Munguía'],
     texts: {
+      'Volante de Profesionistas. Viernes a las 8:00 p. m. en el auditorio de IBMty.':
+        'Professionals ministry flyer in Spanish. Fridays at 8 PM in the IBMty auditorium.',
+      'Volante de Jóvenes. Sábados a las 5:00 p. m. en el auditorio de IBMty.':
+        'Youth ministry flyer in Spanish. Saturdays at 5 PM in the IBMty auditorium.',
       'Adultos y matrimonios': 'Adults and couples',
       'Profesionistas · 25+': 'Professionals · 25+',
       'Universitarios · 18–24': 'College students · 18–24',
@@ -178,8 +182,8 @@
       Teléfono: 'Phone',
       '(opcional)': '(optional)',
       '¿Cómo podemos ayudarte?': 'How can we help?',
-      'La Iglesia Bautista de Monterrey, Asociación Religiosa, es responsable de tus datos. Solo los usaremos para responderte. Puedes limitar su uso o ejercer tus derechos ARCO cuando quieras.':
-        'Iglesia Bautista de Monterrey, Asociación Religiosa, is responsible for your personal data. We’ll use it only to respond to your message. You can limit its use or exercise your ARCO rights at any time.',
+      'La Iglesia Bautista de Monterrey, A. R., es responsable de tus datos. Solo los usa para responderte. Puedes limitar su uso y ejercer tus derechos ARCO.':
+        'Iglesia Bautista de Monterrey, A. R., is responsible for your data and uses it only to reply. You can limit its use and exercise your ARCO rights.',
       'Enviar mensaje': 'Send message'
     },
     patterns: [

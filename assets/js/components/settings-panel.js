@@ -20,7 +20,7 @@
           <span class="segmented__swatch" aria-hidden="true">${prefix === 'page' ? '' : icon}</span>${name}${check}</button>`
     ).join('');
     return `${segmented(`${prefix}-appearance`, IBMty.icon('auto'), 'Aspecto', options)}
-        <p class="settings-panel__note" id="${prefix}-auto-note"><strong>Auto</strong> usa el tema de tu dispositivo.</p>`;
+        <p class="visually-hidden" id="${prefix}-auto-note"><strong>Auto</strong> usa el tema de tu dispositivo.</p>`;
   };
   const language = (prefix) =>
     segmented(
@@ -163,7 +163,7 @@
           <input type="checkbox" role="switch" data-panel-analytics aria-describedby="settings-analytics-note">
           <span class="settings-switch__track" aria-hidden="true"></span>
         </label>
-        <p class="settings-panel__note" id="settings-analytics-note" hidden>Con tu permiso, Google Analytics mide qué páginas visitas.</p>`
+        <p class="settings-panel__note" id="settings-analytics-note" hidden>Google Analytics mide las visitas.</p>`
             : ''
         }
         ${app.page === 'privacy' ? '<div data-install-inline></div>' : ''}`;

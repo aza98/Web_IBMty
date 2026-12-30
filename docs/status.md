@@ -1,6 +1,6 @@
 # Estado y pendientes
 
-Revisión del código: **2026-12-30**, versión 9.0.0 sin publicar
+Revisión del código: **2026-12-30**, versión 9.0.1 sin publicar; la 9.0.0 está publicada
 ([version.js](../assets/js/core/version.js)). Los cambios de cada versión están en el
 [CHANGELOG](../CHANGELOG.md).
 Este es el único lugar para pendientes y evidencia: lo resuelto se borra de aquí.
@@ -26,19 +26,17 @@ necesitan red y una configuración válida en [config.js](../assets/js/core/conf
 
 | Cuándo | Pendiente | Listo cuando |
 | --- | --- | --- |
-| Unos dos días antes de publicar la 9.0.0 | Adelantar la regla de caché | El servidor tiene el `.htaccess` de la 8.3.1 con esa regla, subido a mano por SFTP. Así los navegadores ya no reutilizan páginas, estilos y scripts viejos cuando cambien. Un `git push` publicaría todo el sitio |
-| Antes del próximo push a `main` | Secreto `IBMTY_CONFIG_JS` en GitHub | Existe y contiene el `config.js` publicado, completo. Sin él, el despliegue se detiene antes de subir nada ([desarrollo](development.md#despliegue-por-sftp)) |
 | Antes del próximo push a `main` | Dirección registrada en OneSignal | El panel indica `https://www.ibmty.com`. Si indica `https://ibmty.com`, la redirección nueva a `www` dejaría sin avisos a los suscriptores actuales |
+| Antes de quitar una actividad o ministerio | Su enlace compartido da 404 | `.htaccess` solo usa la página de la tarjeta si existe; si no, muestra la página normal. Además, borrar en el servidor sus dos páginas de `social/cards/`, porque el despliegue no borra archivos |
 | Antes de 2027 | Mes de salida de un misionero | Un registro de `assets/data/missionaries.json` tiene solo el año en `since` (2026): desde enero mostrará «1 año» aunque no lo haya cumplido. Listo con mes y año, como los demás |
 | Contenido | Próximas fechas | Los cinco de `assets/data/events.json` ya pasaron y dicen «Concluido». Listo al agregar los siguientes, con fecha, cartel e inglés |
-| Al publicar | Borrar en el servidor los archivos retirados | `assets/icons/app/logo.svg`, `assets/images/leaders/iglesia.png`, `assets/images/events/el-unico-rey.webp`, `vendor/fontawesome/`, `vendor/bootstrap/5.3.9/css/` y los pesos 400 y 500 de `vendor/league-spartan/5.3.0/`; el despliegue no borra archivos |
 | Antes de publicar | Probar los formularios de contacto y seguimiento | En el sitio publicado envían de verdad. Probar éxito y error con datos autorizados; en Formspree, activar la restricción de dominio y la protección contra spam |
 | Antes de publicar | Restringir la clave de la API de YouTube | En Google Cloud: sitios `https://www.ibmty.com/*`, solo YouTube Data API v3 y un tope diario de cuota |
 | En el hosting | CSP obligatoria | `.htaccess` la envía en modo solo informe y le faltan los dominios de GA4, que está activo en el sitio publicado. Agregarlos, revisar la consola de cada página y cambiarla a `Content-Security-Policy` |
 | Antes de publicar | Confirmar datos y contenido editorial | Entrega por WhatsApp sin probar. Pendientes de revisión del propietario: textos de Salvación (incluida la oración redactada) y Donativos, los títulos «Elige un fondo» y «Copia los datos», y «Abrir todo / Cerrar todo» en Privacidad |
 | Antes de publicar | Revisión legal del aviso de privacidad: texto, finalidades necesarias y adicionales, cláusula de transferencias, consentimiento de datos sensibles en Salvación y menores | Reescrito a partir del texto de la ley; sin revisión de un abogado. Confirmar que la casilla basta como «consentimiento expreso y por escrito» para datos sensibles (art. 8) |
 | Antes de publicar | Revisar la traducción al inglés | Revisión del propietario, incluido el aviso de privacidad informativo (prevalece la versión en español) |
-| Antes de publicar | Hosting, migración e indexación | Comprobar en el hosting las redirecciones de las [rutas antiguas](development.md#rutas-antiguas) y de `ibmty.com` a `www`, nuevas y sin publicar; borrado manual de los archivos del sitio anterior en el servidor; verificar la publicación de `robots.txt` y `sitemap.xml`, enviar el mapa en Google Search Console y revisar la indexación de las cinco URL públicas |
+| Antes de publicar | Hosting, migración e indexación | Comprobar en el hosting las redirecciones de las [rutas antiguas](development.md#rutas-antiguas) y de `ibmty.com` a `www`, publicadas con la 9.0.0; borrado manual de los archivos del sitio anterior en el servidor; verificar la publicación de `robots.txt` y `sitemap.xml`, enviar el mapa en Google Search Console y revisar la indexación de las cinco URL públicas |
 | Antes de declarar compatibilidad | Validar la PWA en dispositivos | Safari/iOS, Firefox, reinicio de la app instalada, almacenamiento bloqueado y dispositivos reales ([PWA](offline-pwa.md)) |
 | Decisión | Precisión del mapa de misioneros | `assets/data/missionaries.json` publica coordenadas con 4 decimales (unos 11 m); confirmar que son puntos de ciudad y que cada misionero aceptó aparecer |
 
@@ -72,6 +70,11 @@ necesitan red y una configuración válida en [config.js](../assets/js/core/conf
 ## Evidencia vigente
 
 ### Vistas previas bilingües
+
+- En Apache local se verificaron las 28 variantes de las cinco actividades y los nueve
+  ministerios. Chrome comprobó el mensaje compartido, la copia y los campos sociales
+  en ambos idiomas, modos y temas. Se abrieron 32 enlaces con y sin fragmento para
+  confirmar la selección y posición del carrusel.
 
 - En Apache local se comprobó el HTML inicial del paquete para las ocho páginas en
   español e inglés y se descargaron las 16 imágenes. Coincidieron los campos de
@@ -292,6 +295,15 @@ archivos). Pasaron 112 capturas sin errores de consola, archivos faltantes ni de
 actualización desde la 8.3.1, el uso sin conexión, los formularios simulados, 339 enlaces, el uso sin
 JavaScript y, en Apache local, `.htaccess` y las vistas previas en ambos idiomas. Los pasos del
 despliegue se ejecutaron en local, salvo la subida. No se repitió la auditoría completa.
+
+### Versión 9.0.1 (30 de diciembre de 2026)
+
+Con el paquete final (248 archivos) pasaron en Apache local `.htaccess` y las vistas previas de las
+cinco actividades y los nueve ministerios en ambos idiomas. En Chrome y WebKit pasaron la apertura de
+cada tarjeta compartida, la actualización desde la 9.0.0, compartir, carrusel, pestañas, app instalada
+y uso sin JavaScript. Las 64 capturas no tuvieron errores de consola ni desbordes, y en ocho tamaños
+los botones flotantes no tapan el pie ni las acciones de la portada. Sin probar: Firefox, teléfonos
+reales, lectores de pantalla, envíos, hosting y GitHub Actions.
 
 ### Revisión visual del 28 de diciembre de 2026
 

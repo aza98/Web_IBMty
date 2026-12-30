@@ -3,7 +3,6 @@
   IBMty.i18n.add('en', {
     texts: {
       'Botón de WhatsApp': 'WhatsApp button',
-      'Escríbenos desde cualquier página.': 'Message us from any page.',
       'Ajustes · Iglesia Bautista de Monterrey': 'Settings · Monterrey Baptist Church',
       'Personaliza IBMty y consulta el estado de la app.': 'Customize IBMty and check the app’s status.',
       '(se abre fuera de la app)': '(opens outside the app)',

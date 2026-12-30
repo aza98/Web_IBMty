@@ -12,8 +12,8 @@
       'No pudimos confirmar si recibes avisos. Revisa tu conexión e inténtalo de nuevo. Si el problema continúa, recarga la página.',
     enabling: 'Activando…',
     disabling: 'Desactivando…',
-    off: 'Activa los avisos en cada navegador o app donde quieras recibirlos.',
-    on: 'Avisos activos en este navegador o app.'
+    off: 'Actívalos por navegador o app.',
+    on: 'Avisos activados.'
   });
   const supported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 

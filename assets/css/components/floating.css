@@ -99,6 +99,22 @@
   color: var(--color-text-primary)
 }
 
+[data-display="standalone"] .prompt-card[data-consent-popup]:not(.prompt-card--inline) {
+  --stack-depth: 16px;
+  gap: 4px;
+  padding-block: var(--chrome-gap);
+  bottom: calc(var(--fab-bottom) + var(--stack-depth));
+  max-height: calc(100dvh - var(--fab-bottom) - var(--stack-depth) - var(--chrome-limit));
+  background: var(--color-surface);
+  box-shadow: 0 15px 0 -7px color-mix(in srgb, var(--color-surface) 85%, var(--color-text-secondary)),
+    0 30px 0 -14px color-mix(in srgb, var(--color-surface) 65%, var(--color-text-secondary)),
+    var(--shadow-chrome)
+}
+
+[data-display="standalone"] [data-consent-popup]:not(.prompt-card--inline) .prompt-card__body {
+  row-gap: 2px
+}
+
 .prompt-card[data-push-popup] {
   left: auto;
   right: var(--chrome-end)
@@ -314,7 +330,17 @@
   --icon-node: var(--color-accent-warm)
 }
 
-body:has(.whatsapp-fab:not([hidden])) .push-fab {
+[data-display="standalone"] .push-fab {
+  width: var(--fab-size);
+  padding: 0;
+  z-index: calc(var(--z-shortcut) - 1)
+}
+
+[data-display="standalone"] body:has(.whatsapp-fab:not([hidden])) .push-fab {
+  bottom: calc(var(--fab-bottom) + var(--fab-size) + var(--chrome-gap))
+}
+
+[data-display="browser"] body:has(.whatsapp-fab:not([hidden])) .push-fab {
   right: calc(var(--chrome-end) + var(--fab-size) + var(--chrome-gap))
 }
 
@@ -395,15 +421,18 @@ body:has(.whatsapp-fab:not([hidden])) .push-fab {
   }
 }
 
-.float-btn.is-obstructing:not(:focus-visible),
-.install-fab.is-tucked {
-  visibility: hidden;
-  opacity: 0
-}
-
 @media (min-height:481px) {
-  [data-display="standalone"]:has(body:not([data-page="settings"], [data-page="privacy"], [data-page="offline"]) .float-btn:not([hidden])) {
-    --tabbar-reserve: calc(var(--fab-bottom) + var(--fab-size) + var(--chrome-gap))
+  body:not([data-page="settings"], [data-page="privacy"], [data-page="offline"]):has(.float-btn:not([hidden])) {
+    --shortcut-space: calc(var(--fab-bottom) + var(--fab-size) + var(--chrome-gap))
+  }
+
+  [data-display="standalone"]:not([data-network="offline"]) body:has(.whatsapp-fab:not([hidden])):has(.push-fab:not([hidden]), [data-push-popup]:not([hidden])) {
+    --bell-space: calc(var(--fab-size) + var(--chrome-gap));
+    --shortcut-space: calc(var(--fab-bottom) + 2 * var(--bell-space))
+  }
+
+  [data-display="standalone"] body:not([data-page="settings"], [data-page="privacy"], [data-page="offline"]) {
+    --tabbar-reserve: var(--shortcut-space, calc(var(--tabbar-clearance) + var(--chrome-gap)))
   }
 }
 

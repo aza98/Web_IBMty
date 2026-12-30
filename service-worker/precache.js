@@ -6,6 +6,6 @@
   }));
   workbox.precaching.cleanupOutdatedCaches();
   workbox.precaching.precacheAndRoute(entries, {
-    ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^source$/, /^from$/, /^lang$/]
+    ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^source$/, /^from$/, /^lang$/, /^card$/]
   });
 })(self.IBMtySW, self.workbox);

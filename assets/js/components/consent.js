@@ -26,7 +26,7 @@
         <div class="prompt-card__body">
           ${inline ? '' : IBMty.noticeArt('cookie')}
           <h2 class="prompt-card__title" id="consent-popup-title">${inline ? IBMty.icon('cookie') : ''}Cookies de análisis</h2>
-          <p class="prompt-card__text">Con tu permiso, usamos Google Analytics para medir las visitas y mejorar el sitio.</p>
+          <p class="prompt-card__text">¿Permites que Google Analytics mida las visitas para mejorar el sitio?</p>
           ${inline ? '' : `<a class="prompt-card__privacy" href="${app.escapeHtml(app.url('pages/privacy.html'))}">${IBMty.icon('shield')}Aviso de privacidad</a>`}
         </div>
         <div class="prompt-card__actions">

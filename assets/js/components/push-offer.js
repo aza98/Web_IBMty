@@ -2,7 +2,7 @@
   'use strict';
   const STRINGS = {
     title: 'Avisos de la iglesia',
-    text: 'Recibe avisos de transmisiones y actividades de la iglesia.',
+    text: 'Te avisamos de transmisiones y actividades.',
     accept: 'Activar avisos',
     notNow: 'Ahora no'
   };
@@ -35,7 +35,7 @@
       fab.setAttribute('title', STRINGS.accept);
       fab.hidden = true;
       fab.innerHTML = IBMty.icon('bell');
-      fab.append('Avisos');
+      if (!app.installed) fab.append('Avisos');
       document.body.append(popup, fab);
       const acceptBtn = popup.querySelector('[data-push-accept]');
       const acceptLabel = popup.querySelector('[data-push-accept-label]');

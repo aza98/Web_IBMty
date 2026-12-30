@@ -5,7 +5,7 @@
 [data-display="standalone"] {
   --nav-height: 0px;
   --chrome-limit: calc(var(--safe-top) + var(--chrome-gap));
-  --tabbar-offset: max(var(--chrome-gap), var(--safe-bottom));
+  --tabbar-offset: max(8px, var(--safe-bottom) - var(--chrome-gap));
   --tabbar-clearance: calc(var(--tabbar-size, calc(var(--tabbar-height) + var(--space-1) * 2)) + var(--tabbar-offset) + var(--chrome-gap));
   --fab-bottom: var(--tabbar-clearance);
   --tabbar-reserve: calc(var(--tabbar-clearance) + var(--chrome-gap));

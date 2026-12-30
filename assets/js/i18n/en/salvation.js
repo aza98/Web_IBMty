@@ -59,11 +59,11 @@
         'If you prayed from your heart, the Bible says you’re now a child of God (John 1:12, KJV). We’d love to support you as you grow spiritually.',
       Nombre: 'Name',
       'Teléfono o WhatsApp': 'Phone or WhatsApp',
-      'Escribe tu correo, tu teléfono o ambos.': 'Enter your email, phone number or both.',
-      'La Iglesia Bautista de Monterrey, Asociación Religiosa, es responsable de tus datos. Usamos tu nombre, correo o teléfono y el registro de tu solicitud solo para darte seguimiento. Ese registro revela tu creencia religiosa y es un dato sensible. Puedes retirar tu consentimiento en cualquier momento.':
-        'Iglesia Bautista de Monterrey, Asociación Religiosa, is responsible for your personal data. We use your name, email or phone number and the record of your request only to follow up with you. This record is sensitive because it reveals your religious beliefs. You may withdraw your consent at any time.',
-      'Autorizo a la Iglesia Bautista de Monterrey a contactarme para darme seguimiento. Acepto expresamente el tratamiento de mis datos, incluida mi creencia religiosa como dato sensible, conforme al aviso de privacidad.':
-        'I authorize Monterrey Baptist Church to contact me for follow-up. I expressly consent to the processing of my personal data, including sensitive information about my religious beliefs, as described in the privacy notice.',
+      'Basta con tu correo o teléfono.': 'An email or phone number is enough.',
+      'La Iglesia Bautista de Monterrey, A. R., es responsable de tus datos. Solo usa tu nombre, contacto y solicitud para darte seguimiento. Puedes retirar tu consentimiento en cualquier momento.':
+        'Iglesia Bautista de Monterrey, A. R., is responsible for your data. We use your name, contact details and request only to follow up with you. You can withdraw consent at any time.',
+      'Autorizo expresamente el contacto y el uso de mis datos, incluida mi creencia religiosa (dato sensible), conforme al aviso de privacidad.':
+        'I expressly consent to being contacted and to the use of my data, including my religious beliefs (sensitive data), as described in the privacy notice.',
       'Enviar solicitud': 'Send request',
       'Quiero que me contacten': 'I’d like someone to contact me',
       'Una mano sostiene un corazón roto': 'A hand holding a broken heart',

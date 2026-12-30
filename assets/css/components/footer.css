@@ -1,6 +1,6 @@
 .site-footer {
   container-type: inline-size;
-  padding-block: var(--section-compact) calc(var(--space-3) + var(--safe-bottom));
+  padding-block: var(--section-compact) max(calc(var(--space-3) + var(--safe-bottom)), var(--shortcut-space, 0px));
   border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
   box-shadow: var(--shadow-sheet);
   background: var(--gradient-band);

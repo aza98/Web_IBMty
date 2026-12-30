@@ -40,7 +40,6 @@
         toggle.checked = IBMty.whatsapp.visible();
         toggle.addEventListener('change', () => IBMty.whatsapp.set(toggle.checked));
         whatsappRow.hidden = !1;
-        $('[data-whatsapp-note]').hidden = !1;
       }
       const analyticsGroup = $('[data-analytics]');
       if (analyticsGroup && app.consent && app.analytics?.enabled) {
