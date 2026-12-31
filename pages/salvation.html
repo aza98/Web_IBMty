@@ -126,29 +126,45 @@
   </header>
   <main id=main>
     <section class="page-hero salvation-hero container" aria-labelledby=salvation-title>
-      <div class=hero__diamonds aria-hidden=true><span></span><span></span></div>
-      <div class=salvation-hero__content>
-        <svg class="illustration salvation-hero__art" data-art=promise viewBox="-22 -50 140 132" aria-hidden=true focusable=false>
-          <g class=gift-scene data-wrapped>
-            <g class=gift-sparks stroke-linecap=round>
-              <path d="M13 14 6 7M6 24l-10-1M83 14l7-9M91 24l10-2" stroke="var(--color-brand)"/>
-              <path d="m18 0 2-5m53-6 4-6M8 36l-6 3m86-4 7 4" stroke="var(--art-yellow)"/>
-            </g>
-            <path class=gift-heart fill="var(--art-red)" d="M48 32C43 27 32 21 32 13a8.5 8.5 0 0 1 16-4 8.5 8.5 0 0 1 16 4c0 8-11 14-16 19Z"/>
-            <use href=../assets/icons/illustrations.svg#gift width=96 height=80></use>
-            <g class=gift-lid transform="translate(-12 -43) rotate(-12 48 32)">
-              <use href=../assets/icons/illustrations.svg#lid width=96 height=80></use>
-            </g>
-          </g>
+      <div class=salvation-hero__sky aria-hidden=true>
+        <svg class=salvation-hero__clouds viewBox="0 0 400 125" preserveAspectRatio="none" focusable=false>
+          <path opacity=".46" d="M0 26Q45 18 61 59Q90 46 113 77Q172 65 201 113Q232 76 277 78Q298 41 335 51Q350 8 400 14V125H0Z"/>
+          <path d="M0 55Q25 50 40 79Q80 69 102 101Q132 92 163 115Q209 101 233 115Q257 94 291 98Q310 63 351 71Q365 44 400 40V125H0Z"/>
         </svg>
+        <div class=salvation-hero__glow>
+          <svg class=salvation-hero__stars viewBox="0 0 300 200" focusable=false>
+            <path id=gift-star d="M45 39Q46 51 57 52Q46 53 45 65Q44 53 33 52Q44 51 45 39Z"/>
+            <use href=#gift-star transform="translate(207 62)"/>
+            <use href=#gift-star transform="translate(35 105) scale(.65)"/>
+            <use href=#gift-star transform="translate(189 -2) scale(.65)"/>
+            <circle cx=71 cy=73 r="3"/><circle cx=234 cy=59 r="3"/>
+          </svg>
+          <svg class="illustration salvation-hero__art" data-art=promise viewBox="-22 -50 140 132" aria-hidden=true focusable=false>
+            <g class=gift-scene data-wrapped>
+              <g class=gift-sparks stroke-linecap=round>
+                <path d="M13 14 6 7M6 24l-10-1M83 14l7-9M91 24l10-2" stroke="var(--color-brand)"/>
+                <path d="m18 0 2-5m53-6 4-6M8 36l-6 3m86-4 7 4" stroke="var(--art-yellow)"/>
+              </g>
+              <path class=gift-heart fill="var(--art-red)" d="M48 32C43 27 32 21 32 13a8.5 8.5 0 0 1 16-4 8.5 8.5 0 0 1 16 4c0 8-11 14-16 19Z"/>
+              <use href=../assets/icons/illustrations.svg#gift width=96 height=80></use>
+              <g class=gift-lid transform="translate(-12 -43) rotate(-12 48 32)">
+                <use href=../assets/icons/illustrations.svg#lid width=96 height=80></use>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class=salvation-hero__content>
         <h1 class="title-display salvation-hero__title" id=salvation-title>¿Cómo puedo ser salvo?</h1>
         <p class=salvation-hero__text><strong>Dios te ofrece la vida eterna.</strong> Jesús murió en la cruz por nuestros pecados y resucitó para darnos vida eterna.</p>
-        <button class="salvation-hero__share btn-app btn-app--outline" type=button aria-label="Compartir sobre la salvación" title="Compartir sobre la salvación" data-share-item data-share-title="¿Cómo puedo ser salvo?" data-share-url=salvation.html hidden><svg class=icon aria-hidden=true><use href=../assets/icons/ui.svg#share></use></svg><span>Compartir</span></button>
+        <div class=salvation-hero__actions>
+          <a class="salvation-hero__continue btn-app btn-app--primary" href=#pasos>
+            <svg class=icon viewBox="0 0 24 24" aria-hidden=true><use href=../assets/icons/ui.svg#arrow-down></use></svg>
+            <span>Sigue leyendo</span>
+          </a>
+          <button class="salvation-hero__share btn-app btn-app--outline" type=button aria-label="Compartir sobre la salvación" title="Compartir sobre la salvación" data-share-item data-share-title="¿Cómo puedo ser salvo?" data-share-url=salvation.html hidden><svg class=icon aria-hidden=true><use href=../assets/icons/ui.svg#share></use></svg><span>Compartir</span></button>
+        </div>
       </div>
-      <a class=salvation-hero__continue href=#pasos>
-        <span>Sigue leyendo</span>
-        <svg class=icon viewBox="0 0 24 24" aria-hidden=true><use href=../assets/icons/ui.svg#arrow-down></use></svg>
-      </a>
     </section>
     <section class="section steps-section sheet sheet--paper" id=pasos aria-labelledby=steps-title>
       <div class=sheet__diamonds aria-hidden=true><span></span><span></span></div>

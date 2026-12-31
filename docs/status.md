@@ -1,6 +1,6 @@
 # Estado y pendientes
 
-Revisión del código: **2026-12-30**, versión 9.0.1 sin publicar; la 9.0.0 está publicada
+Revisión del código: **2026-12-30**, versión 9.0.2 sin publicar; la 9.0.1 está publicada
 ([version.js](../assets/js/core/version.js)). Los cambios de cada versión están en el
 [CHANGELOG](../CHANGELOG.md).
 Este es el único lugar para pendientes y evidencia: lo resuelto se borra de aquí.
@@ -26,8 +26,9 @@ necesitan red y una configuración válida en [config.js](../assets/js/core/conf
 
 | Cuándo | Pendiente | Listo cuando |
 | --- | --- | --- |
-| Antes del próximo push a `main` | Dirección registrada en OneSignal | El panel indica `https://www.ibmty.com`. Si indica `https://ibmty.com`, la redirección nueva a `www` dejaría sin avisos a los suscriptores actuales |
-| Antes de quitar una actividad o ministerio | Su enlace compartido da 404 | `.htaccess` solo usa la página de la tarjeta si existe; si no, muestra la página normal. Además, borrar en el servidor sus dos páginas de `social/cards/`, porque el despliegue no borra archivos |
+| Cuanto antes | Dirección registrada en OneSignal | El panel indica `https://www.ibmty.com`. Si indica `https://ibmty.com`, la redirección a `www`, ya publicada, dejaría sin avisos a los suscriptores actuales |
+| Al quitar una actividad o ministerio | Borrar en el servidor sus dos páginas de `social/cards/` | El despliegue no borra archivos; mientras queden, su enlace compartido muestra una copia vieja de la página |
+| Decisión | Salvación en la app con el teléfono en horizontal | Al abrir, la barra de pestañas tapa en parte «Sigue leyendo» y «Compartir»; al desplazarse se ven completos |
 | Antes de 2027 | Mes de salida de un misionero | Un registro de `assets/data/missionaries.json` tiene solo el año en `since` (2026): desde enero mostrará «1 año» aunque no lo haya cumplido. Listo con mes y año, como los demás |
 | Contenido | Próximas fechas | Los cinco de `assets/data/events.json` ya pasaron y dicen «Concluido». Listo al agregar los siguientes, con fecha, cartel e inglés |
 | Antes de publicar | Probar los formularios de contacto y seguimiento | En el sitio publicado envían de verdad. Probar éxito y error con datos autorizados; en Formspree, activar la restricción de dominio y la protección contra spam |
@@ -303,7 +304,17 @@ cinco actividades y los nueve ministerios en ambos idiomas. En Chrome y WebKit p
 cada tarjeta compartida, la actualización desde la 9.0.0, compartir, carrusel, pestañas, app instalada
 y uso sin JavaScript. Las 64 capturas no tuvieron errores de consola ni desbordes, y en ocho tamaños
 los botones flotantes no tapan el pie ni las acciones de la portada. Sin probar: Firefox, teléfonos
-reales, lectores de pantalla, envíos, hosting y GitHub Actions.
+reales, lectores de pantalla y envíos. En el sitio publicado, las vistas previas por tarjeta respondieron
+bien.
+
+### Versión 9.0.2 (30 de diciembre de 2026)
+
+Con el paquete final pasaron en Apache local `.htaccess` y las vistas previas; un enlace a una tarjeta
+que no existe muestra la página normal. En Chrome y WebKit pasaron la actualización desde la 9.0.1,
+compartir, navegación, app instalada, formularios, Ajustes y uso sin JavaScript. Las 64 capturas no
+tuvieron errores de consola ni desbordes. Se corrigieron dos círculos de la portada de Salvación que
+no se dibujaban. Sin probar: Firefox, teléfonos reales, lectores de pantalla, envíos, hosting y
+GitHub Actions.
 
 ### Revisión visual del 28 de diciembre de 2026
 

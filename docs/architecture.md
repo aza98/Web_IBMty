@@ -131,7 +131,9 @@ diálogo son nativos (sin Swiper ni el JavaScript de Bootstrap).
   obtener la tarjeta sin ejecutar JavaScript. La URL canónica se mantiene en ambos idiomas.
 - Cada página tiene dos imágenes en `assets/images/social/`, con sufijo `-en` para el inglés.
   Cada actividad y ministerio tiene también una variante en `social/cards/{es,en}/` dentro
-  del paquete. Apache selecciona la respuesta según la página, `card` y `lang`. Usa el
+  del paquete. Apache selecciona la respuesta según la página, `card` y `lang`. Si esa tarjeta no existe,
+  sirve la página normal. La carpeta sale de `REQUEST_FILENAME`, porque en un hosting compartido
+  `DOCUMENT_ROOT` puede no apuntar al sitio. Usa el
   título, la descripción y el texto alternativo del registro, con el cartel o volante original en español
   en ambos idiomas. Si el ministerio no tiene volante, usa la foto de sus líderes. Las direcciones externas conservan la vista previa
   que ofrece cada proveedor.

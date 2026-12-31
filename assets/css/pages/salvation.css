@@ -1,45 +1,84 @@
 .salvation-hero {
+  --sky-size: min(60vw, clamp(9rem, 28svh, 15rem));
+  --sky-color: var(--color-brand-tint-strong);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto;
-  justify-items: center;
-  min-height: calc(100svh + var(--sheet-overlap) - 1.5rem);
-  gap: var(--space-4);
-  padding-top: calc(var(--safe-top) + var(--nav-height) + var(--space-5));
-  padding-bottom: calc(var(--space-4) + var(--sheet-overlap) + max(var(--tabbar-clearance), var(--safe-bottom)));
+  min-height: calc(100svh + var(--sheet-overlap));
+  padding-top: calc(var(--safe-top) + var(--nav-height) + var(--space-3));
+  padding-bottom: calc(var(--sheet-overlap) + max(var(--section-space), var(--tabbar-clearance) + var(--space-4)));
+  border-image: linear-gradient(var(--sky-color), var(--sky-color)) fill 0 / 0 / 0 100vmax;
   text-align: center
 }
 
-.salvation-hero__content {
-  align-self: center;
+@media (width < 52rem) {
+  [data-display="standalone"] .salvation-hero {
+    min-height: calc(100dvh + var(--sheet-overlap))
+  }
+}
+
+.salvation-hero__sky {
   display: grid;
-  justify-items: center;
-  gap: var(--space-3)
+  place-items: center;
+  padding-block: var(--space-3);
+  border-image: linear-gradient(var(--sky-color), var(--color-brand-tint)) fill 0 / 0 / 0 100vmax
 }
 
-.salvation-hero .hero__diamonds span:first-child {
-  width: clamp(7rem, 16vw, 14rem);
-  right: -9%;
-  top: 15%
+.salvation-hero__clouds {
+  position: absolute;
+  bottom: -1px;
+  width: 100vw;
+  height: min(38vw, 19svh, 11rem);
+  fill: var(--color-surface)
 }
 
-.salvation-hero .hero__diamonds span:last-child {
-  width: clamp(4rem, 8vw, 7rem);
-  left: -6%;
-  top: 24%;
-  border-width: 1.5px
+.salvation-hero__glow {
+  width: var(--sky-size);
+  position: relative;
+  isolation: isolate
+}
+
+.salvation-hero__glow::before {
+  content: "";
+  position: absolute;
+  inset: -9% -6%;
+  border-radius: 50%;
+  background: radial-gradient(var(--color-bg) 15%, color-mix(in srgb, var(--color-bg) 52%, transparent) 70%, transparent 71%);
+  outline: 1px solid color-mix(in srgb, var(--color-brand-strong) 15%, transparent);
+  outline-offset: 10px;
+  z-index: -1
+}
+
+.salvation-hero__stars {
+  position: absolute;
+  inset: 0 -25%;
+  width: 150%;
+  fill: var(--color-brand-strong);
+  opacity: .6
 }
 
 .salvation-hero__art {
-  width: min(52vw, clamp(8rem, 24svh, 14rem))
+  position: relative;
+  width: 100%
+}
+
+.salvation-hero__content {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding-top: clamp(1rem, 3svh, 2rem);
+  border-image: linear-gradient(var(--color-surface), var(--color-surface)) fill 0 / 0 / 0 100vmax 100vmax
 }
 
 .salvation-hero__title {
-  margin: 0
+  margin: 0;
+  max-width: 13ch;
+  font-size: clamp(2.25rem, 10vw, 3rem);
+  text-wrap: balance
 }
 
 .salvation-hero__text {
-  max-width: 43ch;
+  max-width: 39ch;
   margin: 0;
   color: var(--color-text-secondary);
   font-size: var(--text-lead);
@@ -50,82 +89,119 @@
   display: block;
   margin-bottom: var(--space-2);
   color: var(--color-brand-strong);
-  font: 600 var(--text-heading-sm)/var(--leading-heading) var(--font-primary)
+  font: 600 min(5.7vw, var(--text-heading-sm))/var(--leading-heading) var(--font-primary)
 }
 
-.salvation-hero .salvation-hero__share {
-  border: 0;
-  min-height: var(--control-min-height);
-  padding: var(--space-2) .75rem;
-  font-size: var(--text-compact);
-  color: var(--color-text-secondary)
-}
-
-.salvation-hero .salvation-hero__share:hover {
-  background: var(--color-brand-tint-strong);
-  color: var(--color-heading)
+.salvation-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--chrome-gap);
+  max-width: 100%;
+  margin-top: var(--space-2)
 }
 
 .salvation-hero__continue {
-  display: grid;
-  justify-items: center;
-  align-items: center;
-  gap: var(--space-2);
-  padding-inline: var(--space-3);
-  font-weight: 600;
-  text-decoration: none
+  position: relative
 }
 
-.salvation-hero__continue .icon,
 .salvation-hero__continue::after {
-  grid-area: 2 / 1;
-  width: var(--control-min-height);
-  height: var(--control-min-height);
-  border-radius: 50%
+  position: absolute;
+  inset: 0;
+  border-radius: inherit
 }
 
-.salvation-hero__continue .icon {
-  padding: .65rem;
-  background: var(--color-action);
-  color: var(--color-on-brand)
+.salvation-hero .salvation-hero__share {
+  min-width: var(--button-height);
+  padding-inline: .875rem;
+  color: var(--color-brand-strong);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border)
 }
 
-.salvation-hero__continue:hover span {
-  text-decoration: underline;
-  text-underline-offset: .25em
+.salvation-hero .salvation-hero__share:hover {
+  background: var(--color-brand-tint-strong)
 }
 
-@media (max-height:680px) {
-  .salvation-hero__continue .icon,
-  .salvation-hero__continue::after {
-    grid-area: 1 / 2
-  }
-
+@media (max-height:710px) {
   .salvation-hero {
-    gap: var(--space-2)
+    --sky-size: min(46vw, 23svh);
+    padding-bottom: calc(var(--sheet-overlap) + var(--tabbar-clearance) + var(--space-3))
   }
 
   .salvation-hero__content {
-    gap: var(--space-2)
+    gap: var(--space-2);
+    padding-top: var(--space-2)
   }
 
-  .salvation-hero__art {
-    width: min(40vw, 20svh)
+  .salvation-hero__title {
+    font-size: min(8.75vw, 2rem);
+    max-width: none
   }
 }
 
-@media (min-width:768px) and (max-height:640px) {
-  .salvation-hero__content {
-    grid-template-columns: minmax(0, 1fr) 12rem;
-    column-gap: var(--space-5);
-    justify-items: start;
-    text-align: left
+@media (width < 360px) {
+  .salvation-hero__continue {
+    padding-inline: .625rem
   }
 
-  .salvation-hero__art {
-    grid-area: 1 / 2 / 4;
-    align-self: center;
-    width: 100%
+  .salvation-hero__actions {
+    gap: var(--space-2)
+  }
+}
+
+@media (max-height:600px) and (width < 52rem) {
+  .salvation-hero {
+    --sky-size: min(38vw, 20svh)
+  }
+
+  .salvation-hero__text {
+    font-size: var(--text-body)
+  }
+}
+
+@media (min-height:481px) and (width < 52rem) {
+  [data-display="browser"] .salvation-hero {
+    padding-bottom: calc(var(--sheet-overlap) + max(var(--section-space), var(--shortcut-space, 0px)))
+  }
+
+  [data-display="standalone"][data-network="online"] body:has(.float-btn:not([hidden])) .salvation-hero {
+    padding-bottom: calc(var(--sheet-overlap) + var(--tabbar-clearance) + var(--bell-space, 0px))
+  }
+
+  [data-display="standalone"][data-network="online"] body:has(.float-btn:not([hidden])) .salvation-hero__actions {
+    padding-inline-end: calc(var(--fab-size) + var(--chrome-gap))
+  }
+
+  [data-display="standalone"][data-network="offline"] .salvation-hero {
+    padding-bottom: calc(var(--sheet-overlap) + var(--shortcut-space, var(--tabbar-clearance)))
+  }
+}
+
+@media (min-width: 52rem) {
+  .salvation-hero {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    align-items: center;
+    min-height: clamp(29rem, 72svh, 43rem);
+    padding-block: calc(var(--chrome-limit) + var(--space-5)) calc(var(--sheet-overlap) + var(--space-5));
+    border-image: var(--gradient-hero-surface) fill 0 / 0 / 0 100vmax
+  }
+
+  .salvation-hero__sky,
+  .salvation-hero__content {
+    border-image: none
+  }
+
+  .salvation-hero__clouds {
+    display: none
+  }
+
+  .salvation-hero__content {
+    grid-area: 1 / 1;
+    justify-items: start;
+    text-align: left;
+    padding: 0
   }
 }
 
@@ -450,7 +526,7 @@ html:not([data-display="standalone"]) .steps-section {
 @keyframes invite-scroll {
   from { opacity: .7 }
 
-  to { scale: 1.5 }
+  to { scale: 1.08 1.25 }
 }
 
 @keyframes veil-in {

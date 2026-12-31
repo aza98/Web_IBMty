@@ -4,6 +4,25 @@ Todos los cambios importantes del proyecto se documentan en este archivo.
 El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto sigue el [Versionado Semántico](https://semver.org/lang/es/).
 
+## [9.0.2] - 2026-12-30
+
+Nueva portada de Salvación y nueva animación de arranque.
+
+### Cambiado
+
+- Salvación: el regalo aparece sobre un cielo con halo, estrellas y nubes; «Sigue leyendo» y
+  «Compartir» van juntos debajo del mensaje. En pantallas anchas el regalo queda a la derecha.
+- La pantalla de arranque anima primero el rombo y después el nombre, y abre Inicio 1050 ms después
+  de empezar la animación.
+- App instalada: en el teléfono, las acciones de la portada de Inicio dejan sitio a los botones
+  flotantes.
+
+### Corregido
+
+- Un enlace a una actividad o ministerio que ya no existe abre la página normal en lugar de un
+  error 404.
+- Salvación: los botones flotantes ya no tapan «Sigue leyendo» en el teléfono.
+
 ## [9.0.1] - 2026-12-30
 
 Vista previa propia para cada actividad y ministerio, ajustes a la app instalada y textos más breves.

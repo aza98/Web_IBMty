@@ -134,8 +134,8 @@ aparte la instalación manual en Safari/iOS.
 Conserva `id: "./"`, `scope: "./"`, `display: "standalone"` y
 `start_url: "./app/splash.html?source=pwa"` salvo una migración explícita.
 El SVG vertical se incluye en el HTML para que el primer arranque no dependa de otra descarga.
-El logotipo se asienta en 520 ms y el brillo del rombo dura 700 ms. Inicio se abre 950 ms
-después de iniciar el módulo de entrada.
+Tras el primer fotograma, el rombo entra en 680 ms y el nombre aparece en 480 ms.
+El halo se expande durante 660 ms. Inicio se abre 1050 ms después de comenzar la animación.
 El fundido entre documentos dura 120 ms en los navegadores compatibles. Con movimiento
 reducido se omiten tanto la espera como los efectos.
 Si el script no se ejecuta, el navegador abre Inicio al cabo de dos segundos mediante

@@ -37,6 +37,7 @@ html.splash-page[data-display="standalone"] .splash {
 }
 
 .splash__logo {
+  overflow: visible;
   color: #000;
   width: 100%;
   height: auto
@@ -52,10 +53,11 @@ html.splash-page[data-display="standalone"] .splash {
   left: 18.75%;
   width: 62.5%;
   height: auto;
+  overflow: visible;
   fill: none;
   stroke: var(--color-brand);
   stroke-linecap: round;
-  stroke-width: 1.8
+  stroke-width: 2.5
 }
 
 .splash__trace > path {
@@ -71,23 +73,39 @@ html.splash-page[data-display="standalone"] .splash {
     navigation: auto
   }
 
-  .splash__mark {
-    animation: splash-settle 520ms var(--ease-out)
+  .splash__logo > path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: splash-arrive 680ms ease-in-out backwards
+  }
+
+  .splash__name {
+    animation: splash-name 480ms var(--ease-out) 220ms backwards
   }
 
   .splash__trace use {
     transform-origin: center;
-    animation: splash-glint 700ms var(--ease-out) 100ms
+    animation: splash-glint 660ms ease-out 270ms backwards
+  }
+
+  [data-display] .splash__mark:not(.is-playing) :is(.splash__logo > path, .splash__name, .splash__trace use) {
+    animation-play-state: paused
   }
 }
 
-@keyframes splash-settle {
-  from { opacity: .55; transform: translateY(6px) scale(.97) }
+@keyframes splash-arrive {
+  from { opacity: .45; transform: translateY(10%) scale(.76) }
+  58% { opacity: 1; transform: translateY(-2%) scale(1.06) }
+  to { transform: none }
+}
+
+@keyframes splash-name {
+  from { opacity: .35; transform: translateY(65px) }
   to { opacity: 1; transform: none }
 }
 
 @keyframes splash-glint {
-  from { opacity: 0; transform: scale(.95) }
-  45% { opacity: .85 }
-  to { opacity: 0; transform: scale(1.02) }
+  from { opacity: 0; transform: scale(.91) }
+  32% { opacity: 1 }
+  to { opacity: 0; transform: scale(1.25) }
 }

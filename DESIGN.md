@@ -224,9 +224,9 @@ contracts.
   From 52rem a diagonal cyan edge separates the photo from the text. The hero fills
   most of the stable viewport height and leaves a strip of the following sheet visible. Keep the photo,
   headings, service times and actions stationary. The arrow points toward the schedule.
-- Salvation fills the first viewport. The gift tilts, opens and reveals the heart and rays.
+- Salvation fills the first phone viewport. The gift tilts, opens and reveals the heart and rays.
   On return, replay only the settling motion. Reduced motion shows the open gift immediately.
-  Center it above the question or alongside on short wide screens.
+  Frame the gift with a halo, stars and clouds above the question. At 52rem place it to the right and omit the clouds. Group the reading and sharing actions below the message.
   Give the scroll link one downward cue and an expanding cyan ring. Keep the arrow visible,
   the target still and the steps below the fold.
   Keep the numbered steps on a single reading axis. Place the illustration next to
@@ -317,7 +317,7 @@ contracts.
   takes priority. Defer updates during a focused prompt or an open notification invitation.
   Give informational messages a 44 px close control. Let update actions wrap into two rows.
 - Reserve room for each visible shortcut row above the installed tab bar at the end of the page.
-  On phones the Home actions leave room on the right for the bell when it sits above WhatsApp.
+  On phones the Home and Salvation actions leave room on the right for installed shortcuts.
 - Keep floating hit areas fixed during motion. A tap briefly moves the icon.
   Respect reduced motion and keep the offline explanation readable at 200% text size.
 - The root reserves scrollbar space so full-bleed ornaments fit. The native dialog never locks
@@ -342,8 +342,8 @@ contracts.
 - Use a single illustration beside a section title when it helps readers anticipate the
   subject. Keep the text heading and use small `ui.svg` icons for controls. Preserve the
   actual photos, posters, map and desktop Bible QR code. Splash displays the vertical lockup for the active theme and a localized, visually hidden heading.
-  Embed the logo paths in the launch HTML so the first frame includes the name. The cyan diamond brightens and expands slightly
-  as a decorative loading cue. Allow 950 ms from initialization before navigating, or skip the wait for reduced motion.
+  Embed the logo paths in the launch HTML so the first frame includes the name. Bring in the diamond first, then lift the name and expand the cyan outline.
+  Start playback and the 1050 ms navigation timer together after the first frame. Skip both for reduced motion.
   Only Splash and Home opt into a cross-document fade, and only when motion is allowed.
   Keep navigation independent of transition support.
 - [Scene artwork](assets/icons/illustrations.svg) follows RIBBI's rounded 3.2-unit line

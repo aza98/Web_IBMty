@@ -30,8 +30,12 @@ Options -Indexes -Includes -ExecCGI
   RewriteRule ^pages/about\.html$ - [E=CARD:%2]
   RewriteCond %{ENV:CARD} !^$
   RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$)
+  RewriteCond %{REQUEST_FILENAME} ^(.*/)(?:index\.html|pages/about\.html)?$
+  RewriteCond %1social/cards/en/%{ENV:CARD}.html -f
   RewriteRule ^ social/cards/en/%{ENV:CARD}.html [END]
   RewriteCond %{ENV:CARD} !^$
+  RewriteCond %{REQUEST_FILENAME} ^(.*/)(?:index\.html|pages/about\.html)?$
+  RewriteCond %1social/cards/es/%{ENV:CARD}.html -f
   RewriteRule ^ social/cards/es/%{ENV:CARD}.html [END]
 
   RewriteCond %{QUERY_STRING} (^|&)lang=en(&|$)

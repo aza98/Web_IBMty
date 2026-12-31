@@ -134,7 +134,8 @@ body[data-page="home"] {
   position: relative;
   z-index: 2;
   margin-top: calc(-1 * var(--sheet-radius));
-  padding: 3rem var(--gutter) calc(var(--sheet-overlap) + max(var(--section-space), var(--shortcut-space, var(--tabbar-reserve)) - var(--bell-space, 0px)));
+  --visit-clearance: max(var(--section-space), var(--shortcut-space, var(--tabbar-reserve)));
+  padding: 3rem var(--gutter) calc(var(--sheet-overlap) + var(--visit-clearance));
   border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
   background: var(--color-surface);
   color: var(--color-heading)
@@ -252,12 +253,42 @@ body[data-page="home"] {
   }
 
   .hero__actions {
-    padding-inline-end: var(--bell-space, 0px);
+    padding-inline-end: var(--visit-side, 0px);
     column-gap: clamp(.75rem, 4vw, 1.5rem)
   }
 
   .hero__actions .btn-app {
     padding-inline: clamp(.625rem, 3vw, 1.25rem)
+  }
+}
+
+@media (width < 52rem) {
+  [data-display="standalone"] .hero {
+    min-height: calc(100dvh + var(--sheet-overlap))
+  }
+
+  [data-display="standalone"] .hero__visit {
+    --visit-clearance: calc(var(--tabbar-clearance) + var(--space-2))
+  }
+
+  [data-display="standalone"][data-network="offline"] .hero__visit {
+    --visit-clearance: var(--shortcut-space, var(--tabbar-clearance))
+  }
+}
+
+@media (width < 52rem) and (min-height:481px) {
+  [data-display="standalone"]:not([data-network="offline"]) body:has(:is(.push-fab, .whatsapp-fab):not([hidden])) .hero__visit {
+    --visit-side: calc(var(--fab-size) + var(--chrome-gap));
+    --visit-clearance: var(--tabbar-clearance)
+  }
+
+  .hero #horarios {
+    padding-inline-end: var(--bell-space, 0px)
+  }
+
+  [data-display="standalone"] body:has(.whatsapp-fab:not([hidden])):has(.push-fab:not([hidden])) .hero .services__times {
+    font-size: clamp(.875rem, 4.1vw, 1.125rem);
+    column-gap: var(--space-2)
   }
 }
 
